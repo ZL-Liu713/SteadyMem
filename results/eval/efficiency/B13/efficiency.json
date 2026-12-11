@@ -1,0 +1,92 @@
+{
+ "steadyslot-kda": {
+  "8192": {
+   "params": 1363244128,
+   "state_bytes": 52125312,
+   "prefill_s": 0.6652,
+   "decode_ms": 42.234,
+   "peak_gb": 7.923
+  },
+  "16384": {
+   "params": 1363244128,
+   "state_bytes": 52125312,
+   "prefill_s": 1.326,
+   "decode_ms": 42.873,
+   "peak_gb": 10.379
+  },
+  "32768": {
+   "params": 1363244128,
+   "state_bytes": 52125312,
+   "prefill_s": 2.6589,
+   "decode_ms": 42.603,
+   "peak_gb": 15.29
+  },
+  "65536": {
+   "params": 1363244128,
+   "state_bytes": 52125312,
+   "prefill_s": 5.3353,
+   "decode_ms": 43.262,
+   "peak_gb": 25.112
+  }
+ },
+ "kda-sigmoid-hybrid-1.3B-100B": {
+  "8192": {
+   "params": 1362260512,
+   "state_bytes": 825851904,
+   "prefill_s": 0.6614,
+   "decode_ms": 37.812,
+   "peak_gb": 7.495
+  },
+  "16384": {
+   "params": 1362260512,
+   "state_bytes": 1631158272,
+   "prefill_s": 1.4109,
+   "decode_ms": 37.637,
+   "peak_gb": 9.483
+  },
+  "32768": {
+   "params": 1362260512,
+   "state_bytes": 3241771008,
+   "prefill_s": 3.2218,
+   "decode_ms": 38.605,
+   "peak_gb": 13.46
+  },
+  "65536": {
+   "params": 1362260512,
+   "state_bytes": 6462996480,
+   "prefill_s": 8.0393,
+   "decode_ms": 62.476,
+   "peak_gb": 21.412
+  }
+ },
+ "KDA-Sigmoid-1.3B-100B": {
+  "8192": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "prefill_s": 0.6302,
+   "decode_ms": 45.314,
+   "peak_gb": 6.722
+  },
+  "16384": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "prefill_s": 1.2406,
+   "decode_ms": 45.071,
+   "peak_gb": 7.932
+  },
+  "32768": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "prefill_s": 2.5234,
+   "decode_ms": 44.807,
+   "peak_gb": 10.352
+  },
+  "65536": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "prefill_s": 5.0399,
+   "decode_ms": 44.651,
+   "peak_gb": 15.192
+  }
+ }
+}

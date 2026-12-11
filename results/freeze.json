@@ -1,0 +1,110 @@
+{
+ "frozen_at": "2026-12-06T17:51:51Z",
+ "git_commit": "79a2ee31a41def5995318d3b3a60b945ce4e2ad3",
+ "git_branch": "steadymem-takeover-20261124",
+ "git_dirty": false,
+ "tstar_cases": "runs/fair/task/Tstar.jsonl.gz",
+ "tstar_seed": 2026112631,
+ "checkpoints": [
+  {
+   "path": "runs/fair/adapt/M-p4/kda-hybrid-s0/final",
+   "bytes": 1260970384,
+   "sha256": "0d4567e3b554d884c620063708f808215716fb0ff9b49df2d293e944de35fc1c"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/kda-hybrid-s1/final",
+   "bytes": 1260970384,
+   "sha256": "c2a949f807cd41c20045772653f315d07db0ab75aea2bb56ed9c0909fdd5f442"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/kda-hybrid-s2/final",
+   "bytes": 1260970384,
+   "sha256": "257afee6f4376a45b4b36fd1e6948b677d0367ad6053871e174478270d2fbbfd"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/kda-s0/final",
+   "bytes": 1263773288,
+   "sha256": "54e12590fb0b93e690b36711dcf6f7750e5e6be2a48c8de60b78cb069ad88765"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/kda-s1/final",
+   "bytes": 1263773288,
+   "sha256": "171f6f20e5e80c2db8147d6b7e509570c9d6e7fe0ceacc909a33775e5b0300de"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/kda-s2/final",
+   "bytes": 1263773288,
+   "sha256": "9a095a6914ba62caf792e433c2630f2d5f93ab6c8496a8dd73a892bd382fdf51"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/rwkv7-s0/final",
+   "bytes": 1260601624,
+   "sha256": "ed9321a22ac7e1ea636a17fd0b355d74d194fc07166019f7def92047e373920c"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/rwkv7-s1/final",
+   "bytes": 1260601624,
+   "sha256": "517e37e78d6fcfaee63b7a8b7bd33484dfb21138dfc2cf8e3891031bb4c1d346"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/rwkv7-s2/final",
+   "bytes": 1260601624,
+   "sha256": "ee05e41fa487f53d587d6937c77aabc7dcb9d87c74a424b9c0f3d4307106f795"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/steadyslot-kda-s0/final",
+   "bytes": 1262374112,
+   "sha256": "bd23fad6b4fea50f0ed13dae451d1cc8d671881f75c114852fcb47111ecd0912"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/steadyslot-kda-s1/final",
+   "bytes": 1262374112,
+   "sha256": "7575524ef5572c675f7048fc413ba8749b1f7c25587911f71d4369d52e8f7607"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/steadyslot-kda-s2/final",
+   "bytes": 1262374112,
+   "sha256": "502bb60e1fec1a732946008ebab39eaee810a361c5af859324c6c2a43ce5d6a3"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/steadyslot-rwkv7-s0/final",
+   "bytes": 1258876216,
+   "sha256": "14011973139a42d26e2b630c98308d0b2073e24b6e92197f1fcfc77b20efa5e5"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/steadyslot-rwkv7-s1/final",
+   "bytes": 1258876216,
+   "sha256": "19a3bfff1dff69cfb445253d621ee391499fb92acacd7eb0d704bf6763705d2c"
+  },
+  {
+   "path": "runs/fair/adapt/M-p4/steadyslot-rwkv7-s2/final",
+   "bytes": 1258876216,
+   "sha256": "7144e6b3524b4247ac0c3b2a5eafb45806238bae3dc429da11c6922aab1f1164"
+  },
+  {
+   "path": "runs/fair/pretrain/M/kda-hybrid/final",
+   "bytes": 1260970384,
+   "sha256": "d70cb5b2efc9940c18ef110559125f16da8d855de5617bd0c8e489b14b4680f8"
+  },
+  {
+   "path": "runs/fair/pretrain/M/kda/final",
+   "bytes": 1263773288,
+   "sha256": "e3c40911709eb2a62a528c9122f3637960d1f403a1a65f28923810f83d84a76b"
+  },
+  {
+   "path": "runs/fair/pretrain/M/rwkv7/final",
+   "bytes": 1260601624,
+   "sha256": "ba95fd278ae0b0bb2165a61fa445d246081ba59a7ef8f272024f88419c41ca14"
+  },
+  {
+   "path": "runs/fair/pretrain/M/steadyslot-kda/final",
+   "bytes": 1262374112,
+   "sha256": "84170b4e45fb934e9eae49c8ae11ee8b756815eb3bf5bdf911fbde3698e43638"
+  },
+  {
+   "path": "runs/fair/pretrain/M/steadyslot-rwkv7/final",
+   "bytes": 1258876216,
+   "sha256": "c53f2618bd19ef361e60630322daf89b7ca05a2fe58b9c7563cb93070d916214"
+  }
+ ]
+}

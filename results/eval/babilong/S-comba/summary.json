@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/S2/comba/final",
+ "arm": "comba",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.124,
+ "by_length": {
+  "0k": {
+   "qa1": 46.0,
+   "qa2": 51.0,
+   "qa3": 47.0,
+   "qa4": 77.0,
+   "qa5": 87.0,
+   "mean": 61.6
+  },
+  "1k": {
+   "qa1": 42.0,
+   "qa2": 46.0,
+   "qa3": 45.0,
+   "qa4": 65.0,
+   "qa5": 81.0,
+   "mean": 55.8
+  },
+  "2k": {
+   "qa1": 47.0,
+   "qa2": 41.0,
+   "qa3": 41.0,
+   "qa4": 54.0,
+   "qa5": 82.0,
+   "mean": 53.0
+  },
+  "4k": {
+   "qa1": 33.0,
+   "qa2": 33.0,
+   "qa3": 41.0,
+   "qa4": 45.0,
+   "qa5": 78.0,
+   "mean": 46.0
+  }
+ }
+}

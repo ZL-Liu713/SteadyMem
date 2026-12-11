@@ -1,0 +1,55 @@
+{
+  "tokenizer": "models/KDA-Sigmoid-1.3B-100B",
+  "benchmarks": {
+    "memoryagentbench_cr": {
+      "file": "memoryagentbench_cr.jsonl",
+      "n": 200,
+      "by_source": {
+        "factconsolidation_mh_6k": 100,
+        "factconsolidation_sh_6k": 100
+      },
+      "sha256": "068467751e72d019bf45c38adccd4a2b5115aad9cd9533eb04c1a49450aca852",
+      "n_conflict_pairs_sh": 75
+    },
+    "nolima": {
+      "file": "nolima.jsonl",
+      "n": 800,
+      "n_base_tests": 32,
+      "by_length": {
+        "256": 160,
+        "1024": 160,
+        "2048": 160,
+        "4096": 160,
+        "8192": 160
+      },
+      "sha256": "b3d30e08d568b2cf159e0ab34afb5f1861983d415f40e08db03920421f08df32"
+    },
+    "longbench_v2": {
+      "file": "longbench_v2.jsonl",
+      "n": 180,
+      "max_ctx_tokens": 16000,
+      "n_untruncated": 12,
+      "by_domain": {
+        "Single-Document QA": 74,
+        "Long-dialogue History Understanding": 20,
+        "Multi-Document QA": 58,
+        "Long Structured Data Understanding": 4,
+        "Code Repository Understanding": 12,
+        "Long In-context Learning": 12
+      },
+      "sha256": "f61317684c57de5f4aa6fc1a31482538cdde4d1b99217521c8e94e9b4e301907"
+    },
+    "mrcr": {
+      "file": "mrcr.jsonl",
+      "n": 211,
+      "max_prompt_tokens": 8192,
+      "exact_cand_match": 211,
+      "by_needles": {
+        "2": 76,
+        "4": 66,
+        "8": 69
+      },
+      "sha256": "68afaf67846c20f89831f760d30a5c0187d01bc6c4466c77846c1f645879e64c"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "model": "runs/fair/pretrain/B13/steadyslot-kda/final",
+  "arm": "B13-steadyslot-kda",
+  "results": {
+    "memoryagentbench_cr": {
+      "benchmark": "MemoryAgentBench-ConflictResolution",
+      "overall": {
+        "n": 200,
+        "sub_em": 7.5,
+        "em": 2.5,
+        "f1": 5.57
+      },
+      "by_hop": {
+        "multi_hop": {
+          "n": 100,
+          "sub_em": 1.0,
+          "em": 0.0,
+          "f1": 0.39
+        },
+        "single_hop": {
+          "n": 100,
+          "sub_em": 14.0,
+          "em": 5.0,
+          "f1": 10.74
+        }
+      },
+      "conflict_update_vs_stale": {
+        "n": 75,
+        "chance": 50.0,
+        "acc_sum": 20.0,
+        "acc_norm": 34.67
+      },
+      "seconds": 148.5
+    },
+    "nolima": {
+      "benchmark": "NoLiMa-ICML2025",
+      "chance_mc10": 10.0,
+      "by_length": {
+        "256": {
+          "n": 160,
+          "contains": 5.62,
+          "mc10_sum": 96.88,
+          "mc10_norm": 64.38
+        },
+        "1024": {
+          "n": 160,
+          "contains": 0.0,
+          "mc10_sum": 89.38,
+          "mc10_norm": 35.0
+        },
+        "2048": {
+          "n": 160,
+          "contains": 0.0,
+          "mc10_sum": 71.25,
+          "mc10_norm": 17.5
+        },
+        "4096": {
+          "n": 160,
+          "contains": 0.0,
+          "mc10_sum": 46.25,
+          "mc10_norm": 10.62
+        },
+        "8192": {
+          "n": 160,
+          "contains": 0.0,
+          "mc10_sum": 24.38,
+          "mc10_norm": 10.62
+        }
+      },
+      "mean_1k_8k": {
+        "contains": 0.0,
+        "mc10_sum": 57.81,
+        "mc10_norm": 18.43
+      },
+      "seconds": 1011.0
+    },
+    "longbench_v2": {
+      "benchmark": "LongBench-v2-short-16k",
+      "chance": 25.0,
+      "overall": {
+        "n": 180,
+        "letter_acc": 26.11,
+        "choice_norm_acc": 19.44
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 59,
+          "letter_acc": 27.12,
+          "choice_norm_acc": 23.73
+        },
+        "hard": {
+          "n": 121,
+          "letter_acc": 25.62,
+          "choice_norm_acc": 17.36
+        }
+      },
+      "by_truncation": {
+        "truncated": {
+          "n": 168,
+          "letter_acc": 26.79,
+          "choice_norm_acc": 19.64
+        },
+        "untruncated": {
+          "n": 12,
+          "letter_acc": 16.67,
+          "choice_norm_acc": 16.67
+        }
+      },
+      "by_domain": {
+        "Single-Document QA": {
+          "n": 74,
+          "letter_acc": 25.68,
+          "choice_norm_acc": 24.32
+        },
+        "Long-dialogue History Understanding": {
+          "n": 20,
+          "letter_acc": 35.0,
+          "choice_norm_acc": 10.0
+        },
+        "Multi-Document QA": {
+          "n": 58,
+          "letter_acc": 22.41,
+          "choice_norm_acc": 17.24
+        },
+        "Long Structured Data Understanding": {
+          "n": 4,
+          "letter_acc": 50.0,
+          "choice_norm_acc": 25.0
+        },
+        "Code Repository Understanding": {
+          "n": 12,
+          "letter_acc": 33.33,
+          "choice_norm_acc": 16.67
+        },
+        "Long In-context Learning": {
+          "n": 12,
+          "letter_acc": 16.67,
+          "choice_norm_acc": 16.67
+        }
+      },
+      "seconds": 512.8
+    },
+    "mrcr": {
+      "benchmark": "OpenAI-MRCR-8k",
+      "by_needles": {
+        "2": {
+          "n": 76,
+          "official_pct": 0.15,
+          "raw_seq_pct": 2.33,
+          "needle_mc_acc": 59.21
+        },
+        "4": {
+          "n": 66,
+          "official_pct": 0.38,
+          "raw_seq_pct": 3.45,
+          "needle_mc_acc": 22.73
+        },
+        "8": {
+          "n": 69,
+          "official_pct": 0.08,
+          "raw_seq_pct": 4.11,
+          "needle_mc_acc": 15.94
+        }
+      },
+      "overall": {
+        "n": 211,
+        "official_pct": 0.2,
+        "raw_seq_pct": 3.26,
+        "needle_mc_acc": 33.65
+      },
+      "seconds": 683.1
+    }
+  },
+  "can_step_cache": true,
+  "can_multi_cache": true
+}

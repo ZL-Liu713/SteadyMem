@@ -1,0 +1,176 @@
+{
+  "model": "runs/fair/pretrain/S2/hgrn2/final",
+  "arm": "S2-hgrn2",
+  "results": {
+    "memoryagentbench_cr": {
+      "benchmark": "MemoryAgentBench-ConflictResolution",
+      "overall": {
+        "n": 200,
+        "sub_em": 2.5,
+        "em": 0.5,
+        "f1": 2.15
+      },
+      "by_hop": {
+        "multi_hop": {
+          "n": 100,
+          "sub_em": 0.0,
+          "em": 0.0,
+          "f1": 1.0
+        },
+        "single_hop": {
+          "n": 100,
+          "sub_em": 5.0,
+          "em": 1.0,
+          "f1": 3.31
+        }
+      },
+      "conflict_update_vs_stale": {
+        "n": 75,
+        "chance": 50.0,
+        "acc_sum": 33.33,
+        "acc_norm": 38.67
+      },
+      "seconds": 100.0
+    },
+    "nolima": {
+      "benchmark": "NoLiMa-ICML2025",
+      "chance_mc10": 10.0,
+      "by_length": {
+        "256": {
+          "n": 160,
+          "contains": 0.62,
+          "mc10_sum": 81.88,
+          "mc10_norm": 58.12
+        },
+        "1024": {
+          "n": 160,
+          "contains": 0.0,
+          "mc10_sum": 65.0,
+          "mc10_norm": 27.5
+        },
+        "2048": {
+          "n": 160,
+          "contains": 0.0,
+          "mc10_sum": 63.75,
+          "mc10_norm": 25.0
+        },
+        "4096": {
+          "n": 160,
+          "contains": 0.0,
+          "mc10_sum": 38.12,
+          "mc10_norm": 17.5
+        },
+        "8192": {
+          "n": 160,
+          "contains": 0.0,
+          "mc10_sum": 23.75,
+          "mc10_norm": 13.75
+        }
+      },
+      "mean_1k_8k": {
+        "contains": 0.0,
+        "mc10_sum": 47.66,
+        "mc10_norm": 20.94
+      },
+      "seconds": 353.5
+    },
+    "longbench_v2": {
+      "benchmark": "LongBench-v2-short-16k",
+      "chance": 25.0,
+      "overall": {
+        "n": 180,
+        "letter_acc": 15.56,
+        "choice_norm_acc": 17.78
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 59,
+          "letter_acc": 18.64,
+          "choice_norm_acc": 16.95
+        },
+        "hard": {
+          "n": 121,
+          "letter_acc": 14.05,
+          "choice_norm_acc": 18.18
+        }
+      },
+      "by_truncation": {
+        "truncated": {
+          "n": 168,
+          "letter_acc": 16.07,
+          "choice_norm_acc": 17.86
+        },
+        "untruncated": {
+          "n": 12,
+          "letter_acc": 8.33,
+          "choice_norm_acc": 16.67
+        }
+      },
+      "by_domain": {
+        "Single-Document QA": {
+          "n": 74,
+          "letter_acc": 14.86,
+          "choice_norm_acc": 18.92
+        },
+        "Long-dialogue History Understanding": {
+          "n": 20,
+          "letter_acc": 15.0,
+          "choice_norm_acc": 10.0
+        },
+        "Multi-Document QA": {
+          "n": 58,
+          "letter_acc": 15.52,
+          "choice_norm_acc": 17.24
+        },
+        "Long Structured Data Understanding": {
+          "n": 4,
+          "letter_acc": 75.0,
+          "choice_norm_acc": 0.0
+        },
+        "Code Repository Understanding": {
+          "n": 12,
+          "letter_acc": 8.33,
+          "choice_norm_acc": 33.33
+        },
+        "Long In-context Learning": {
+          "n": 12,
+          "letter_acc": 8.33,
+          "choice_norm_acc": 16.67
+        }
+      },
+      "seconds": 68.5
+    },
+    "mrcr": {
+      "benchmark": "OpenAI-MRCR-8k",
+      "by_needles": {
+        "2": {
+          "n": 76,
+          "official_pct": 0.01,
+          "raw_seq_pct": 2.6,
+          "needle_mc_acc": 55.26
+        },
+        "4": {
+          "n": 66,
+          "official_pct": 0.0,
+          "raw_seq_pct": 2.51,
+          "needle_mc_acc": 27.27
+        },
+        "8": {
+          "n": 69,
+          "official_pct": 0.01,
+          "raw_seq_pct": 2.47,
+          "needle_mc_acc": 10.14
+        }
+      },
+      "overall": {
+        "n": 211,
+        "official_pct": 0.01,
+        "raw_seq_pct": 2.53,
+        "needle_mc_acc": 31.75
+      },
+      "seconds": 196.3
+    }
+  },
+  "can_step_cache": true,
+  "can_multi_cache": true
+}

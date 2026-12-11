@@ -1,0 +1,134 @@
+{
+ "rung": "S",
+ "target_N": 132436800,
+ "geometry": {
+  "d_model": 576,
+  "n_heads": 9,
+  "n_layers": 18
+ },
+ "arms": {
+  "attn": {
+   "d_ffn": 2304,
+   "N": 132436800,
+   "delta_pct": 0.0
+  },
+  "gla": {
+   "d_ffn": 2304,
+   "N": 132691968,
+   "delta_pct": 0.19267152332282267
+  },
+  "mamba2": {
+   "n_layers": 44,
+   "N": 131785864,
+   "delta_pct": -0.49150689234412187
+  },
+  "mamba3": {
+   "n_layers": 44,
+   "N": 133362032,
+   "delta_pct": 0.6986215311756249
+  },
+  "deltanet": {
+   "d_ffn": 2304,
+   "N": 132655680,
+   "delta_pct": 0.16527128411438513
+  },
+  "gdn": {
+   "d_ffn": 2112,
+   "N": 132749316,
+   "delta_pct": 0.23597368707187127
+  },
+  "rwkv7": {
+   "d_ffn": 3200,
+   "N": 132927552,
+   "delta_pct": 0.37055561596172665
+  },
+  "gdp": {
+   "d_ffn": 1728,
+   "N": 132925572,
+   "delta_pct": 0.36906056322713926
+  },
+  "mom": {
+   "d_ffn": 512,
+   "N": 131546628,
+   "delta_pct": -0.672148526693487
+  },
+  "llmamba2": {
+   "n_layers": 19,
+   "N": 131254220,
+   "delta_pct": -0.892939122660771
+  },
+  "kda": {
+   "d_ffn": 2240,
+   "N": 133340130,
+   "delta_pct": 0.6820838316842449
+  },
+  "ckda": {
+   "d_ffn": 2240,
+   "N": 133340130,
+   "delta_pct": 0.6820838316842449
+  },
+  "kda-hybrid": {
+   "d_ffn": 2176,
+   "N": 132033470,
+   "delta_pct": -0.3045452623440011
+  },
+  "sw-kda": {
+   "d_ffn": 2240,
+   "N": null,
+   "delta_pct": null,
+   "note": "inherits kda d_ffn for exact pairing; N recounted at build"
+  },
+  "mt-kda": {
+   "d_ffn": 2240,
+   "N": null,
+   "delta_pct": null,
+   "note": "inherits kda d_ffn for exact pairing; N recounted at build"
+  },
+  "swmt-kda": {
+   "d_ffn": 2240,
+   "N": null,
+   "delta_pct": null,
+   "note": "inherits kda d_ffn for exact pairing; N recounted at build"
+  },
+  "steadyslot-kda": {
+   "d_ffn": 2176,
+   "N": 132202318,
+   "delta_pct": -0.1770519976320781
+  },
+  "steadyslot-ckda": {
+   "d_ffn": 2176,
+   "N": 132202318,
+   "delta_pct": -0.1770519976320781
+  },
+  "steadyslot-rwkv7": {
+   "d_ffn": 3136,
+   "N": 131810768,
+   "delta_pct": -0.472702451282423
+  },
+  "gsa": {
+   "d_ffn": 2112,
+   "N": 132447168,
+   "delta_pct": 0.007828639773839295
+  },
+  "mesanet": {
+   "d_ffn": 2304,
+   "N": 132718212,
+   "delta_pct": 0.21248776775035338
+  },
+  "hgrn2": {
+   "d_ffn": 2304,
+   "N": 132457536,
+   "delta_pct": 0.01565727954767859
+  },
+  "comba": {
+   "d_ffn": 2112,
+   "N": 132749640,
+   "delta_pct": 0.23621833206480374
+  },
+  "gdn2": {
+   "d_ffn": 1856,
+   "N": 133246818,
+   "delta_pct": 0.6116260737196912
+  }
+ }
+}

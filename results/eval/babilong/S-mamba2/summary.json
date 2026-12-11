@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/S2/mamba2/final",
+ "arm": "mamba2",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.1493,
+ "by_length": {
+  "0k": {
+   "qa1": 52.0,
+   "qa2": 52.0,
+   "qa3": 49.0,
+   "qa4": 74.0,
+   "qa5": 88.0,
+   "mean": 63.0
+  },
+  "1k": {
+   "qa1": 48.0,
+   "qa2": 38.0,
+   "qa3": 39.0,
+   "qa4": 39.0,
+   "qa5": 86.0,
+   "mean": 50.0
+  },
+  "2k": {
+   "qa1": 43.0,
+   "qa2": 35.0,
+   "qa3": 44.0,
+   "qa4": 25.0,
+   "qa5": 83.0,
+   "mean": 46.0
+  },
+  "4k": {
+   "qa1": 33.0,
+   "qa2": 29.0,
+   "qa3": 40.0,
+   "qa4": 24.0,
+   "qa5": 73.0,
+   "mean": 39.8
+  }
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "frozen_at": "2026-12-07T15:51:00Z",
+ "protocol": "P1 prospective regularized adaptation (LoRA r=16, alpha=32, lr=1.5e-4, 384 steps, selected on dev prior to T**)",
+ "git_commit": "f8e319ad920fc10ede25842228c6e982fe03f0f9",
+ "git_branch": "steadymem-takeover-20261124",
+ "git_dirty": false,
+ "prior_frozen_tstar_commit": "50bb0be",
+ "tstar2_cases": "runs/fair/task/Tstar2.jsonl.gz",
+ "tstar2_seed": 2026121099,
+ "tstar2_sha256": "f2f30b9f04b93898a9d51f78c713f6c3df3bcba49ced7ca8c77be53b184ecb3f",
+ "tstar2_rows": 53760,
+ "tstar2_worlds": 2688,
+ "checkpoints": [
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-s0/final",
+   "bytes": 1263773288,
+   "sha256": "5e6e4dab3ef7a65fd957a6a02048f4bb173a3b027ade800b28f7356a8aed63cd"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-s1/final",
+   "bytes": 1263773288,
+   "sha256": "1412d60a1104d5be32b98cb5619f45bf7f6388d5e25162e9011c22661d0f8f56"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-s2/final",
+   "bytes": 1263773288,
+   "sha256": "6a49cc806e1f382b5f26f5db97100b1696b44f9780fa7516ac782dbe9c400e77"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-s3/final",
+   "bytes": 1263773288,
+   "sha256": "0ad6bb3cd04f70b98116b5a169cd01b3562f3316774909ca8d89f56f7ea13731"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-s4/final",
+   "bytes": 1263773288,
+   "sha256": "fd08bcca56c82a486554313c16fe53e3af650310b7e05418a74b9fbf6b8f0189"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-hybrid-s0/final",
+   "bytes": 1260970384,
+   "sha256": "b6ccc808c98877a53fae095686f6629d956dbde3f0e6e3a5173af7296fe70b20"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-hybrid-s1/final",
+   "bytes": 1260970384,
+   "sha256": "e64f6fef75000475a151d64bf019eb3897bd2ccc1bde59c320d9524c6e87f4ea"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-hybrid-s2/final",
+   "bytes": 1260970384,
+   "sha256": "83d8f68da4eac1e7154552ea37426d7241df9e262405427a0ef05fb94fd28a8c"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-hybrid-s3/final",
+   "bytes": 1260970384,
+   "sha256": "0f76fe73708655ec1ab589db0bb5b72d8ea951d7f153e2a8165fae1f508fdaf2"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/kda-hybrid-s4/final",
+   "bytes": 1260970384,
+   "sha256": "58ace60abb1bbd3b9958df4bc04eb1b22366fb8557a7c1d721afa01376647cb0"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/rwkv7-s0/final",
+   "bytes": 1260601624,
+   "sha256": "3db821e94b0c81ca874a42719a9d13f432cd24ec088cecdedf9124332eb493c4"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/rwkv7-s1/final",
+   "bytes": 1260601624,
+   "sha256": "243375ce2d7d6ba0748ff4868f7c4e90d750ceb433b700f6d87ae937ab2121ee"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/rwkv7-s2/final",
+   "bytes": 1260601624,
+   "sha256": "06dd7f40581a344056d37c273718dd833803ef0f69a93a6d6de54bd2f4ef881e"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/rwkv7-s3/final",
+   "bytes": 1260601624,
+   "sha256": "1b52540be2154334c004c7c09c22a2a5ab4a2a43683dc195db175e49570693b4"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/rwkv7-s4/final",
+   "bytes": 1260601624,
+   "sha256": "ab58319cb411819d2c3ae4ea1a1ecfc7c52b7892b716cea060b028bcecad6985"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-kda-s0/final",
+   "bytes": 1262374112,
+   "sha256": "56636dcc50d1ddd18ff15bf3e0a4fa290d0ef0c80b6377368438eee6a5b1553f"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-kda-s1/final",
+   "bytes": 1262374112,
+   "sha256": "9134c7b0c89762a67b41c343952572b7b64c152746ae113030325e356c116bff"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-kda-s2/final",
+   "bytes": 1262374112,
+   "sha256": "840b76056cefa9bc6b3f12f47673cf615bd5520e2e39d55efb9e794a09f20f2a"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-kda-s3/final",
+   "bytes": 1262374112,
+   "sha256": "d07265b12e681808a1b85ee60fcfeec9e9072b4da7d0dd379fdfd4bf00ac15d2"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-kda-s4/final",
+   "bytes": 1262374112,
+   "sha256": "6c97ba69ef4ed14574614fffa9dd8e89ee57f00c00a09bc92116fe37841ed39d"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-rwkv7-s0/final",
+   "bytes": 1258876216,
+   "sha256": "7f41bd53937c13c27557c92384c5689d8b70421e161265fdfbdae7292743dc6b"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-rwkv7-s1/final",
+   "bytes": 1258876216,
+   "sha256": "647fbe8a91ac901c4af3d4d7838600b2dc8382fe5dd074d9af31e14f67250449"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-rwkv7-s2/final",
+   "bytes": 1258876216,
+   "sha256": "91b86a7f59926b0a7aa4b7f73abd3c7bd050c127190b47fbfba6b8c226930f2b"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-rwkv7-s3/final",
+   "bytes": 1258876216,
+   "sha256": "ae2155b0c90a72013e83c0f321e3a161f6445b0f9817da1963669c699d41d967"
+  },
+  {
+   "path": "runs/fair/adapt/M-p1b-lora/steadyslot-rwkv7-s4/final",
+   "bytes": 1258876216,
+   "sha256": "20c5eea99521a56053eb1d65f4d9ee5e14c3b35d4414a6cf047c8297c1d7a884"
+  }
+ ]
+}

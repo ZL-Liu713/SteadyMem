@@ -1,0 +1,152 @@
+{
+ "steadyslot-rwkv7": {
+  "8192": {
+   "params": 131810328,
+   "state_bytes": 8063856,
+   "prefill_s": 0.1284,
+   "decode_ms": 34.803,
+   "peak_gb": 1.857
+  },
+  "16384": {
+   "params": 131810328,
+   "state_bytes": 8063856,
+   "prefill_s": 0.2399,
+   "decode_ms": 34.496,
+   "peak_gb": 3.153
+  },
+  "32768": {
+   "params": 131810328,
+   "state_bytes": 8063856,
+   "prefill_s": 0.4349,
+   "decode_ms": 35.071,
+   "peak_gb": 5.744
+  },
+  "65536": {
+   "params": 131810328,
+   "state_bytes": 8063856,
+   "prefill_s": 0.8602,
+   "decode_ms": 39.749,
+   "peak_gb": 10.928
+  }
+ },
+ "steadyslot-kda": {
+  "8192": {
+   "params": 132201878,
+   "state_bytes": 8377200,
+   "prefill_s": 0.0946,
+   "decode_ms": 34.126,
+   "peak_gb": 1.859
+  },
+  "16384": {
+   "params": 132201878,
+   "state_bytes": 8377200,
+   "prefill_s": 0.1603,
+   "decode_ms": 32.737,
+   "peak_gb": 3.155
+  },
+  "32768": {
+   "params": 132201878,
+   "state_bytes": 8377200,
+   "prefill_s": 0.3018,
+   "decode_ms": 33.213,
+   "peak_gb": 5.746
+  },
+  "65536": {
+   "params": 132201878,
+   "state_bytes": 8377200,
+   "prefill_s": 0.6202,
+   "decode_ms": 32.407,
+   "peak_gb": 10.929
+  }
+ },
+ "gsa": {
+  "8192": {
+   "params": 132447168,
+   "state_bytes": 5308416,
+   "prefill_s": 0.0987,
+   "decode_ms": 27.528,
+   "peak_gb": 1.636
+  },
+  "16384": {
+   "params": 132447168,
+   "state_bytes": 5308416,
+   "prefill_s": 0.1739,
+   "decode_ms": 26.089,
+   "peak_gb": 2.704
+  },
+  "32768": {
+   "params": 132447168,
+   "state_bytes": 5308416,
+   "prefill_s": 0.2909,
+   "decode_ms": 24.239,
+   "peak_gb": 4.839
+  },
+  "65536": {
+   "params": 132447168,
+   "state_bytes": 5308416,
+   "prefill_s": 0.5946,
+   "decode_ms": 24.286,
+   "peak_gb": 9.109
+  }
+ },
+ "kda-hybrid": {
+  "8192": {
+   "params": 132033470,
+   "state_bytes": 153427968,
+   "prefill_s": 0.115,
+   "decode_ms": 28.37,
+   "peak_gb": 1.802
+  },
+  "16384": {
+   "params": 132033470,
+   "state_bytes": 304422912,
+   "prefill_s": 0.2094,
+   "decode_ms": 29.09,
+   "peak_gb": 3.04
+  },
+  "32768": {
+   "params": 132033470,
+   "state_bytes": 606412800,
+   "prefill_s": 0.481,
+   "decode_ms": 29.877,
+   "peak_gb": 5.514
+  },
+  "65536": {
+   "params": 132033470,
+   "state_bytes": 1210392576,
+   "prefill_s": 1.3589,
+   "decode_ms": 40.374,
+   "peak_gb": 10.464
+  }
+ },
+ "attn": {
+  "8192": {
+   "params": 132436800,
+   "state_bytes": 679394304,
+   "prefill_s": 0.2835,
+   "decode_ms": 134.961,
+   "peak_gb": 2.37
+  },
+  "16384": {
+   "params": 132436800,
+   "state_bytes": 1358871552,
+   "prefill_s": 0.5318,
+   "decode_ms": 127.583,
+   "peak_gb": 4.173
+  },
+  "32768": {
+   "params": 132436800,
+   "state_bytes": 2717826048,
+   "prefill_s": 1.3091,
+   "decode_ms": 151.089,
+   "peak_gb": 7.781
+  },
+  "65536": {
+   "params": 132436800,
+   "state_bytes": 5435735040,
+   "prefill_s": 4.2671,
+   "decode_ms": 185.441,
+   "peak_gb": 14.995
+  }
+ }
+}

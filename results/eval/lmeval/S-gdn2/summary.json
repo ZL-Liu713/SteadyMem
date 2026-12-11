@@ -1,0 +1,31 @@
+{
+ "model": "runs/fair/pretrain/S2/gdn2/final",
+ "limit": null,
+ "tasks": {
+  "arc_challenge": {
+   "metric": "acc_norm",
+   "value": 25.09
+  },
+  "arc_easy": {
+   "metric": "acc_norm",
+   "value": 46.42
+  },
+  "hellaswag": {
+   "metric": "acc_norm",
+   "value": 34.37
+  },
+  "lambada_openai": {
+   "metric": "acc",
+   "value": 27.4
+  },
+  "piqa": {
+   "metric": "acc_norm",
+   "value": 62.35
+  },
+  "winogrande": {
+   "metric": "acc",
+   "value": 51.62
+  }
+ },
+ "mean_acc": 41.21
+}

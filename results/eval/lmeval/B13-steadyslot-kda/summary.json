@@ -1,0 +1,31 @@
+{
+ "model": "runs/fair/pretrain/B13/steadyslot-kda/final",
+ "limit": null,
+ "tasks": {
+  "arc_challenge": {
+   "metric": "acc_norm",
+   "value": 37.97
+  },
+  "arc_easy": {
+   "metric": "acc_norm",
+   "value": 67.34
+  },
+  "hellaswag": {
+   "metric": "acc_norm",
+   "value": 57.96
+  },
+  "lambada_openai": {
+   "metric": "acc",
+   "value": 50.16
+  },
+  "piqa": {
+   "metric": "acc_norm",
+   "value": 73.07
+  },
+  "winogrande": {
+   "metric": "acc",
+   "value": 58.64
+  }
+ },
+ "mean_acc": 57.52
+}

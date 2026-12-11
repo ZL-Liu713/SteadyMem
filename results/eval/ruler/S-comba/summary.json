@@ -1,0 +1,24 @@
+{
+ "model": "runs/fair/pretrain/S2/comba/final",
+ "tasks": {
+  "niah_multikey_1": {
+   "score": 14.5,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "niah_multivalue": {
+   "score": 7.75,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "vt": {
+   "score": 0.9,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "variable_tracking"
+  }
+ },
+ "mean": 7.72
+}
