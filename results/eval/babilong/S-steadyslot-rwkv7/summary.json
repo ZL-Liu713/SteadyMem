@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/S2/steadyslot-rwkv7/final",
+ "arm": "steadyslot-rwkv7",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.1439,
+ "by_length": {
+  "0k": {
+   "qa1": 53.0,
+   "qa2": 51.0,
+   "qa3": 48.0,
+   "qa4": 79.0,
+   "qa5": 86.0,
+   "mean": 63.4
+  },
+  "1k": {
+   "qa1": 48.0,
+   "qa2": 46.0,
+   "qa3": 37.0,
+   "qa4": 69.0,
+   "qa5": 86.0,
+   "mean": 57.2
+  },
+  "2k": {
+   "qa1": 43.0,
+   "qa2": 38.0,
+   "qa3": 45.0,
+   "qa4": 56.0,
+   "qa5": 81.0,
+   "mean": 52.6
+  },
+  "4k": {
+   "qa1": 34.0,
+   "qa2": 31.0,
+   "qa3": 37.0,
+   "qa4": 40.0,
+   "qa5": 72.0,
+   "mean": 42.8
+  }
+ }
+}

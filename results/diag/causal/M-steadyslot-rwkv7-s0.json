@@ -1,0 +1,104 @@
+{
+  "model": "runs/fair/adapt/M-p4/steadyslot-rwkv7-s0/final",
+  "n_target_cases": 1152,
+  "interventions": {
+    "baseline": {
+      "n_cases": 1152,
+      "n_worlds": 384,
+      "joint_1k": 57.29,
+      "k2_1k": 90.62,
+      "k8_1k": 35.42,
+      "k8_t0b_1k": 78.12,
+      "lenient_subset": 80.21,
+      "crosstalk_subset": 11.02,
+      "seconds": 306.0
+    },
+    "mask_slots": {
+      "n_cases": 1152,
+      "n_worlds": 384,
+      "joint_1k": 4.95,
+      "k2_1k": 8.33,
+      "k8_1k": 8.33,
+      "k8_t0b_1k": 76.04,
+      "lenient_subset": 44.27,
+      "crosstalk_subset": 8.42,
+      "seconds": 106.2
+    },
+    "zero_slot_v": {
+      "n_cases": 1152,
+      "n_worlds": 384,
+      "joint_1k": 20.31,
+      "k2_1k": 46.88,
+      "k8_1k": 9.38,
+      "k8_t0b_1k": 78.12,
+      "lenient_subset": 61.55,
+      "crosstalk_subset": 12.07,
+      "seconds": 98.2
+    },
+    "shuffle_slots": {
+      "n_cases": 1152,
+      "n_worlds": 384,
+      "joint_1k": 9.64,
+      "k2_1k": 17.71,
+      "k8_1k": 8.33,
+      "k8_t0b_1k": 78.12,
+      "lenient_subset": 51.74,
+      "crosstalk_subset": 8.77,
+      "seconds": 103.6
+    }
+  },
+  "same_slot_routing": {
+    "n_worlds_matched": 96,
+    "num_slots": 64,
+    "random_chance_pct": 1.562,
+    "layers": {
+      "3": {
+        "n_pairs": 240,
+        "same_top1_pct": 68.13,
+        "same_soft_pct": 48.41,
+        "diff_top1_pct": 39.88,
+        "diff_soft_pct": 30.08,
+        "lift_vs_random": 43.6,
+        "lift_vs_diff": 1.71
+      },
+      "7": {
+        "n_pairs": 240,
+        "same_top1_pct": 47.17,
+        "same_soft_pct": 31.17,
+        "diff_top1_pct": 33.3,
+        "diff_soft_pct": 21.19,
+        "lift_vs_random": 30.19,
+        "lift_vs_diff": 1.42
+      },
+      "11": {
+        "n_pairs": 240,
+        "same_top1_pct": 36.13,
+        "same_soft_pct": 24.5,
+        "diff_top1_pct": 25.77,
+        "diff_soft_pct": 18.12,
+        "lift_vs_random": 23.12,
+        "lift_vs_diff": 1.4
+      },
+      "15": {
+        "n_pairs": 240,
+        "same_top1_pct": 52.98,
+        "same_soft_pct": 37.39,
+        "diff_top1_pct": 45.09,
+        "diff_soft_pct": 32.32,
+        "lift_vs_random": 33.9,
+        "lift_vs_diff": 1.17
+      },
+      "19": {
+        "n_pairs": 240,
+        "same_top1_pct": 77.41,
+        "same_soft_pct": 58.29,
+        "diff_top1_pct": 76.01,
+        "diff_soft_pct": 57.19,
+        "lift_vs_random": 49.54,
+        "lift_vs_diff": 1.02
+      }
+    },
+    "mean_same_top1_pct": 56.36,
+    "mean_diff_top1_pct": 44.01
+  }
+}

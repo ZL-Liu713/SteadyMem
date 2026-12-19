@@ -1,0 +1,31 @@
+{
+ "model": "runs/fair/pretrain/M-seed4242/rwkv7/final",
+ "limit": null,
+ "tasks": {
+  "arc_challenge": {
+   "metric": "acc_norm",
+   "value": 30.12
+  },
+  "arc_easy": {
+   "metric": "acc_norm",
+   "value": 55.26
+  },
+  "hellaswag": {
+   "metric": "acc_norm",
+   "value": 44.06
+  },
+  "lambada_openai": {
+   "metric": "acc",
+   "value": 36.72
+  },
+  "piqa": {
+   "metric": "acc_norm",
+   "value": 67.52
+  },
+  "winogrande": {
+   "metric": "acc",
+   "value": 53.35
+  }
+ },
+ "mean_acc": 47.84
+}

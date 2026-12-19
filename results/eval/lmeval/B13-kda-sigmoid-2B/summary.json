@@ -1,0 +1,31 @@
+{
+ "model": "runs/fair/pretrain/B13/kda-sigmoid-2B/final",
+ "limit": null,
+ "tasks": {
+  "arc_challenge": {
+   "metric": "acc_norm",
+   "value": 41.38
+  },
+  "arc_easy": {
+   "metric": "acc_norm",
+   "value": 68.35
+  },
+  "hellaswag": {
+   "metric": "acc_norm",
+   "value": 58.07
+  },
+  "lambada_openai": {
+   "metric": "acc",
+   "value": 49.58
+  },
+  "piqa": {
+   "metric": "acc_norm",
+   "value": 73.23
+  },
+  "winogrande": {
+   "metric": "acc",
+   "value": 59.27
+  }
+ },
+ "mean_acc": 58.31
+}

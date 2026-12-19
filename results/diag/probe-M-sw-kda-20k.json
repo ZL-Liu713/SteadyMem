@@ -1,0 +1,49 @@
+{
+  "model": "runs/fair/pretrain/M/sw-kda/checkpoint.pt",
+  "gap": 1024,
+  "n_cases": 16,
+  "n_kda_layers": 20,
+  "select_gate": {
+    "fact": {
+      "mean": 0.94441,
+      "std": 0.13244,
+      "min": 0.00049,
+      "p05": 0.70848,
+      "p10": 0.86743,
+      "p50": 0.98892,
+      "p90": 0.99836,
+      "max": 1.0,
+      "frac_below_0.5": 0.02573,
+      "frac_below_0.9": 0.12465
+    },
+    "filler": {
+      "mean": 0.91191,
+      "std": 0.17413,
+      "min": 0.00029,
+      "p05": 0.49991,
+      "p10": 0.73653,
+      "p50": 0.98216,
+      "p90": 0.99784,
+      "max": 1.0,
+      "frac_below_0.5": 0.05001,
+      "frac_below_0.9": 0.20435
+    },
+    "query": {
+      "mean": 0.95096,
+      "std": 0.12196,
+      "min": 0.00262,
+      "p05": 0.75969,
+      "p10": 0.89334,
+      "p50": 0.9897,
+      "p90": 0.99834,
+      "max": 0.99999,
+      "frac_below_0.5": 0.02215,
+      "frac_below_0.9": 0.10586
+    }
+  },
+  "log_alpha_fact_mean": -0.77383,
+  "log_alpha_filler_mean": -0.63971,
+  "beta_fact_mean": 0.58175,
+  "beta_filler_mean": 0.53101,
+  "slow_channel_frac_gt_half": 0.10075
+}

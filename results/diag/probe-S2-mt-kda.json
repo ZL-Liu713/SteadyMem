@@ -1,0 +1,16 @@
+{
+  "model": "runs/fair/pretrain/S2/mt-kda/final",
+  "gap": 1024,
+  "n_cases": 16,
+  "n_kda_layers": 18,
+  "select_gate": {
+    "fact": null,
+    "filler": null,
+    "query": null
+  },
+  "log_alpha_fact_mean": -0.70526,
+  "log_alpha_filler_mean": -0.58096,
+  "beta_fact_mean": 0.53241,
+  "beta_filler_mean": 0.45306,
+  "slow_channel_frac_gt_half": 0.19465
+}

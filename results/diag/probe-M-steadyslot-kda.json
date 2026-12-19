@@ -1,0 +1,76 @@
+{
+  "model": "runs/fair/adapt/M-p4/steadyslot-kda-s0/final",
+  "n_cases": 32,
+  "layers": {
+    "3": {
+      "w_fact_mean": 0.1253,
+      "w_fill_mean": 0.0839,
+      "w_fact_p90": 0.2104,
+      "w_fill_p50": 0.0719,
+      "gamma_fact_chunk": 0.1015,
+      "gamma_fill_chunk": 0.0461,
+      "route_max_p": 0.4724,
+      "active_slots": 2.9665,
+      "query_slot_mass": 0.0255,
+      "route_scale_mean": 12.422,
+      "write_alpha_mean": 0.876,
+      "empty_bias_mean": -4.268
+    },
+    "7": {
+      "w_fact_mean": 0.1421,
+      "w_fill_mean": 0.0898,
+      "w_fact_p90": 0.2645,
+      "w_fill_p50": 0.0846,
+      "gamma_fact_chunk": 0.1962,
+      "gamma_fill_chunk": 0.0372,
+      "route_max_p": 0.6616,
+      "active_slots": 5.4107,
+      "query_slot_mass": 0.0302,
+      "route_scale_mean": 20.091,
+      "write_alpha_mean": 1.722,
+      "empty_bias_mean": -3.084
+    },
+    "11": {
+      "w_fact_mean": 0.2157,
+      "w_fill_mean": 0.2008,
+      "w_fact_p90": 0.4428,
+      "w_fill_p50": 0.2002,
+      "gamma_fact_chunk": 0.3025,
+      "gamma_fill_chunk": 0.0224,
+      "route_max_p": 0.7215,
+      "active_slots": 6.9576,
+      "query_slot_mass": 0.0217,
+      "route_scale_mean": 20.023,
+      "write_alpha_mean": 3.664,
+      "empty_bias_mean": -3.332
+    },
+    "15": {
+      "w_fact_mean": 0.3272,
+      "w_fill_mean": 0.2974,
+      "w_fact_p90": 0.6802,
+      "w_fill_p50": 0.286,
+      "gamma_fact_chunk": 0.431,
+      "gamma_fill_chunk": 0.0259,
+      "route_max_p": 0.8853,
+      "active_slots": 9.0804,
+      "query_slot_mass": 0.0249,
+      "route_scale_mean": 24.159,
+      "write_alpha_mean": 6.027,
+      "empty_bias_mean": -2.241
+    },
+    "19": {
+      "w_fact_mean": 0.199,
+      "w_fill_mean": 0.1394,
+      "w_fact_p90": 0.4192,
+      "w_fill_p50": 0.1203,
+      "gamma_fact_chunk": 0.1884,
+      "gamma_fill_chunk": 0.0185,
+      "route_max_p": 0.8078,
+      "active_slots": 3.5759,
+      "query_slot_mass": 0.0178,
+      "route_scale_mean": 20.52,
+      "write_alpha_mean": 2.966,
+      "empty_bias_mean": -4.838
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "model": "runs/fair/pretrain/S2/sw-kda/final",
+  "gap": 1024,
+  "n_cases": 16,
+  "n_kda_layers": 18,
+  "select_gate": {
+    "fact": {
+      "mean": 0.96147,
+      "std": 0.10042,
+      "min": 0.01514,
+      "p05": 0.81358,
+      "p10": 0.91568,
+      "p50": 0.99247,
+      "p90": 0.99871,
+      "max": 0.99999,
+      "frac_below_0.5": 0.01433,
+      "frac_below_0.9": 0.08704
+    },
+    "filler": {
+      "mean": 0.93269,
+      "std": 0.14739,
+      "min": 0.00167,
+      "p05": 0.63166,
+      "p10": 0.82105,
+      "p50": 0.98697,
+      "p90": 0.99829,
+      "max": 1.0,
+      "frac_below_0.5": 0.03382,
+      "frac_below_0.9": 0.15733
+    },
+    "query": {
+      "mean": 0.96638,
+      "std": 0.09385,
+      "min": 0.01094,
+      "p05": 0.85259,
+      "p10": 0.93295,
+      "p50": 0.99292,
+      "p90": 0.9987,
+      "max": 0.99996,
+      "frac_below_0.5": 0.01215,
+      "frac_below_0.9": 0.07066
+    }
+  },
+  "log_alpha_fact_mean": -0.8797,
+  "log_alpha_filler_mean": -0.70887,
+  "beta_fact_mean": 0.5756,
+  "beta_filler_mean": 0.52034,
+  "slow_channel_frac_gt_half": 0.09092
+}

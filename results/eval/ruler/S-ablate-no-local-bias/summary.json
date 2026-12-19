@@ -1,0 +1,24 @@
+{
+ "model": "runs/fair/pretrain/S2-ablate/no-local-bias/final",
+ "tasks": {
+  "niah_multikey_1": {
+   "score": 12.0,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "niah_multivalue": {
+   "score": 15.38,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "vt": {
+   "score": 3.4,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "variable_tracking"
+  }
+ },
+ "mean": 10.26
+}

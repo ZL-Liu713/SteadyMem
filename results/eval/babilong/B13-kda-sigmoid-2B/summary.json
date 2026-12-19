@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/B13/kda-sigmoid-2B/final",
+ "arm": "kda",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.2473,
+ "by_length": {
+  "0k": {
+   "qa1": 60.0,
+   "qa2": 40.0,
+   "qa3": 43.0,
+   "qa4": 83.0,
+   "qa5": 88.0,
+   "mean": 62.8
+  },
+  "1k": {
+   "qa1": 46.0,
+   "qa2": 42.0,
+   "qa3": 41.0,
+   "qa4": 57.0,
+   "qa5": 84.0,
+   "mean": 54.0
+  },
+  "2k": {
+   "qa1": 47.0,
+   "qa2": 32.0,
+   "qa3": 36.0,
+   "qa4": 56.0,
+   "qa5": 82.0,
+   "mean": 50.6
+  },
+  "4k": {
+   "qa1": 39.0,
+   "qa2": 26.0,
+   "qa3": 28.0,
+   "qa4": 36.0,
+   "qa5": 75.0,
+   "mean": 40.8
+  }
+ }
+}

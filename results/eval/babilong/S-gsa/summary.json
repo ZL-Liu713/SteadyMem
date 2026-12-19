@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/S2/gsa/final",
+ "arm": "gsa",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.2315,
+ "by_length": {
+  "0k": {
+   "qa1": 52.0,
+   "qa2": 35.0,
+   "qa3": 32.0,
+   "qa4": 64.0,
+   "qa5": 73.0,
+   "mean": 51.2
+  },
+  "1k": {
+   "qa1": 42.0,
+   "qa2": 37.0,
+   "qa3": 29.0,
+   "qa4": 46.0,
+   "qa5": 69.0,
+   "mean": 44.6
+  },
+  "2k": {
+   "qa1": 41.0,
+   "qa2": 29.0,
+   "qa3": 25.0,
+   "qa4": 43.0,
+   "qa5": 71.0,
+   "mean": 41.8
+  },
+  "4k": {
+   "qa1": 33.0,
+   "qa2": 28.0,
+   "qa3": 22.0,
+   "qa4": 24.0,
+   "qa5": 69.0,
+   "mean": 35.2
+  }
+ }
+}

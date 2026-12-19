@@ -1,0 +1,70 @@
+{
+ "steadyslot-v4-kda": {
+  "8191": {
+   "params": 1363441024,
+   "state_bytes": 52051248,
+   "resident_storage_bytes": 52051248,
+   "resident_after_step1": 52149936,
+   "resident_after_decode": 42577200,
+   "state_bytes_after_decode": 42577200,
+   "prefill_s": 0.7695,
+   "decode_ms": 60.497,
+   "peak_gb": 6.953
+  },
+  "8192": {
+   "params": 1363441024,
+   "state_bytes": 52149936,
+   "resident_storage_bytes": 52149936,
+   "resident_after_step1": 39616560,
+   "resident_after_decode": 42675888,
+   "state_bytes_after_decode": 42675888,
+   "prefill_s": 0.7722,
+   "decode_ms": 60.536,
+   "peak_gb": 6.953
+  },
+  "8319": {
+   "params": 1363441024,
+   "state_bytes": 52051248,
+   "resident_storage_bytes": 52051248,
+   "resident_after_step1": 52149936,
+   "resident_after_decode": 42577200,
+   "state_bytes_after_decode": 42577200,
+   "prefill_s": 0.7807,
+   "decode_ms": 61.236,
+   "peak_gb": 6.975
+  },
+  "16384": {
+   "params": 1363441024,
+   "state_bytes": 52149936,
+   "resident_storage_bytes": 52149936,
+   "resident_after_step1": 39616560,
+   "resident_after_decode": 42675888,
+   "state_bytes_after_decode": 42675888,
+   "prefill_s": 1.5582,
+   "decode_ms": 60.805,
+   "peak_gb": 8.401
+  },
+  "32768": {
+   "params": 1363441024,
+   "state_bytes": 52149936,
+   "resident_storage_bytes": 52149936,
+   "resident_after_step1": 39616560,
+   "resident_after_decode": 42675888,
+   "state_bytes_after_decode": 42675888,
+   "prefill_s": 3.1038,
+   "decode_ms": 59.974,
+   "peak_gb": 11.297
+  },
+  "65536": {
+   "params": 1363441024,
+   "state_bytes": 52149936,
+   "resident_storage_bytes": 52149936,
+   "resident_after_step1": 39616560,
+   "resident_after_decode": 42675888,
+   "state_bytes_after_decode": 42675888,
+   "prefill_s": 6.161,
+   "decode_ms": 62.124,
+   "peak_gb": 17.088
+  }
+ }
+}
