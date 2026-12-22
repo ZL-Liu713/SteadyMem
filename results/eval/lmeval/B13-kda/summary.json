@@ -1,0 +1,31 @@
+{
+ "model": "models/KDA-Sigmoid-1.3B-100B",
+ "limit": null,
+ "tasks": {
+  "arc_challenge": {
+   "metric": "acc_norm",
+   "value": 40.87
+  },
+  "arc_easy": {
+   "metric": "acc_norm",
+   "value": 68.22
+  },
+  "hellaswag": {
+   "metric": "acc_norm",
+   "value": 59.31
+  },
+  "lambada_openai": {
+   "metric": "acc",
+   "value": 50.4
+  },
+  "piqa": {
+   "metric": "acc_norm",
+   "value": 74.16
+  },
+  "winogrande": {
+   "metric": "acc",
+   "value": 61.09
+  }
+ },
+ "mean_acc": 59.01
+}

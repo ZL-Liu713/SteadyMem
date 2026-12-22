@@ -1,0 +1,24 @@
+{
+ "model": "models/kda-sigmoid-hybrid-1.3B-100B",
+ "tasks": {
+  "niah_multikey_1": {
+   "score": 66.0,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "niah_multivalue": {
+   "score": 31.13,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "vt": {
+   "score": 1.7,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "variable_tracking"
+  }
+ },
+ "mean": 32.94
+}

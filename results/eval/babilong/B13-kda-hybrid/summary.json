@@ -1,0 +1,44 @@
+{
+ "model": "models/kda-sigmoid-hybrid-1.3B-100B",
+ "arm": "kda-hybrid",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.1932,
+ "by_length": {
+  "0k": {
+   "qa1": 50.0,
+   "qa2": 53.0,
+   "qa3": 54.0,
+   "qa4": 84.0,
+   "qa5": 86.0,
+   "mean": 65.4
+  },
+  "1k": {
+   "qa1": 39.0,
+   "qa2": 38.0,
+   "qa3": 45.0,
+   "qa4": 55.0,
+   "qa5": 80.0,
+   "mean": 51.4
+  },
+  "2k": {
+   "qa1": 36.0,
+   "qa2": 35.0,
+   "qa3": 39.0,
+   "qa4": 53.0,
+   "qa5": 78.0,
+   "mean": 48.2
+  },
+  "4k": {
+   "qa1": 32.0,
+   "qa2": 22.0,
+   "qa3": 32.0,
+   "qa4": 39.0,
+   "qa5": 64.0,
+   "mean": 37.8
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "dataset": "G1-Extrap-8k16k32k",
+  "file": "runs/fair/task/g1_blind_r6.jsonl.gz",
+  "sha256": "571e498c7c7ac0a65519fe681bdd0c2c14b4dc6b018da93fe17f9a714d322381",
+  "seed": 2026121901,
+  "split": "I",
+  "loads": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "gaps": [
+    8192,
+    16384,
+    32768
+  ],
+  "per_cell_base_worlds": 16,
+  "n_worlds": 384,
+  "n_cases": 1152,
+  "mean_total_len_by_gap": {
+    "8192": 8377.6,
+    "16384": 16571.8,
+    "32768": 32953.2
+  }
+}

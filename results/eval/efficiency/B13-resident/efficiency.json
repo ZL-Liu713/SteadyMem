@@ -1,0 +1,239 @@
+{
+ "steadyslot-kda": {
+  "8191": {
+   "params": 1363244128,
+   "state_bytes": 52026624,
+   "resident_storage_bytes": 52026624,
+   "resident_after_step1": 52125312,
+   "resident_after_decode": 42552576,
+   "state_bytes_after_decode": 42552576,
+   "prefill_s": 0.6496,
+   "decode_ms": 42.888,
+   "peak_gb": 6.949
+  },
+  "8192": {
+   "params": 1363244128,
+   "state_bytes": 52125312,
+   "resident_storage_bytes": 52125312,
+   "resident_after_step1": 39591936,
+   "resident_after_decode": 42651264,
+   "state_bytes_after_decode": 42651264,
+   "prefill_s": 0.66,
+   "decode_ms": 44.611,
+   "peak_gb": 6.949
+  },
+  "8193": {
+   "params": 1363244128,
+   "state_bytes": 39591936,
+   "resident_storage_bytes": 39591936,
+   "resident_after_step1": 39690624,
+   "resident_after_decode": 42749952,
+   "state_bytes_after_decode": 42749952,
+   "prefill_s": 0.6514,
+   "decode_ms": 43.209,
+   "peak_gb": 6.955
+  },
+  "16384": {
+   "params": 1363244128,
+   "state_bytes": 52125312,
+   "resident_storage_bytes": 52125312,
+   "resident_after_step1": 39591936,
+   "resident_after_decode": 42651264,
+   "state_bytes_after_decode": 42651264,
+   "prefill_s": 1.2971,
+   "decode_ms": 44.582,
+   "peak_gb": 8.394
+  },
+  "32768": {
+   "params": 1363244128,
+   "state_bytes": 52125312,
+   "resident_storage_bytes": 52125312,
+   "resident_after_step1": 39591936,
+   "resident_after_decode": 42651264,
+   "state_bytes_after_decode": 42651264,
+   "prefill_s": 2.6163,
+   "decode_ms": 43.525,
+   "peak_gb": 11.284
+  },
+  "65535": {
+   "params": 1363244128,
+   "state_bytes": 52026624,
+   "resident_storage_bytes": 52026624,
+   "resident_after_step1": 52125312,
+   "resident_after_decode": 42552576,
+   "state_bytes_after_decode": 42552576,
+   "prefill_s": 5.2473,
+   "decode_ms": 45.22,
+   "peak_gb": 17.064
+  },
+  "65536": {
+   "params": 1363244128,
+   "state_bytes": 52125312,
+   "resident_storage_bytes": 52125312,
+   "resident_after_step1": 39591936,
+   "resident_after_decode": 42651264,
+   "state_bytes_after_decode": 42651264,
+   "prefill_s": 5.2649,
+   "decode_ms": 44.19,
+   "peak_gb": 17.064
+  }
+ },
+ "kda-sigmoid-hybrid-1.3B-100B": {
+  "8191": {
+   "params": 1362260512,
+   "state_bytes": 825753600,
+   "resident_storage_bytes": 825753600,
+   "resident_after_step1": 825851904,
+   "resident_after_decode": 828899328,
+   "state_bytes_after_decode": 828899328,
+   "prefill_s": 0.6605,
+   "decode_ms": 38.061,
+   "peak_gb": 7.424
+  },
+  "8192": {
+   "params": 1362260512,
+   "state_bytes": 825851904,
+   "resident_storage_bytes": 825851904,
+   "resident_after_step1": 825950208,
+   "resident_after_decode": 828997632,
+   "state_bytes_after_decode": 828997632,
+   "prefill_s": 0.6595,
+   "decode_ms": 38.178,
+   "peak_gb": 7.424
+  },
+  "8193": {
+   "params": 1362260512,
+   "state_bytes": 825950208,
+   "resident_storage_bytes": 825950208,
+   "resident_after_step1": 826048512,
+   "resident_after_decode": 829095936,
+   "state_bytes_after_decode": 829095936,
+   "prefill_s": 0.6732,
+   "decode_ms": 38.404,
+   "peak_gb": 7.424
+  },
+  "16384": {
+   "params": 1362260512,
+   "state_bytes": 1631158272,
+   "resident_storage_bytes": 1631158272,
+   "resident_after_step1": 1631256576,
+   "resident_after_decode": 1634304000,
+   "state_bytes_after_decode": 1634304000,
+   "prefill_s": 1.4081,
+   "decode_ms": 38.913,
+   "peak_gb": 9.345
+  },
+  "32768": {
+   "params": 1362260512,
+   "state_bytes": 3241771008,
+   "resident_storage_bytes": 3241771008,
+   "resident_after_step1": 3241869312,
+   "resident_after_decode": 3244916736,
+   "state_bytes_after_decode": 3244916736,
+   "prefill_s": 3.1944,
+   "decode_ms": 39.03,
+   "peak_gb": 13.187
+  },
+  "65535": {
+   "params": 1362260512,
+   "state_bytes": 6462898176,
+   "resident_storage_bytes": 6462898176,
+   "resident_after_step1": 6462996480,
+   "resident_after_decode": 6466043904,
+   "state_bytes_after_decode": 6466043904,
+   "prefill_s": 7.9528,
+   "decode_ms": 62.343,
+   "peak_gb": 20.871
+  },
+  "65536": {
+   "params": 1362260512,
+   "state_bytes": 6462996480,
+   "resident_storage_bytes": 6462996480,
+   "resident_after_step1": 6463094784,
+   "resident_after_decode": 6466142208,
+   "state_bytes_after_decode": 6466142208,
+   "prefill_s": 7.9599,
+   "decode_ms": 62.267,
+   "peak_gb": 20.871
+  }
+ },
+ "KDA-Sigmoid-1.3B-100B": {
+  "8191": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "resident_storage_bytes": 27525120,
+   "resident_after_step1": 27525120,
+   "resident_after_decode": 27525120,
+   "state_bytes_after_decode": 27525120,
+   "prefill_s": 0.629,
+   "decode_ms": 43.997,
+   "peak_gb": 6.721
+  },
+  "8192": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "resident_storage_bytes": 27525120,
+   "resident_after_step1": 27525120,
+   "resident_after_decode": 27525120,
+   "state_bytes_after_decode": 27525120,
+   "prefill_s": 0.6274,
+   "decode_ms": 44.047,
+   "peak_gb": 6.722
+  },
+  "8193": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "resident_storage_bytes": 27525120,
+   "resident_after_step1": 27525120,
+   "resident_after_decode": 27525120,
+   "state_bytes_after_decode": 27525120,
+   "prefill_s": 0.6258,
+   "decode_ms": 43.874,
+   "peak_gb": 6.722
+  },
+  "16384": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "resident_storage_bytes": 27525120,
+   "resident_after_step1": 27525120,
+   "resident_after_decode": 27525120,
+   "state_bytes_after_decode": 27525120,
+   "prefill_s": 1.2455,
+   "decode_ms": 43.84,
+   "peak_gb": 7.932
+  },
+  "32768": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "resident_storage_bytes": 27525120,
+   "resident_after_step1": 27525120,
+   "resident_after_decode": 27525120,
+   "state_bytes_after_decode": 27525120,
+   "prefill_s": 2.4913,
+   "decode_ms": 44.026,
+   "peak_gb": 10.352
+  },
+  "65535": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "resident_storage_bytes": 27525120,
+   "resident_after_step1": 27525120,
+   "resident_after_decode": 27525120,
+   "state_bytes_after_decode": 27525120,
+   "prefill_s": 4.9518,
+   "decode_ms": 44.057,
+   "peak_gb": 15.192
+  },
+  "65536": {
+   "params": 1362630016,
+   "state_bytes": 27525120,
+   "resident_storage_bytes": 27525120,
+   "resident_after_step1": 27525120,
+   "resident_after_decode": 27525120,
+   "state_bytes_after_decode": 27525120,
+   "prefill_s": 4.9519,
+   "decode_ms": 43.418,
+   "peak_gb": 15.192
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/B13/steadyslot-v4-kda/final",
+ "arm": "steadyslot-kda",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.0792,
+ "by_length": {
+  "0k": {
+   "qa1": 99.0,
+   "qa2": 71.0,
+   "qa3": 57.0,
+   "qa4": 80.0,
+   "qa5": 89.0,
+   "mean": 79.2
+  },
+  "1k": {
+   "qa1": 83.0,
+   "qa2": 55.0,
+   "qa3": 60.0,
+   "qa4": 50.0,
+   "qa5": 84.0,
+   "mean": 66.4
+  },
+  "2k": {
+   "qa1": 72.0,
+   "qa2": 43.0,
+   "qa3": 48.0,
+   "qa4": 46.0,
+   "qa5": 84.0,
+   "mean": 58.6
+  },
+  "4k": {
+   "qa1": 55.0,
+   "qa2": 31.0,
+   "qa3": 35.0,
+   "qa4": 30.0,
+   "qa5": 74.0,
+   "mean": 45.0
+  }
+ }
+}

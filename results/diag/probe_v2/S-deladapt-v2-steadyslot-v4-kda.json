@@ -1,0 +1,164 @@
+{
+  "model": "runs/fair/adapt/S-v4-tmp/del-steadyslot-v4-kda-s0/final",
+  "cases": "runs/fair/task/delayed_revision.jsonl.gz",
+  "seconds": 265.1,
+  "prototype_geometry": {
+    "overall_max_abs_cos": 0.0324,
+    "overall_mean_abs_cos": 0.0007,
+    "layers": {
+      "3": {
+        "max_abs_cos": 0.0034,
+        "p95_abs_cos": 0.0009,
+        "mean_abs_cos": 0.0003,
+        "eff_rank": 64.0,
+        "num_slots": 64,
+        "head_dim": 64
+      },
+      "7": {
+        "max_abs_cos": 0.0179,
+        "p95_abs_cos": 0.0026,
+        "mean_abs_cos": 0.0006,
+        "eff_rank": 64.0,
+        "num_slots": 64,
+        "head_dim": 64
+      },
+      "11": {
+        "max_abs_cos": 0.0324,
+        "p95_abs_cos": 0.0042,
+        "mean_abs_cos": 0.0013,
+        "eff_rank": 63.99,
+        "num_slots": 64,
+        "head_dim": 64
+      },
+      "15": {
+        "max_abs_cos": 0.0108,
+        "p95_abs_cos": 0.0025,
+        "mean_abs_cos": 0.0008,
+        "eff_rank": 64.0,
+        "num_slots": 64,
+        "head_dim": 64
+      }
+    }
+  },
+  "stratified_telemetry": {
+    "n_worlds": 96,
+    "stratified_cells": 32,
+    "layers": {
+      "3": {
+        "w_init": 0.1031,
+        "w_g1_fill": 0.0256,
+        "w_rev": 0.0969,
+        "w_g2_fill": 0.0205,
+        "gamma_fact": 0.0807,
+        "gamma_fill": 0.0302,
+        "freeze_ratio": 2.68,
+        "route_max_p": 0.4507,
+        "active_slots": 13.99,
+        "query_slot_mass": 0.2273
+      },
+      "7": {
+        "w_init": 0.4192,
+        "w_g1_fill": 0.0108,
+        "w_rev": 0.0613,
+        "w_g2_fill": 0.0055,
+        "gamma_fact": 0.1085,
+        "gamma_fill": 0.0076,
+        "freeze_ratio": 14.35,
+        "route_max_p": 0.405,
+        "active_slots": 17.0,
+        "query_slot_mass": 0.3402
+      },
+      "11": {
+        "w_init": 0.6972,
+        "w_g1_fill": 0.0068,
+        "w_rev": 0.1772,
+        "w_g2_fill": 0.0035,
+        "gamma_fact": 0.1819,
+        "gamma_fill": 0.0045,
+        "freeze_ratio": 40.43,
+        "route_max_p": 0.6908,
+        "active_slots": 26.0,
+        "query_slot_mass": 0.634
+      },
+      "15": {
+        "w_init": 1.3847,
+        "w_g1_fill": 0.0082,
+        "w_rev": 0.0852,
+        "w_g2_fill": 0.0023,
+        "gamma_fact": 0.1501,
+        "gamma_fill": 0.0031,
+        "freeze_ratio": 48.31,
+        "route_max_p": 0.6443,
+        "active_slots": 20.41,
+        "query_slot_mass": 0.4981
+      }
+    }
+  },
+  "entity_attr_alignment": {
+    "n_worlds": 96,
+    "random_chance_pct": 1.562,
+    "layers": {
+      "3": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 64.58,
+        "same_ent_other_attr_top1": 76.27,
+        "diff_ent_same_attr_top1": 44.44,
+        "diff_ent_diff_attr_top1": 42.59,
+        "net_lift_vs_diff_same_attr_pp": 20.14
+      },
+      "7": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 42.13,
+        "same_ent_other_attr_top1": 69.68,
+        "diff_ent_same_attr_top1": 35.65,
+        "diff_ent_diff_attr_top1": 34.72,
+        "net_lift_vs_diff_same_attr_pp": 6.48
+      },
+      "11": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 54.28,
+        "same_ent_other_attr_top1": 65.63,
+        "diff_ent_same_attr_top1": 44.44,
+        "diff_ent_diff_attr_top1": 41.82,
+        "net_lift_vs_diff_same_attr_pp": 9.84
+      },
+      "15": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 55.67,
+        "same_ent_other_attr_top1": 69.21,
+        "diff_ent_same_attr_top1": 49.85,
+        "diff_ent_diff_attr_top1": 46.6,
+        "net_lift_vs_diff_same_attr_pp": 5.83
+      }
+    },
+    "mean_same_ent_same_attr_top1": 54.17,
+    "mean_diff_ent_same_attr_top1": 43.6,
+    "mean_net_lift_pp": 10.57
+  },
+  "equal_length_causal_knockout": {
+    "baseline": {
+      "n_worlds": 96,
+      "valid_A_acc": 30.21,
+      "valid_B_acc": 36.46,
+      "joint_AB": 12.5
+    },
+    "mask_all_slots": {
+      "n_worlds": 96,
+      "valid_A_acc": 0.0,
+      "valid_B_acc": 0.0,
+      "joint_AB": 0.0
+    },
+    "mask_target_top4": {
+      "n_worlds": 96,
+      "valid_A_acc": 29.17,
+      "valid_B_acc": 34.38,
+      "joint_AB": 10.42
+    },
+    "mask_nontarget_4": {
+      "n_worlds": 96,
+      "valid_A_acc": 28.12,
+      "valid_B_acc": 37.5,
+      "joint_AB": 11.46
+    }
+  }
+}

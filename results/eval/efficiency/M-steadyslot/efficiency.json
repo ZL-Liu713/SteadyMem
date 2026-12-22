@@ -1,0 +1,82 @@
+{
+ "kda": {
+  "8192": {
+   "params": 315932056,
+   "state_bytes": 5447680,
+   "prefill_s": 0.1686,
+   "decode_ms": 190.665,
+   "peak_gb": 2.62
+  },
+  "16384": {
+   "params": 315932056,
+   "state_bytes": 5447680,
+   "prefill_s": 0.3342,
+   "decode_ms": 36.151,
+   "peak_gb": 3.459
+  }
+ },
+ "rwkv7": {
+  "8192": {
+   "params": 315133056,
+   "state_bytes": 4730880,
+   "prefill_s": 0.2234,
+   "decode_ms": 459.831,
+   "peak_gb": 2.616
+  },
+  "16384": {
+   "params": 315133056,
+   "state_bytes": 4730880,
+   "prefill_s": 0.4035,
+   "decode_ms": 41.499,
+   "peak_gb": 3.455
+  }
+ },
+ "kda-hybrid": {
+  "8192": {
+   "params": 315232786,
+   "state_bytes": 297651200,
+   "prefill_s": 0.1855,
+   "decode_ms": 32.962,
+   "peak_gb": 2.701
+  },
+  "16384": {
+   "params": 315232786,
+   "state_bytes": 591252480,
+   "prefill_s": 0.4278,
+   "decode_ms": 31.628,
+   "peak_gb": 4.102
+  }
+ },
+ "steadyslot-kda": {
+  "8192": {
+   "params": 315582646,
+   "state_bytes": 15608040,
+   "prefill_s": 0.1762,
+   "decode_ms": 35.405,
+   "peak_gb": 2.818
+  },
+  "16384": {
+   "params": 315582646,
+   "state_bytes": 15608040,
+   "prefill_s": 0.3531,
+   "decode_ms": 35.455,
+   "peak_gb": 4.34
+  }
+ },
+ "steadyslot-rwkv7": {
+  "8192": {
+   "params": 314703396,
+   "state_bytes": 15088360,
+   "prefill_s": 0.2192,
+   "decode_ms": 45.358,
+   "peak_gb": 2.814
+  },
+  "16384": {
+   "params": 314703396,
+   "state_bytes": 15088360,
+   "prefill_s": 0.4114,
+   "decode_ms": 39.465,
+   "peak_gb": 4.336
+  }
+ }
+}

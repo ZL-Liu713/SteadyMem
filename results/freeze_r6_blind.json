@@ -1,0 +1,73 @@
+{
+  "frozen_at_utc": "2026-12-19T11:15:14Z",
+  "purpose": "Pre-evaluation cryptographic freeze of R6 blind validation splits G1_prime (64 base_ids=128W/gap) and G2_prime (64 base_ids=128W/gap)",
+  "disjoint_from": [
+    "g1_extrap_8k16k32k",
+    "g2_delayed_long_6d",
+    "delayed_revision",
+    "Tstar2",
+    "dev"
+  ],
+  "verified_zero_overlap": true,
+  "g1_blind_r6": {
+    "dataset": "G1-Extrap-8k16k32k",
+    "file": "runs/fair/task/g1_blind_r6.jsonl.gz",
+    "sha256": "571e498c7c7ac0a65519fe681bdd0c2c14b4dc6b018da93fe17f9a714d322381",
+    "seed": 2026121901,
+    "split": "I",
+    "loads": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "gaps": [
+      8192,
+      16384,
+      32768
+    ],
+    "per_cell_base_worlds": 16,
+    "n_worlds": 384,
+    "n_cases": 1152,
+    "mean_total_len_by_gap": {
+      "8192": 8377.6,
+      "16384": 16571.8,
+      "32768": 32953.2
+    }
+  },
+  "g2_blind_r6": {
+    "dataset": "G2-Delayed-Long-6D",
+    "file": "runs/fair/task/g2_blind_r6.jsonl.gz",
+    "sha256": "1a1479032526c2207566f3e2b473e72628f57e650cdf13a341c7531b266264d5",
+    "seed": 2026121902,
+    "split": "I",
+    "loads": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "delay_grid": [
+      [
+        8192,
+        1024
+      ],
+      [
+        16384,
+        1024
+      ],
+      [
+        32768,
+        1024
+      ]
+    ],
+    "per_cell_base_worlds": 16,
+    "n_worlds": 384,
+    "n_cases": 1920,
+    "mean_total_len_by_g1": {
+      "8192": 9444.8,
+      "16384": 17636.0,
+      "32768": 34022.9
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/M-seed4242/rwkv7/final",
+ "arm": "rwkv7",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.0761,
+ "by_length": {
+  "0k": {
+   "qa1": 82.0,
+   "qa2": 66.0,
+   "qa3": 59.0,
+   "qa4": 77.0,
+   "qa5": 99.0,
+   "mean": 76.6
+  },
+  "1k": {
+   "qa1": 62.0,
+   "qa2": 54.0,
+   "qa3": 61.0,
+   "qa4": 74.0,
+   "qa5": 99.0,
+   "mean": 70.0
+  },
+  "2k": {
+   "qa1": 56.0,
+   "qa2": 46.0,
+   "qa3": 57.0,
+   "qa4": 64.0,
+   "qa5": 99.0,
+   "mean": 64.4
+  },
+  "4k": {
+   "qa1": 43.0,
+   "qa2": 37.0,
+   "qa3": 53.0,
+   "qa4": 48.0,
+   "qa5": 92.0,
+   "mean": 54.6
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "dataset": "G2-Delayed-Long-6D",
+  "file": "runs/fair/task/g2_blind_r6.jsonl.gz",
+  "sha256": "1a1479032526c2207566f3e2b473e72628f57e650cdf13a341c7531b266264d5",
+  "seed": 2026121902,
+  "split": "I",
+  "loads": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "delay_grid": [
+    [
+      8192,
+      1024
+    ],
+    [
+      16384,
+      1024
+    ],
+    [
+      32768,
+      1024
+    ]
+  ],
+  "per_cell_base_worlds": 16,
+  "n_worlds": 384,
+  "n_cases": 1920,
+  "mean_total_len_by_g1": {
+    "8192": 9444.8,
+    "16384": 17636.0,
+    "32768": 34022.9
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "model": "runs/fair/adapt/B13/steadyslot-kda-s0/final",
+  "n_cases": 32,
+  "layers": {
+    "3": {
+      "w_fact_mean": 0.1703,
+      "w_fill_mean": 0.1591,
+      "w_fact_p90": 0.2268,
+      "w_fill_p50": 0.1506,
+      "gamma_fact_chunk": 0.3463,
+      "gamma_fill_chunk": 0.3187,
+      "route_max_p": 0.1127,
+      "active_slots": 17.4062,
+      "query_slot_mass": 0.0597,
+      "route_scale_mean": 8.819,
+      "write_alpha_mean": 1.681,
+      "empty_bias_mean": -6.024
+    },
+    "7": {
+      "w_fact_mean": 0.1913,
+      "w_fill_mean": 0.1177,
+      "w_fact_p90": 0.3588,
+      "w_fill_p50": 0.1071,
+      "gamma_fact_chunk": 0.38,
+      "gamma_fill_chunk": 0.1179,
+      "route_max_p": 0.1324,
+      "active_slots": 13.5781,
+      "query_slot_mass": 0.055,
+      "route_scale_mean": 10.791,
+      "write_alpha_mean": 1.713,
+      "empty_bias_mean": -5.946
+    },
+    "11": {
+      "w_fact_mean": 0.209,
+      "w_fill_mean": 0.1824,
+      "w_fact_p90": 0.5515,
+      "w_fill_p50": 0.1476,
+      "gamma_fact_chunk": 0.4052,
+      "gamma_fill_chunk": 0.0335,
+      "route_max_p": 0.1983,
+      "active_slots": 9.5723,
+      "query_slot_mass": 0.0242,
+      "route_scale_mean": 13.127,
+      "write_alpha_mean": 1.812,
+      "empty_bias_mean": -5.923
+    },
+    "15": {
+      "w_fact_mean": 0.1479,
+      "w_fill_mean": 0.1676,
+      "w_fact_p90": 0.375,
+      "w_fill_p50": 0.1502,
+      "gamma_fact_chunk": 0.3378,
+      "gamma_fill_chunk": 0.0077,
+      "route_max_p": 0.216,
+      "active_slots": 5.4199,
+      "query_slot_mass": 0.0077,
+      "route_scale_mean": 13.692,
+      "write_alpha_mean": 1.875,
+      "empty_bias_mean": -5.904
+    },
+    "19": {
+      "w_fact_mean": 0.1119,
+      "w_fill_mean": 0.0887,
+      "w_fact_p90": 0.3197,
+      "w_fill_p50": 0.0563,
+      "gamma_fact_chunk": 0.276,
+      "gamma_fill_chunk": 0.0085,
+      "route_max_p": 0.2069,
+      "active_slots": 3.7285,
+      "query_slot_mass": 0.0075,
+      "route_scale_mean": 13.336,
+      "write_alpha_mean": 1.894,
+      "empty_bias_mean": -5.904
+    },
+    "23": {
+      "w_fact_mean": 0.0715,
+      "w_fill_mean": 0.0454,
+      "w_fact_p90": 0.1263,
+      "w_fill_p50": 0.037,
+      "gamma_fact_chunk": 0.1797,
+      "gamma_fill_chunk": 0.0944,
+      "route_max_p": 0.1199,
+      "active_slots": 8.2852,
+      "query_slot_mass": 0.036,
+      "route_scale_mean": 10.279,
+      "write_alpha_mean": 1.69,
+      "empty_bias_mean": -5.966
+    }
+  }
+}

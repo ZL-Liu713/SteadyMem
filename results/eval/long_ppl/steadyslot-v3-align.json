@@ -1,0 +1,67 @@
+{
+  "name": "steadyslot-v3-align",
+  "model": "runs/fair/pretrain/B13/steadyslot-v3-align/final",
+  "dtype": "bf16",
+  "hybrid_window": null,
+  "hybrid_sink": 0,
+  "books": {
+    "n_seqs": 3,
+    "seq_len": 65536,
+    "buckets": {
+      "0-4k": {
+        "nll": 2.7718,
+        "ppl": 15.988
+      },
+      "4k-8k": {
+        "nll": 3.3861,
+        "ppl": 29.552
+      },
+      "8k-16k": {
+        "nll": 7.7588,
+        "ppl": 2342.2
+      },
+      "16k-32k": {
+        "nll": 7.6123,
+        "ppl": 2022.925
+      },
+      "32k-64k": {
+        "nll": 7.6211,
+        "ppl": 2040.896
+      }
+    },
+    "overall_nll": 7.0684,
+    "overall_ppl": 1174.23,
+    "resident_cache_mb": 38.76,
+    "seconds": 25.7
+  },
+  "fwedu": {
+    "n_seqs": 4,
+    "seq_len": 65536,
+    "buckets": {
+      "0-4k": {
+        "nll": 1.9267,
+        "ppl": 6.867
+      },
+      "4k-8k": {
+        "nll": 2.8119,
+        "ppl": 16.641
+      },
+      "8k-16k": {
+        "nll": 7.9828,
+        "ppl": 2930.123
+      },
+      "16k-32k": {
+        "nll": 7.6849,
+        "ppl": 2175.29
+      },
+      "32k-64k": {
+        "nll": 7.5981,
+        "ppl": 1994.342
+      }
+    },
+    "overall_nll": 7.0143,
+    "overall_ppl": 1112.388,
+    "resident_cache_mb": 38.76,
+    "seconds": 2.9
+  }
+}

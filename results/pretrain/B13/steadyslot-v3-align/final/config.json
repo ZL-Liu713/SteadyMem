@@ -1,0 +1,82 @@
+{
+  "allow_neg_eigval": false,
+  "architectures": [
+    "ComplexKDAForCausalLM"
+  ],
+  "attn": {
+    "layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23
+    ],
+    "num_heads": 16,
+    "num_kv_heads": 16,
+    "output_gate": true,
+    "qk_norm": false,
+    "qkv_bias": false,
+    "rope_theta": 10000.0,
+    "use_rope": false,
+    "window_size": null
+  },
+  "attn_mode": "chunk",
+  "attnres_block_size": null,
+  "auto_map": {
+    "AutoConfig": "configuration_complex_kda.ComplexKDAConfig",
+    "AutoModel": "modeling_complex_kda.ComplexKDAModel",
+    "AutoModelForCausalLM": "modeling_complex_kda.ComplexKDAForCausalLM"
+  },
+  "beta_init_style": "standard",
+  "bos_token_id": 1,
+  "conv_silu": "qkv",
+  "conv_size": 4,
+  "drop_key_silu": false,
+  "drop_silu": true,
+  "eos_token_id": 2,
+  "expand_v": 1.0,
+  "fuse_cross_entropy": false,
+  "fuse_norm": true,
+  "fuse_swiglu": true,
+  "gate": "sigmoid",
+  "gate_init_style": "shipped",
+  "head_dim": 128,
+  "hidden_act": "swish",
+  "hidden_ratio": null,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 5312,
+  "lower_bound": -5.0,
+  "max_position_embeddings": 4096,
+  "model_type": "complex_kda",
+  "norm_eps": 1e-06,
+  "num_heads": 16,
+  "num_hidden_layers": 24,
+  "num_v_heads": null,
+  "output_gate": "lowrank",
+  "steadymem_mechanism": {
+    "chunk_size": 128,
+    "freeze_anchors": false,
+    "layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23
+    ],
+    "name": "steadyslot",
+    "num_slots": 64,
+    "stride": 4,
+    "use_local_bias": true,
+    "use_salience": true,
+    "version": 3
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "4.53.0",
+  "use_cache": true,
+  "use_l2warp": false,
+  "use_short_conv": true,
+  "vocab_size": 32000
+}

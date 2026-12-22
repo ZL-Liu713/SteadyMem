@@ -1,0 +1,67 @@
+{
+  "name": "kda-sigmoid-100B",
+  "model": "models/KDA-Sigmoid-1.3B-100B",
+  "dtype": "bf16",
+  "hybrid_window": null,
+  "hybrid_sink": 0,
+  "books": {
+    "n_seqs": 3,
+    "seq_len": 65536,
+    "buckets": {
+      "0-4k": {
+        "nll": 2.7784,
+        "ppl": 16.093
+      },
+      "4k-8k": {
+        "nll": 2.7799,
+        "ppl": 16.117
+      },
+      "8k-16k": {
+        "nll": 2.7942,
+        "ppl": 16.349
+      },
+      "16k-32k": {
+        "nll": 2.8072,
+        "ppl": 16.563
+      },
+      "32k-64k": {
+        "nll": 2.823,
+        "ppl": 16.827
+      }
+    },
+    "overall_nll": 2.8099,
+    "overall_ppl": 16.609,
+    "resident_cache_mb": 26.35,
+    "seconds": 25.0
+  },
+  "fwedu": {
+    "n_seqs": 4,
+    "seq_len": 65536,
+    "buckets": {
+      "0-4k": {
+        "nll": 1.9319,
+        "ppl": 6.903
+      },
+      "4k-8k": {
+        "nll": 1.9147,
+        "ppl": 6.785
+      },
+      "8k-16k": {
+        "nll": 1.8706,
+        "ppl": 6.492
+      },
+      "16k-32k": {
+        "nll": 2.0262,
+        "ppl": 7.585
+      },
+      "32k-64k": {
+        "nll": 1.9455,
+        "ppl": 6.997
+      }
+    },
+    "overall_nll": 1.9535,
+    "overall_ppl": 7.054,
+    "resident_cache_mb": 26.35,
+    "seconds": 2.2
+  }
+}

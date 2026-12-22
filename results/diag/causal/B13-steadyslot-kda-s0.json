@@ -1,0 +1,113 @@
+{
+  "model": "runs/fair/adapt/B13/steadyslot-kda-s0/final",
+  "n_target_cases": 1152,
+  "interventions": {
+    "baseline": {
+      "n_cases": 1152,
+      "n_worlds": 384,
+      "joint_1k": 82.55,
+      "k2_1k": 95.83,
+      "k8_1k": 65.62,
+      "k8_t0b_1k": 96.88,
+      "lenient_subset": 93.84,
+      "crosstalk_subset": 5.56,
+      "seconds": 294.2
+    },
+    "mask_slots": {
+      "n_cases": 1152,
+      "n_worlds": 384,
+      "joint_1k": 1.82,
+      "k2_1k": 0.0,
+      "k8_1k": 2.08,
+      "k8_t0b_1k": 96.88,
+      "lenient_subset": 41.75,
+      "crosstalk_subset": 2.0,
+      "seconds": 217.1
+    },
+    "zero_slot_v": {
+      "n_cases": 1152,
+      "n_worlds": 384,
+      "joint_1k": 30.21,
+      "k2_1k": 53.12,
+      "k8_1k": 16.67,
+      "k8_t0b_1k": 96.88,
+      "lenient_subset": 71.01,
+      "crosstalk_subset": 12.41,
+      "seconds": 203.7
+    },
+    "shuffle_slots": {
+      "n_cases": 1152,
+      "n_worlds": 384,
+      "joint_1k": 43.75,
+      "k2_1k": 79.17,
+      "k8_1k": 23.96,
+      "k8_t0b_1k": 96.88,
+      "lenient_subset": 77.78,
+      "crosstalk_subset": 15.28,
+      "seconds": 198.3
+    }
+  },
+  "same_slot_routing": {
+    "n_worlds_matched": 96,
+    "num_slots": 64,
+    "random_chance_pct": 1.562,
+    "layers": {
+      "3": {
+        "n_pairs": 240,
+        "same_top1_pct": 87.81,
+        "same_soft_pct": 3.83,
+        "diff_top1_pct": 52.71,
+        "diff_soft_pct": 3.56,
+        "lift_vs_random": 56.2,
+        "lift_vs_diff": 1.67
+      },
+      "7": {
+        "n_pairs": 240,
+        "same_top1_pct": 57.19,
+        "same_soft_pct": 4.83,
+        "diff_top1_pct": 27.63,
+        "diff_soft_pct": 3.45,
+        "lift_vs_random": 36.6,
+        "lift_vs_diff": 2.07
+      },
+      "11": {
+        "n_pairs": 240,
+        "same_top1_pct": 36.22,
+        "same_soft_pct": 5.5,
+        "diff_top1_pct": 17.19,
+        "diff_soft_pct": 3.54,
+        "lift_vs_random": 23.18,
+        "lift_vs_diff": 2.11
+      },
+      "15": {
+        "n_pairs": 240,
+        "same_top1_pct": 29.56,
+        "same_soft_pct": 5.99,
+        "diff_top1_pct": 22.29,
+        "diff_soft_pct": 5.31,
+        "lift_vs_random": 18.92,
+        "lift_vs_diff": 1.33
+      },
+      "19": {
+        "n_pairs": 240,
+        "same_top1_pct": 35.23,
+        "same_soft_pct": 5.77,
+        "diff_top1_pct": 24.22,
+        "diff_soft_pct": 4.85,
+        "lift_vs_random": 22.55,
+        "lift_vs_diff": 1.45
+      },
+      "23": {
+        "n_pairs": 240,
+        "same_top1_pct": 41.09,
+        "same_soft_pct": 3.68,
+        "diff_top1_pct": 31.02,
+        "diff_soft_pct": 3.5,
+        "lift_vs_random": 26.3,
+        "lift_vs_diff": 1.32
+      }
+    },
+    "mean_same_top1_pct": 47.85,
+    "mean_diff_top1_pct": 29.18
+  }
+}

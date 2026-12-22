@@ -1,0 +1,27 @@
+{
+ "model": "runs/fair/pretrain/B13/steadyslot-v3-naive-lc/final",
+ "dtype": "bf16",
+ "hybrid_window": null,
+ "hybrid_sink": 0,
+ "tasks": {
+  "niah_multikey_1": {
+   "score": 7.0,
+   "n": 100,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "niah_multivalue": {
+   "score": 5.5,
+   "n": 100,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "vt": {
+   "score": 16.0,
+   "n": 100,
+   "metric": "string_match_all",
+   "ruler_task": "variable_tracking"
+  }
+ },
+ "mean": 9.5
+}

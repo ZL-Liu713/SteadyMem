@@ -1,0 +1,92 @@
+{
+  "model": "runs/fair/adapt/R5R6-fup-tmp/sig100b-6e-4/final",
+  "cases": "runs/fair/task/g1_blind_r6.jsonl.gz",
+  "hybrid_window": null,
+  "zero_version_bias": false,
+  "n_cases": 1152,
+  "seconds": 656.8,
+  "overall": {
+    "n_worlds": 384,
+    "valid_A_acc": 94.79,
+    "valid_A_stale": 4.95,
+    "valid_B_retain": 95.31,
+    "joint_AB": 90.89,
+    "ignored_A_reject": 99.48,
+    "ignored_A_false_overwrite": 0.26,
+    "joint_valid_and_ignored": 94.27
+  },
+  "by_cell": {
+    "G1_0_G2_8192": {
+      "n_worlds": 128,
+      "valid_A_acc": 93.75,
+      "valid_A_stale": 5.47,
+      "valid_B_retain": 96.09,
+      "joint_AB": 91.41,
+      "ignored_A_reject": 99.22,
+      "ignored_A_false_overwrite": 0.78,
+      "joint_valid_and_ignored": 92.97
+    },
+    "G1_0_G2_16384": {
+      "n_worlds": 128,
+      "valid_A_acc": 96.88,
+      "valid_A_stale": 3.12,
+      "valid_B_retain": 94.53,
+      "joint_AB": 92.19,
+      "ignored_A_reject": 100.0,
+      "ignored_A_false_overwrite": 0.0,
+      "joint_valid_and_ignored": 96.88
+    },
+    "G1_0_G2_32768": {
+      "n_worlds": 128,
+      "valid_A_acc": 93.75,
+      "valid_A_stale": 6.25,
+      "valid_B_retain": 95.31,
+      "joint_AB": 89.06,
+      "ignored_A_reject": 99.22,
+      "ignored_A_false_overwrite": 0.0,
+      "joint_valid_and_ignored": 92.97
+    }
+  },
+  "by_load": {
+    "K2": {
+      "n_worlds": 96,
+      "valid_A_acc": 100.0,
+      "valid_A_stale": 0.0,
+      "valid_B_retain": 100.0,
+      "joint_AB": 100.0,
+      "ignored_A_reject": 100.0,
+      "ignored_A_false_overwrite": 0.0,
+      "joint_valid_and_ignored": 100.0
+    },
+    "K4": {
+      "n_worlds": 96,
+      "valid_A_acc": 92.71,
+      "valid_A_stale": 7.29,
+      "valid_B_retain": 97.92,
+      "joint_AB": 90.62,
+      "ignored_A_reject": 100.0,
+      "ignored_A_false_overwrite": 0.0,
+      "joint_valid_and_ignored": 92.71
+    },
+    "K6": {
+      "n_worlds": 96,
+      "valid_A_acc": 95.83,
+      "valid_A_stale": 4.17,
+      "valid_B_retain": 95.83,
+      "joint_AB": 91.67,
+      "ignored_A_reject": 100.0,
+      "ignored_A_false_overwrite": 0.0,
+      "joint_valid_and_ignored": 95.83
+    },
+    "K8": {
+      "n_worlds": 96,
+      "valid_A_acc": 90.62,
+      "valid_A_stale": 8.33,
+      "valid_B_retain": 87.5,
+      "joint_AB": 81.25,
+      "ignored_A_reject": 97.92,
+      "ignored_A_false_overwrite": 1.04,
+      "joint_valid_and_ignored": 88.54
+    }
+  }
+}

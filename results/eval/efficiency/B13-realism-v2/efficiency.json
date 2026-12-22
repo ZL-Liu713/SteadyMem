@@ -1,0 +1,270 @@
+{
+  "bf16": {
+    "steadyslot-v3-kda": {
+      "B1_L65536": {
+        "params": 1363244128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 38756352,
+        "resident_storage_bytes": 38756352,
+        "resident_after_step1": 38756352,
+        "resident_after_decode": 38756352,
+        "state_bytes_after_decode": 38756352,
+        "prefill_s": 0.6742,
+        "decode_ms": 42.434,
+        "decode_tok_s": 23.57,
+        "peak_gb": 8.18
+      },
+      "B4_L65536": {
+        "params": 1363244128,
+        "batch_size": 4,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 155025408,
+        "resident_storage_bytes": 155025408,
+        "resident_after_step1": 155025408,
+        "resident_after_decode": 155025408,
+        "state_bytes_after_decode": 155025408,
+        "prefill_s": 2.5593,
+        "decode_ms": 43.229,
+        "decode_tok_s": 92.53,
+        "peak_gb": 24.438
+      },
+      "B8_L65536": {
+        "params": 1363244128,
+        "batch_size": 8,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 310050816,
+        "resident_storage_bytes": 310050816,
+        "resident_after_step1": 310050816,
+        "resident_after_decode": 310050816,
+        "state_bytes_after_decode": 310050816,
+        "prefill_s": 5.1027,
+        "decode_ms": 45.001,
+        "decode_tok_s": 177.77,
+        "peak_gb": 46.116
+      }
+    },
+    "kda-sigmoid-2B": {
+      "B1_L65536": {
+        "params": 1362630016,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 26345472,
+        "resident_storage_bytes": 26345472,
+        "resident_after_step1": 26345472,
+        "resident_after_decode": 26345472,
+        "state_bytes_after_decode": 26345472,
+        "prefill_s": 0.5034,
+        "decode_ms": 44.719,
+        "decode_tok_s": 22.36,
+        "peak_gb": 8.169
+      },
+      "B4_L65536": {
+        "params": 1362630016,
+        "batch_size": 4,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 105381888,
+        "resident_storage_bytes": 105381888,
+        "resident_after_step1": 105381888,
+        "resident_after_decode": 105381888,
+        "state_bytes_after_decode": 105381888,
+        "prefill_s": 1.9354,
+        "decode_ms": 47.326,
+        "decode_tok_s": 84.52,
+        "peak_gb": 24.4
+      },
+      "B8_L65536": {
+        "params": 1362630016,
+        "batch_size": 8,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 210763776,
+        "resident_storage_bytes": 210763776,
+        "resident_after_step1": 210763776,
+        "resident_after_decode": 210763776,
+        "state_bytes_after_decode": 210763776,
+        "prefill_s": 3.9078,
+        "decode_ms": 47.703,
+        "decode_tok_s": 167.7,
+        "peak_gb": 46.04
+      }
+    },
+    "kda-hybrid-2B": {
+      "B1_L65536": {
+        "params": 1362260512,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 3240935424,
+        "resident_storage_bytes": 3240935424,
+        "resident_after_step1": 3240984576,
+        "resident_after_decode": 3242508288,
+        "state_bytes_after_decode": 3242508288,
+        "prefill_s": 0.7759,
+        "decode_ms": 39.656,
+        "decode_tok_s": 25.22,
+        "peak_gb": 10.846
+      },
+      "B4_L65536": {
+        "params": 1362260512,
+        "batch_size": 4,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 12963741696,
+        "resident_storage_bytes": 12963741696,
+        "resident_after_step1": 12963938304,
+        "resident_after_decode": 12970033152,
+        "state_bytes_after_decode": 12970033152,
+        "prefill_s": 3.063,
+        "decode_ms": 40.53,
+        "decode_tok_s": 98.69,
+        "peak_gb": 35.11
+      },
+      "B8_L65536": {
+        "params": 1362260512,
+        "batch_size": 8,
+        "dtype": "bf16",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 25927483392,
+        "resident_storage_bytes": 25927483392,
+        "resident_after_step1": 25927876608,
+        "resident_after_decode": 25940066304,
+        "state_bytes_after_decode": 25940066304,
+        "prefill_s": 6.1643,
+        "decode_ms": 57.448,
+        "decode_tok_s": 139.26,
+        "peak_gb": 67.461
+      }
+    }
+  },
+  "fp32": {
+    "steadyslot-v3-kda": {
+      "B1_L65536": {
+        "params": 1363244128,
+        "batch_size": 1,
+        "dtype": "fp32",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 52224000,
+        "resident_storage_bytes": 52224000,
+        "resident_after_step1": 52224000,
+        "resident_after_decode": 52224000,
+        "state_bytes_after_decode": 52224000,
+        "prefill_s": 4.0078,
+        "decode_ms": 40.328,
+        "decode_tok_s": 24.8,
+        "peak_gb": 15.216
+      },
+      "B4_L65536": {
+        "params": 1363244128,
+        "batch_size": 4,
+        "dtype": "fp32",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 208896000,
+        "resident_storage_bytes": 208896000,
+        "resident_after_step1": 208896000,
+        "resident_after_decode": 208896000,
+        "state_bytes_after_decode": 208896000,
+        "prefill_s": 15.8258,
+        "decode_ms": 40.717,
+        "decode_tok_s": 98.24,
+        "peak_gb": 44.399
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 1.65 GiB is free. Including non-PyTorch memory, this process has 77.52 GiB memory in use. Of the allocated memory 73.26 GiB is allocated by PyTorch, and 69.83 MiB is reserved by PyTorch"
+      }
+    },
+    "kda-sigmoid-2B": {
+      "B1_L65536": {
+        "params": 1362630016,
+        "batch_size": 1,
+        "dtype": "fp32",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 27525120,
+        "resident_storage_bytes": 27525120,
+        "resident_after_step1": 27525120,
+        "resident_after_decode": 27525120,
+        "state_bytes_after_decode": 27525120,
+        "prefill_s": 3.8973,
+        "decode_ms": 44.232,
+        "decode_tok_s": 22.61,
+        "peak_gb": 15.192
+      },
+      "B4_L65536": {
+        "params": 1362630016,
+        "batch_size": 4,
+        "dtype": "fp32",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 110100480,
+        "resident_storage_bytes": 110100480,
+        "resident_after_step1": 110100480,
+        "resident_after_decode": 110100480,
+        "state_bytes_after_decode": 110100480,
+        "prefill_s": 15.252,
+        "decode_ms": 44.475,
+        "decode_tok_s": 89.94,
+        "peak_gb": 44.318
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 1.63 GiB is free. Including non-PyTorch memory, this process has 77.54 GiB memory in use. Of the allocated memory 73.25 GiB is allocated by PyTorch, and 93.41 MiB is reserved by PyTorch"
+      }
+    },
+    "kda-hybrid-2B": {
+      "B1_L65536": {
+        "params": 1362260512,
+        "batch_size": 1,
+        "dtype": "fp32",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 6462996480,
+        "resident_storage_bytes": 6462996480,
+        "resident_after_step1": 6463094784,
+        "resident_after_decode": 6466142208,
+        "state_bytes_after_decode": 6466142208,
+        "prefill_s": 6.1537,
+        "decode_ms": 47.734,
+        "decode_tok_s": 20.95,
+        "peak_gb": 20.871
+      },
+      "B4_L65536": {
+        "params": 1362260512,
+        "batch_size": 4,
+        "dtype": "fp32",
+        "serving_mode": false,
+        "prefill_chunk": null,
+        "state_bytes": 25851985920,
+        "resident_storage_bytes": 25851985920,
+        "resident_after_step1": 25852379136,
+        "resident_after_decode": 25864568832,
+        "state_bytes_after_decode": 25864568832,
+        "prefill_s": 24.3382,
+        "decode_ms": 62.946,
+        "decode_tok_s": 63.55,
+        "peak_gb": 67.038
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 1.68 GiB is free. Including non-PyTorch memory, this process has 77.49 GiB memory in use. Of the allocated memory 73.25 GiB is allocated by PyTorch, and 50.82 MiB is reserved by PyTorch"
+      }
+    }
+  }
+}

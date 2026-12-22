@@ -1,0 +1,12 @@
+.venv/
+.venv-mamba/
+__pycache__/
+*.pyc
+.pytest_cache/
+models/
+runs/
+third_party/
+*.safetensors
+*.pt
+*.bin
+*.parquet

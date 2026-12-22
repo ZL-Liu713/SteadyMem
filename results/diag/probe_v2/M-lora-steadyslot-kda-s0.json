@@ -1,0 +1,192 @@
+{
+  "model": "runs/fair/adapt/M-p1b-lora/steadyslot-kda-s0/final",
+  "cases": "runs/fair/task/delayed_revision.jsonl.gz",
+  "seconds": 248.6,
+  "prototype_geometry": {
+    "overall_max_abs_cos": 0.8321,
+    "overall_mean_abs_cos": 0.0603,
+    "layers": {
+      "3": {
+        "max_abs_cos": 0.4333,
+        "p95_abs_cos": 0.1091,
+        "mean_abs_cos": 0.0362,
+        "eff_rank": 60.3,
+        "num_slots": 64,
+        "head_dim": 64
+      },
+      "7": {
+        "max_abs_cos": 0.743,
+        "p95_abs_cos": 0.1818,
+        "mean_abs_cos": 0.0643,
+        "eff_rank": 54.54,
+        "num_slots": 64,
+        "head_dim": 64
+      },
+      "11": {
+        "max_abs_cos": 0.5587,
+        "p95_abs_cos": 0.1957,
+        "mean_abs_cos": 0.0696,
+        "eff_rank": 50.89,
+        "num_slots": 64,
+        "head_dim": 64
+      },
+      "15": {
+        "max_abs_cos": 0.8321,
+        "p95_abs_cos": 0.203,
+        "mean_abs_cos": 0.0791,
+        "eff_rank": 48.02,
+        "num_slots": 64,
+        "head_dim": 64
+      },
+      "19": {
+        "max_abs_cos": 0.7849,
+        "p95_abs_cos": 0.1689,
+        "mean_abs_cos": 0.0521,
+        "eff_rank": 56.56,
+        "num_slots": 64,
+        "head_dim": 64
+      }
+    }
+  },
+  "stratified_telemetry": {
+    "n_worlds": 96,
+    "stratified_cells": 32,
+    "layers": {
+      "3": {
+        "w_init": 0.1254,
+        "w_g1_fill": 0.0573,
+        "w_rev": 0.0601,
+        "w_g2_fill": 0.0461,
+        "gamma_fact": 0.0702,
+        "gamma_fill": 0.0419,
+        "freeze_ratio": 1.68,
+        "route_max_p": 0.4801,
+        "active_slots": 13.87,
+        "query_slot_mass": 0.2736
+      },
+      "7": {
+        "w_init": 0.148,
+        "w_g1_fill": 0.0224,
+        "w_rev": 0.0212,
+        "w_g2_fill": 0.0129,
+        "gamma_fact": 0.0987,
+        "gamma_fill": 0.025,
+        "freeze_ratio": 3.94,
+        "route_max_p": 0.6761,
+        "active_slots": 17.89,
+        "query_slot_mass": 0.2833
+      },
+      "11": {
+        "w_init": 0.2519,
+        "w_g1_fill": 0.0114,
+        "w_rev": 0.0385,
+        "w_g2_fill": 0.0035,
+        "gamma_fact": 0.146,
+        "gamma_fill": 0.014,
+        "freeze_ratio": 10.41,
+        "route_max_p": 0.7237,
+        "active_slots": 21.7,
+        "query_slot_mass": 0.4393
+      },
+      "15": {
+        "w_init": 0.4249,
+        "w_g1_fill": 0.0121,
+        "w_rev": 0.0428,
+        "w_g2_fill": 0.0018,
+        "gamma_fact": 0.2231,
+        "gamma_fill": 0.0125,
+        "freeze_ratio": 17.84,
+        "route_max_p": 0.8934,
+        "active_slots": 31.6,
+        "query_slot_mass": 0.8269
+      },
+      "19": {
+        "w_init": 0.2456,
+        "w_g1_fill": 0.0289,
+        "w_rev": 0.0745,
+        "w_g2_fill": 0.0183,
+        "gamma_fact": 0.1001,
+        "gamma_fill": 0.0145,
+        "freeze_ratio": 6.88,
+        "route_max_p": 0.8067,
+        "active_slots": 12.93,
+        "query_slot_mass": 0.4533
+      }
+    }
+  },
+  "entity_attr_alignment": {
+    "n_worlds": 96,
+    "random_chance_pct": 1.562,
+    "layers": {
+      "3": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 64.66,
+        "same_ent_other_attr_top1": 67.56,
+        "diff_ent_same_attr_top1": 42.56,
+        "diff_ent_diff_attr_top1": 40.97,
+        "net_lift_vs_diff_same_attr_pp": 22.1
+      },
+      "7": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 48.29,
+        "same_ent_other_attr_top1": 57.66,
+        "diff_ent_same_attr_top1": 36.81,
+        "diff_ent_diff_attr_top1": 37.9,
+        "net_lift_vs_diff_same_attr_pp": 11.48
+      },
+      "11": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 55.06,
+        "same_ent_other_attr_top1": 66.29,
+        "diff_ent_same_attr_top1": 49.4,
+        "diff_ent_diff_attr_top1": 47.82,
+        "net_lift_vs_diff_same_attr_pp": 5.65
+      },
+      "15": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 53.35,
+        "same_ent_other_attr_top1": 61.76,
+        "diff_ent_same_attr_top1": 44.64,
+        "diff_ent_diff_attr_top1": 45.44,
+        "net_lift_vs_diff_same_attr_pp": 8.71
+      },
+      "19": {
+        "n_pairs": 96,
+        "same_ent_same_attr_top1": 79.69,
+        "same_ent_other_attr_top1": 82.44,
+        "diff_ent_same_attr_top1": 83.43,
+        "diff_ent_diff_attr_top1": 81.05,
+        "net_lift_vs_diff_same_attr_pp": -3.75
+      }
+    },
+    "mean_same_ent_same_attr_top1": 60.21,
+    "mean_diff_ent_same_attr_top1": 51.37,
+    "mean_net_lift_pp": 8.84
+  },
+  "equal_length_causal_knockout": {
+    "baseline": {
+      "n_worlds": 96,
+      "valid_A_acc": 7.29,
+      "valid_B_acc": 64.58,
+      "joint_AB": 3.12
+    },
+    "mask_all_slots": {
+      "n_worlds": 96,
+      "valid_A_acc": 4.17,
+      "valid_B_acc": 9.38,
+      "joint_AB": 0.0
+    },
+    "mask_target_top4": {
+      "n_worlds": 96,
+      "valid_A_acc": 6.25,
+      "valid_B_acc": 62.5,
+      "joint_AB": 2.08
+    },
+    "mask_nontarget_4": {
+      "n_worlds": 96,
+      "valid_A_acc": 5.21,
+      "valid_B_acc": 66.67,
+      "joint_AB": 3.12
+    }
+  }
+}

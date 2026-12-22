@@ -1,0 +1,81 @@
+{
+ "gsa-rwkv7": {
+  "8191": {
+   "params": 132971328,
+   "state_bytes": 3317760,
+   "resident_storage_bytes": 3317760,
+   "resident_after_step1": 3317760,
+   "resident_after_decode": 3317760,
+   "state_bytes_after_decode": 3317760,
+   "prefill_s": 0.1305,
+   "decode_ms": 36.398,
+   "peak_gb": 1.636
+  },
+  "8192": {
+   "params": 132971328,
+   "state_bytes": 3317760,
+   "resident_storage_bytes": 3317760,
+   "resident_after_step1": 3317760,
+   "resident_after_decode": 3317760,
+   "state_bytes_after_decode": 3317760,
+   "prefill_s": 0.1141,
+   "decode_ms": 34.515,
+   "peak_gb": 1.636
+  },
+  "8193": {
+   "params": 132971328,
+   "state_bytes": 3317760,
+   "resident_storage_bytes": 3317760,
+   "resident_after_step1": 3317760,
+   "resident_after_decode": 3317760,
+   "state_bytes_after_decode": 3317760,
+   "prefill_s": 0.1356,
+   "decode_ms": 34.415,
+   "peak_gb": 1.636
+  },
+  "16384": {
+   "params": 132971328,
+   "state_bytes": 3317760,
+   "resident_storage_bytes": 3317760,
+   "resident_after_step1": 3317760,
+   "resident_after_decode": 3317760,
+   "state_bytes_after_decode": 3317760,
+   "prefill_s": 0.2246,
+   "decode_ms": 36.266,
+   "peak_gb": 2.704
+  },
+  "32768": {
+   "params": 132971328,
+   "state_bytes": 3317760,
+   "resident_storage_bytes": 3317760,
+   "resident_after_step1": 3317760,
+   "resident_after_decode": 3317760,
+   "state_bytes_after_decode": 3317760,
+   "prefill_s": 0.4528,
+   "decode_ms": 45.894,
+   "peak_gb": 4.839
+  },
+  "65535": {
+   "params": 132971328,
+   "state_bytes": 3317760,
+   "resident_storage_bytes": 3317760,
+   "resident_after_step1": 3317760,
+   "resident_after_decode": 3317760,
+   "state_bytes_after_decode": 3317760,
+   "prefill_s": 0.9072,
+   "decode_ms": 36.114,
+   "peak_gb": 9.109
+  },
+  "65536": {
+   "params": 132971328,
+   "state_bytes": 3317760,
+   "resident_storage_bytes": 3317760,
+   "resident_after_step1": 3317760,
+   "resident_after_decode": 3317760,
+   "state_bytes_after_decode": 3317760,
+   "prefill_s": 0.9175,
+   "decode_ms": 32.681,
+   "peak_gb": 9.109
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "model": "runs/fair/pretrain/B13/steadyslot-v4-kda/final",
+ "tasks": {
+  "niah_multikey_1": {
+   "score": 11.5,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "niah_multivalue": {
+   "score": 10.25,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "vt": {
+   "score": 14.3,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "variable_tracking"
+  }
+ },
+ "mean": 12.02
+}

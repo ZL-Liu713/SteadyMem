@@ -1,0 +1,50 @@
+{
+  "steadyslot-v3-align-lc": {
+    "path": "runs/fair/pretrain/B13/steadyslot-v3-align-lc/final",
+    "params": 1363244128,
+    "windows": 128,
+    "val_loss": 1.9883,
+    "ppl": 7.303,
+    "seconds": 77.1
+  },
+  "steadyslot-v3-naive-lc": {
+    "path": "runs/fair/pretrain/B13/steadyslot-v3-naive-lc/final",
+    "params": 1363244128,
+    "windows": 128,
+    "val_loss": 2.0226,
+    "ppl": 7.558,
+    "seconds": 180.3
+  },
+  "kda-hybrid-100B-lc": {
+    "path": "runs/fair/pretrain/B13/kda-hybrid-100B-lc/final",
+    "params": 1362260512,
+    "windows": 128,
+    "val_loss": 1.9689,
+    "ppl": 7.163,
+    "seconds": 10.9
+  },
+  "steadyslot-v3-old": {
+    "path": "runs/fair/pretrain/B13/steadyslot-kda/final",
+    "params": 1363244128,
+    "windows": 128,
+    "val_loss": 2.0238,
+    "ppl": 7.567,
+    "seconds": 14.5
+  },
+  "kda-hybrid-100B": {
+    "path": "models/kda-sigmoid-hybrid-1.3B-100B",
+    "params": 1362260512,
+    "windows": 128,
+    "val_loss": 1.9692,
+    "ppl": 7.165,
+    "seconds": 10.0
+  },
+  "kda-sigmoid-100B": {
+    "path": "models/KDA-Sigmoid-1.3B-100B",
+    "params": 1362630016,
+    "windows": 128,
+    "val_loss": 1.9811,
+    "ppl": 7.25,
+    "seconds": 15.7
+  }
+}

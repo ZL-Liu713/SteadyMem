@@ -1,0 +1,98 @@
+{
+ "kda": {
+  "8192": {
+   "params": 133340130,
+   "state_bytes": 3151872,
+   "prefill_s": 0.0842,
+   "decode_ms": 187.684,
+   "peak_gb": 1.887
+  },
+  "16384": {
+   "params": 133340130,
+   "state_bytes": 3151872,
+   "prefill_s": 0.1481,
+   "decode_ms": 34.677,
+   "peak_gb": 2.705
+  }
+ },
+ "rwkv7": {
+  "8192": {
+   "params": 132927552,
+   "state_bytes": 2737152,
+   "prefill_s": 0.1321,
+   "decode_ms": 444.812,
+   "peak_gb": 1.885
+  },
+  "16384": {
+   "params": 132927552,
+   "state_bytes": 2737152,
+   "prefill_s": 0.2357,
+   "decode_ms": 35.669,
+   "peak_gb": 2.703
+  }
+ },
+ "kda-hybrid": {
+  "8192": {
+   "params": 132033470,
+   "state_bytes": 153427968,
+   "prefill_s": 0.0964,
+   "decode_ms": 28.675,
+   "peak_gb": 1.802
+  },
+  "16384": {
+   "params": 132033470,
+   "state_bytes": 304422912,
+   "prefill_s": 0.2002,
+   "decode_ms": 28.818,
+   "peak_gb": 3.04
+  }
+ },
+ "attn": {
+  "8192": {
+   "params": 132436800,
+   "state_bytes": 679394304,
+   "prefill_s": 0.141,
+   "decode_ms": 129.776,
+   "peak_gb": 2.37
+  },
+  "16384": {
+   "params": 132436800,
+   "state_bytes": 1358871552,
+   "prefill_s": 0.3628,
+   "decode_ms": 119.769,
+   "peak_gb": 4.173
+  }
+ },
+ "steadyslot-kda": {
+  "8192": {
+   "params": 132201878,
+   "state_bytes": 8377200,
+   "prefill_s": 0.1101,
+   "decode_ms": 31.846,
+   "peak_gb": 1.859
+  },
+  "16384": {
+   "params": 132201878,
+   "state_bytes": 8377200,
+   "prefill_s": 0.1842,
+   "decode_ms": 32.084,
+   "peak_gb": 3.155
+  }
+ },
+ "steadyslot-rwkv7": {
+  "8192": {
+   "params": 131810328,
+   "state_bytes": 8063856,
+   "prefill_s": 0.1131,
+   "decode_ms": 53.234,
+   "peak_gb": 2.107
+  },
+  "16384": {
+   "params": 131810328,
+   "state_bytes": 8063856,
+   "prefill_s": 0.2302,
+   "decode_ms": 36.62,
+   "peak_gb": 3.153
+  }
+ }
+}

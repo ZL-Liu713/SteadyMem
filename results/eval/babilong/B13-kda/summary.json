@@ -1,0 +1,44 @@
+{
+ "model": "models/KDA-Sigmoid-1.3B-100B",
+ "arm": "kda",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.1272,
+ "by_length": {
+  "0k": {
+   "qa1": 54.0,
+   "qa2": 58.0,
+   "qa3": 54.0,
+   "qa4": 81.0,
+   "qa5": 85.0,
+   "mean": 66.4
+  },
+  "1k": {
+   "qa1": 43.0,
+   "qa2": 46.0,
+   "qa3": 47.0,
+   "qa4": 55.0,
+   "qa5": 78.0,
+   "mean": 53.8
+  },
+  "2k": {
+   "qa1": 32.0,
+   "qa2": 40.0,
+   "qa3": 45.0,
+   "qa4": 53.0,
+   "qa5": 79.0,
+   "mean": 49.8
+  },
+  "4k": {
+   "qa1": 27.0,
+   "qa2": 35.0,
+   "qa3": 42.0,
+   "qa4": 36.0,
+   "qa5": 78.0,
+   "mean": 43.6
+  }
+ }
+}

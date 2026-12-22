@@ -1,0 +1,31 @@
+{
+ "model": "runs/fair/pretrain/M/steadyslot-rwkv7/final",
+ "limit": null,
+ "tasks": {
+  "arc_challenge": {
+   "metric": "acc_norm",
+   "value": 30.29
+  },
+  "arc_easy": {
+   "metric": "acc_norm",
+   "value": 55.56
+  },
+  "hellaswag": {
+   "metric": "acc_norm",
+   "value": 44.09
+  },
+  "lambada_openai": {
+   "metric": "acc",
+   "value": 36.91
+  },
+  "piqa": {
+   "metric": "acc_norm",
+   "value": 67.9
+  },
+  "winogrande": {
+   "metric": "acc",
+   "value": 53.59
+  }
+ },
+ "mean_acc": 48.06
+}

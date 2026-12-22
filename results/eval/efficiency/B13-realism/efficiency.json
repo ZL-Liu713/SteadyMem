@@ -1,0 +1,330 @@
+{
+  "bf16": {
+    "steadyslot-v4-kda": {
+      "B1_L65536": {
+        "params": 1363441024,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "state_bytes": 51265176,
+        "resident_storage_bytes": 51265176,
+        "resident_after_step1": 38731800,
+        "resident_after_decode": 41001624,
+        "state_bytes_after_decode": 41001624,
+        "prefill_s": 0.9977,
+        "decode_ms": 59.588,
+        "decode_tok_s": 16.78,
+        "peak_gb": 12.619
+      },
+      "B4_L65536": {
+        "params": 1363441024,
+        "batch_size": 4,
+        "dtype": "bf16",
+        "state_bytes": 205060632,
+        "resident_storage_bytes": 205060632,
+        "resident_after_step1": 154927128,
+        "resident_after_decode": 164006424,
+        "state_bytes_after_decode": 164006424,
+        "prefill_s": 3.9056,
+        "decode_ms": 52.028,
+        "decode_tok_s": 76.88,
+        "peak_gb": 42.193
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.98 GiB. GPU 0 has a total capacity of 79.18 GiB of which 4.07 GiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 73.76 GiB memory in use. Of "
+      },
+      "B16_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 27.00 MiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 77.80 GiB memory in use. Of"
+      }
+    },
+    "steadyslot-v3-kda": {
+      "B1_L65536": {
+        "params": 1363244128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "state_bytes": 51240576,
+        "resident_storage_bytes": 51240576,
+        "resident_after_step1": 38707200,
+        "resident_after_decode": 40977024,
+        "state_bytes_after_decode": 40977024,
+        "prefill_s": 0.9852,
+        "decode_ms": 58.512,
+        "decode_tok_s": 17.09,
+        "peak_gb": 12.596
+      },
+      "B4_L65536": {
+        "params": 1363244128,
+        "batch_size": 4,
+        "dtype": "bf16",
+        "state_bytes": 204962304,
+        "resident_storage_bytes": 204962304,
+        "resident_after_step1": 154828800,
+        "resident_after_decode": 163908096,
+        "state_bytes_after_decode": 163908096,
+        "prefill_s": 3.8777,
+        "decode_ms": 60.738,
+        "decode_tok_s": 65.86,
+        "peak_gb": 42.1
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.98 GiB. GPU 0 has a total capacity of 79.18 GiB of which 4.17 GiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 73.66 GiB memory in use. Of "
+      },
+      "B16_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 29.00 MiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 77.80 GiB memory in use. Of"
+      }
+    },
+    "kda-sigmoid-2B": {
+      "B1_L65536": {
+        "params": 1362630016,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "state_bytes": 26345472,
+        "resident_storage_bytes": 26345472,
+        "resident_after_step1": 26345472,
+        "resident_after_decode": 26345472,
+        "state_bytes_after_decode": 26345472,
+        "prefill_s": 0.7405,
+        "decode_ms": 57.062,
+        "decode_tok_s": 17.52,
+        "peak_gb": 8.169
+      },
+      "B4_L65536": {
+        "params": 1362630016,
+        "batch_size": 4,
+        "dtype": "bf16",
+        "state_bytes": 105381888,
+        "resident_storage_bytes": 105381888,
+        "resident_after_step1": 105381888,
+        "resident_after_decode": 105381888,
+        "state_bytes_after_decode": 105381888,
+        "prefill_s": 2.8334,
+        "decode_ms": 47.1,
+        "decode_tok_s": 84.93,
+        "peak_gb": 24.4
+      },
+      "B8_L65536": {
+        "params": 1362630016,
+        "batch_size": 8,
+        "dtype": "bf16",
+        "state_bytes": 210763776,
+        "resident_storage_bytes": 210763776,
+        "resident_after_step1": 210763776,
+        "resident_after_decode": 210763776,
+        "state_bytes_after_decode": 210763776,
+        "prefill_s": 5.7187,
+        "decode_ms": 48.278,
+        "decode_tok_s": 165.71,
+        "peak_gb": 46.04
+      },
+      "B16_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 107.00 MiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 77.72 GiB memory in use. O"
+      }
+    },
+    "kda-hybrid-2B": {
+      "B1_L65536": {
+        "params": 1362260512,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "state_bytes": 3240935424,
+        "resident_storage_bytes": 3240935424,
+        "resident_after_step1": 3240984576,
+        "resident_after_decode": 3242115072,
+        "state_bytes_after_decode": 3242115072,
+        "prefill_s": 1.1623,
+        "decode_ms": 40.731,
+        "decode_tok_s": 24.55,
+        "peak_gb": 10.846
+      },
+      "B4_L65536": {
+        "params": 1362260512,
+        "batch_size": 4,
+        "dtype": "bf16",
+        "state_bytes": 12963741696,
+        "resident_storage_bytes": 12963741696,
+        "resident_after_step1": 12963938304,
+        "resident_after_decode": 12968460288,
+        "state_bytes_after_decode": 12968460288,
+        "prefill_s": 4.525,
+        "decode_ms": 44.769,
+        "decode_tok_s": 89.35,
+        "peak_gb": 35.11
+      },
+      "B8_L65536": {
+        "params": 1362260512,
+        "batch_size": 8,
+        "dtype": "bf16",
+        "state_bytes": 25927483392,
+        "resident_storage_bytes": 25927483392,
+        "resident_after_step1": 25927876608,
+        "resident_after_decode": 25936920576,
+        "state_bytes_after_decode": 25936920576,
+        "prefill_s": 9.0768,
+        "decode_ms": 83.302,
+        "decode_tok_s": 96.04,
+        "peak_gb": 67.461
+      },
+      "B16_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 129.00 MiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 77.70 GiB memory in use. O"
+      }
+    }
+  },
+  "fp32": {
+    "steadyslot-v4-kda": {
+      "B1_L65536": {
+        "params": 1363441024,
+        "batch_size": 1,
+        "dtype": "fp32",
+        "state_bytes": 52149912,
+        "resident_storage_bytes": 52149912,
+        "resident_after_step1": 39616536,
+        "resident_after_decode": 41886360,
+        "state_bytes_after_decode": 41886360,
+        "prefill_s": 5.9776,
+        "decode_ms": 47.943,
+        "decode_tok_s": 20.86,
+        "peak_gb": 17.088
+      },
+      "B4_L65536": {
+        "params": 1363441024,
+        "batch_size": 4,
+        "dtype": "fp32",
+        "state_bytes": 208599576,
+        "resident_storage_bytes": 208599576,
+        "resident_after_step1": 158466072,
+        "resident_after_decode": 167545368,
+        "state_bytes_after_decode": 167545368,
+        "prefill_s": 23.4037,
+        "decode_ms": 62.502,
+        "decode_tok_s": 64.0,
+        "peak_gb": 51.886
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 339.00 MiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 77.50 GiB memory in use. O"
+      },
+      "B16_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 4.43 GiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 73.39 GiB memory in use. Of "
+      }
+    },
+    "steadyslot-v3-kda": {
+      "B1_L65536": {
+        "params": 1363244128,
+        "batch_size": 1,
+        "dtype": "fp32",
+        "state_bytes": 52125312,
+        "resident_storage_bytes": 52125312,
+        "resident_after_step1": 39591936,
+        "resident_after_decode": 41861760,
+        "state_bytes_after_decode": 41861760,
+        "prefill_s": 5.9626,
+        "decode_ms": 57.515,
+        "decode_tok_s": 17.39,
+        "peak_gb": 17.064
+      },
+      "B4_L65536": {
+        "params": 1363244128,
+        "batch_size": 4,
+        "dtype": "fp32",
+        "state_bytes": 208501248,
+        "resident_storage_bytes": 208501248,
+        "resident_after_step1": 158367744,
+        "resident_after_decode": 167447040,
+        "state_bytes_after_decode": 167447040,
+        "prefill_s": 23.395,
+        "decode_ms": 57.84,
+        "decode_tok_s": 69.16,
+        "peak_gb": 51.793
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 339.00 MiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 77.50 GiB memory in use. O"
+      },
+      "B16_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 4.43 GiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 73.39 GiB memory in use. Of "
+      }
+    },
+    "kda-sigmoid-2B": {
+      "B1_L65536": {
+        "params": 1362630016,
+        "batch_size": 1,
+        "dtype": "fp32",
+        "state_bytes": 27525120,
+        "resident_storage_bytes": 27525120,
+        "resident_after_step1": 27525120,
+        "resident_after_decode": 27525120,
+        "state_bytes_after_decode": 27525120,
+        "prefill_s": 5.7563,
+        "decode_ms": 57.547,
+        "decode_tok_s": 17.38,
+        "peak_gb": 15.192
+      },
+      "B4_L65536": {
+        "params": 1362630016,
+        "batch_size": 4,
+        "dtype": "fp32",
+        "state_bytes": 110100480,
+        "resident_storage_bytes": 110100480,
+        "resident_after_step1": 110100480,
+        "resident_after_decode": 110100480,
+        "state_bytes_after_decode": 110100480,
+        "prefill_s": 22.5835,
+        "decode_ms": 57.185,
+        "decode_tok_s": 69.95,
+        "peak_gb": 44.318
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 337.00 MiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 77.50 GiB memory in use. O"
+      },
+      "B16_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 4.45 GiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 73.38 GiB memory in use. Of "
+      }
+    },
+    "kda-hybrid-2B": {
+      "B1_L65536": {
+        "params": 1362260512,
+        "batch_size": 1,
+        "dtype": "fp32",
+        "state_bytes": 6462996480,
+        "resident_storage_bytes": 6462996480,
+        "resident_after_step1": 6463094784,
+        "resident_after_decode": 6465355776,
+        "state_bytes_after_decode": 6465355776,
+        "prefill_s": 9.1885,
+        "decode_ms": 70.437,
+        "decode_tok_s": 14.2,
+        "peak_gb": 20.871
+      },
+      "B4_L65536": {
+        "params": 1362260512,
+        "batch_size": 4,
+        "dtype": "fp32",
+        "state_bytes": 25851985920,
+        "resident_storage_bytes": 25851985920,
+        "resident_after_step1": 25852379136,
+        "resident_after_decode": 25861423104,
+        "state_bytes_after_decode": 25861423104,
+        "prefill_s": 36.3373,
+        "decode_ms": 92.921,
+        "decode_tok_s": 43.05,
+        "peak_gb": 67.038
+      },
+      "B8_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 341.00 MiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 77.49 GiB memory in use. O"
+      },
+      "B16_L65536": {
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 4.43 GiB is free. Process 3335899 has 682.00 MiB memory in use. Process 2038496 has 682.00 MiB memory in use. Including non-PyTorch memory, this process has 73.39 GiB memory in use. Of "
+      }
+    }
+  }
+}

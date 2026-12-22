@@ -1,0 +1,32 @@
+{
+ "mom": {
+  "8192": {
+   "params": 131546628,
+   "state_bytes": 15759360,
+   "prefill_s": 0.4582,
+   "decode_ms": 350.153,
+   "peak_gb": 1.646
+  },
+  "16384": {
+   "params": 131546628,
+   "state_bytes": 15759360,
+   "prefill_s": 0.566,
+   "decode_ms": 347.236,
+   "peak_gb": 2.717
+  },
+  "32768": {
+   "params": 131546628,
+   "state_bytes": 15759360,
+   "prefill_s": 0.6597,
+   "decode_ms": 323.164,
+   "peak_gb": 4.858
+  },
+  "65536": {
+   "params": 131546628,
+   "state_bytes": 15759360,
+   "prefill_s": 1.1146,
+   "decode_ms": 339.011,
+   "peak_gb": 9.14
+  }
+ }
+}

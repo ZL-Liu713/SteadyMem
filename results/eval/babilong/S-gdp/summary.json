@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/S2/gdp/final",
+ "arm": "gdp",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.1865,
+ "by_length": {
+  "0k": {
+   "qa1": 47.0,
+   "qa2": 48.0,
+   "qa3": 35.0,
+   "qa4": 77.0,
+   "qa5": 93.0,
+   "mean": 60.0
+  },
+  "1k": {
+   "qa1": 44.0,
+   "qa2": 33.0,
+   "qa3": 41.0,
+   "qa4": 67.0,
+   "qa5": 84.0,
+   "mean": 53.8
+  },
+  "2k": {
+   "qa1": 35.0,
+   "qa2": 35.0,
+   "qa3": 38.0,
+   "qa4": 54.0,
+   "qa5": 77.0,
+   "mean": 47.8
+  },
+  "4k": {
+   "qa1": 35.0,
+   "qa2": 25.0,
+   "qa3": 43.0,
+   "qa4": 37.0,
+   "qa5": 77.0,
+   "mean": 43.4
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "S2-steadyslot-v3-orth-kda": {
+    "path": "runs/fair/pretrain/S2/steadyslot-v3-orth-kda/final",
+    "params": 132201878,
+    "windows": 128,
+    "val_loss": 2.5795,
+    "ppl": 13.19,
+    "seconds": 93.4
+  },
+  "S2-steadyslot-v3-orth-rwkv7": {
+    "path": "runs/fair/pretrain/S2/steadyslot-v3-orth-rwkv7/final",
+    "params": 131810328,
+    "windows": 128,
+    "val_loss": 2.5284,
+    "ppl": 12.534,
+    "seconds": 77.9
+  }
+}

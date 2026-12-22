@@ -1,0 +1,2630 @@
+{
+  "boot": 10000,
+  "tasks": [
+    "niah_multikey_1",
+    "niah_multivalue",
+    "vt"
+  ],
+  "by_length": {
+    "L4096": {
+      "arms": {
+        "steadyslot-v3-align-lc": {
+          "mean": 16.2,
+          "tasks": {
+            "niah_multikey_1": 19.0,
+            "niah_multivalue": 11.0,
+            "vt": 18.6
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-naive-lc": {
+          "mean": 12.27,
+          "tasks": {
+            "niah_multikey_1": 11.0,
+            "niah_multivalue": 8.0,
+            "vt": 17.8
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B-lc": {
+          "mean": 29.45,
+          "tasks": {
+            "niah_multikey_1": 58.0,
+            "niah_multivalue": 28.75,
+            "vt": 1.6
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-align": {
+          "mean": 14.98,
+          "tasks": {
+            "niah_multikey_1": 17.0,
+            "niah_multivalue": 9.75,
+            "vt": 18.2
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-old": {
+          "mean": 13.23,
+          "tasks": {
+            "niah_multikey_1": 13.0,
+            "niah_multivalue": 7.5,
+            "vt": 19.2
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B": {
+          "mean": 32.67,
+          "tasks": {
+            "niah_multikey_1": 65.0,
+            "niah_multivalue": 31.0,
+            "vt": 2.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B-sw4096-sink4": {
+          "mean": 32.92,
+          "tasks": {
+            "niah_multikey_1": 65.0,
+            "niah_multivalue": 31.75,
+            "vt": 2.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-sigmoid-100B": {
+          "mean": 28.58,
+          "tasks": {
+            "niah_multikey_1": 23.0,
+            "niah_multivalue": 29.75,
+            "vt": 33.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        }
+      },
+      "pairs": {
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B": {
+          "macro": {
+            "a_mean": 16.2,
+            "b_mean": 32.67,
+            "delta_pp": -16.47,
+            "ci95": [
+              -20.3,
+              -12.45
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 19.0,
+              "b_mean": 65.0,
+              "delta_pp": -46.0,
+              "ci95": [
+                -56.0,
+                -35.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 11.0,
+              "b_mean": 31.0,
+              "delta_pp": -20.0,
+              "ci95": [
+                -24.5,
+                -15.75
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 18.6,
+              "b_mean": 2.0,
+              "delta_pp": 16.6,
+              "ci95": [
+                13.0,
+                20.2
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B-sw4096-sink4": {
+          "macro": {
+            "a_mean": 16.2,
+            "b_mean": 32.92,
+            "delta_pp": -16.72,
+            "ci95": [
+              -20.6,
+              -12.65
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 19.0,
+              "b_mean": 65.0,
+              "delta_pp": -46.0,
+              "ci95": [
+                -56.0,
+                -35.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 11.0,
+              "b_mean": 31.75,
+              "delta_pp": -20.75,
+              "ci95": [
+                -25.5,
+                -16.5
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 18.6,
+              "b_mean": 2.0,
+              "delta_pp": 16.6,
+              "ci95": [
+                13.0,
+                20.2
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-sigmoid-100B": {
+          "macro": {
+            "a_mean": 16.2,
+            "b_mean": 28.58,
+            "delta_pp": -12.38,
+            "ci95": [
+              -15.82,
+              -8.92
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 19.0,
+              "b_mean": 23.0,
+              "delta_pp": -4.0,
+              "ci95": [
+                -12.0,
+                4.0
+              ],
+              "p": 0.3529,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 11.0,
+              "b_mean": 29.75,
+              "delta_pp": -18.75,
+              "ci95": [
+                -23.25,
+                -14.5
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 18.6,
+              "b_mean": 33.0,
+              "delta_pp": -14.4,
+              "ci95": [
+                -18.2,
+                -10.4
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-old": {
+          "macro": {
+            "a_mean": 16.2,
+            "b_mean": 13.23,
+            "delta_pp": 2.97,
+            "ci95": [
+              0.08,
+              5.93
+            ],
+            "p": 0.0449,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 19.0,
+              "b_mean": 13.0,
+              "delta_pp": 6.0,
+              "ci95": [
+                -1.0,
+                13.0
+              ],
+              "p": 0.1018,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 11.0,
+              "b_mean": 7.5,
+              "delta_pp": 3.5,
+              "ci95": [
+                0.75,
+                6.25
+              ],
+              "p": 0.0126,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 18.6,
+              "b_mean": 19.2,
+              "delta_pp": -0.6,
+              "ci95": [
+                -4.8,
+                3.8
+              ],
+              "p": 0.7684,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-align": {
+          "macro": {
+            "a_mean": 16.2,
+            "b_mean": 14.98,
+            "delta_pp": 1.22,
+            "ci95": [
+              -0.78,
+              3.33
+            ],
+            "p": 0.2409,
+            "sig": false,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 19.0,
+              "b_mean": 17.0,
+              "delta_pp": 2.0,
+              "ci95": [
+                -3.0,
+                7.0
+              ],
+              "p": 0.4229,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 11.0,
+              "b_mean": 9.75,
+              "delta_pp": 1.25,
+              "ci95": [
+                -0.5,
+                3.25
+              ],
+              "p": 0.2026,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 18.6,
+              "b_mean": 18.2,
+              "delta_pp": 0.4,
+              "ci95": [
+                -2.8,
+                3.6
+              ],
+              "p": 0.8058,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-naive-lc": {
+          "macro": {
+            "a_mean": 16.2,
+            "b_mean": 12.27,
+            "delta_pp": 3.93,
+            "ci95": [
+              1.07,
+              6.88
+            ],
+            "p": 0.0067,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 19.0,
+              "b_mean": 11.0,
+              "delta_pp": 8.0,
+              "ci95": [
+                1.0,
+                15.0
+              ],
+              "p": 0.0252,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 11.0,
+              "b_mean": 8.0,
+              "delta_pp": 3.0,
+              "ci95": [
+                0.25,
+                5.75
+              ],
+              "p": 0.0318,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 18.6,
+              "b_mean": 17.8,
+              "delta_pp": 0.8,
+              "ci95": [
+                -3.4,
+                5.0
+              ],
+              "p": 0.7172,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B-lc": {
+          "macro": {
+            "a_mean": 16.2,
+            "b_mean": 29.45,
+            "delta_pp": -13.25,
+            "ci95": [
+              -17.45,
+              -8.93
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 19.0,
+              "b_mean": 58.0,
+              "delta_pp": -39.0,
+              "ci95": [
+                -50.0,
+                -28.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 11.0,
+              "b_mean": 28.75,
+              "delta_pp": -17.75,
+              "ci95": [
+                -22.5,
+                -13.25
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 18.6,
+              "b_mean": 1.6,
+              "delta_pp": 17.0,
+              "ci95": [
+                13.2,
+                20.8
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-naive-lc_vs_steadyslot-v3-old": {
+          "macro": {
+            "a_mean": 12.27,
+            "b_mean": 13.23,
+            "delta_pp": -0.97,
+            "ci95": [
+              -2.4,
+              0.28
+            ],
+            "p": 0.1397,
+            "sig": false,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 11.0,
+              "b_mean": 13.0,
+              "delta_pp": -2.0,
+              "ci95": [
+                -5.0,
+                0.0
+              ],
+              "p": 0.129,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 8.0,
+              "b_mean": 7.5,
+              "delta_pp": 0.5,
+              "ci95": [
+                -1.25,
+                2.25
+              ],
+              "p": 0.5711,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 17.8,
+              "b_mean": 19.2,
+              "delta_pp": -1.4,
+              "ci95": [
+                -3.8,
+                1.0
+              ],
+              "p": 0.2379,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "kda-hybrid-100B-lc_vs_kda-hybrid-100B": {
+          "macro": {
+            "a_mean": 29.45,
+            "b_mean": 32.67,
+            "delta_pp": -3.22,
+            "ci95": [
+              -5.78,
+              -0.73
+            ],
+            "p": 0.0112,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 58.0,
+              "b_mean": 65.0,
+              "delta_pp": -7.0,
+              "ci95": [
+                -14.0,
+                -1.0
+              ],
+              "p": 0.0249,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 28.75,
+              "b_mean": 31.0,
+              "delta_pp": -2.25,
+              "ci95": [
+                -6.0,
+                1.5
+              ],
+              "p": 0.2364,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 1.6,
+              "b_mean": 2.0,
+              "delta_pp": -0.4,
+              "ci95": [
+                -2.2,
+                1.4
+              ],
+              "p": 0.6665,
+              "sig": false,
+              "n": 100
+            }
+          }
+        }
+      }
+    },
+    "L8192": {
+      "arms": {
+        "steadyslot-v3-align-lc": {
+          "mean": 6.3,
+          "tasks": {
+            "niah_multikey_1": 6.0,
+            "niah_multivalue": 5.5,
+            "vt": 7.4
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-naive-lc": {
+          "mean": 9.5,
+          "tasks": {
+            "niah_multikey_1": 7.0,
+            "niah_multivalue": 5.5,
+            "vt": 16.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B-lc": {
+          "mean": 24.68,
+          "tasks": {
+            "niah_multikey_1": 49.0,
+            "niah_multivalue": 24.25,
+            "vt": 0.8
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-align": {
+          "mean": 0.53,
+          "tasks": {
+            "niah_multikey_1": 0.0,
+            "niah_multivalue": 0.0,
+            "vt": 1.6
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-old": {
+          "mean": 8.28,
+          "tasks": {
+            "niah_multikey_1": 5.0,
+            "niah_multivalue": 3.25,
+            "vt": 16.6
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B": {
+          "mean": 15.1,
+          "tasks": {
+            "niah_multikey_1": 31.0,
+            "niah_multivalue": 11.5,
+            "vt": 2.8
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B-sw4096-sink4": {
+          "mean": 3.58,
+          "tasks": {
+            "niah_multikey_1": 7.0,
+            "niah_multivalue": 3.75,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-sigmoid-100B": {
+          "mean": 18.78,
+          "tasks": {
+            "niah_multikey_1": 15.0,
+            "niah_multivalue": 12.75,
+            "vt": 28.6
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        }
+      },
+      "pairs": {
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B": {
+          "macro": {
+            "a_mean": 6.3,
+            "b_mean": 15.1,
+            "delta_pp": -8.8,
+            "ci95": [
+              -12.15,
+              -5.45
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 6.0,
+              "b_mean": 31.0,
+              "delta_pp": -25.0,
+              "ci95": [
+                -34.0,
+                -16.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.5,
+              "b_mean": 11.5,
+              "delta_pp": -6.0,
+              "ci95": [
+                -9.25,
+                -3.0
+              ],
+              "p": 0.0002,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 7.4,
+              "b_mean": 2.8,
+              "delta_pp": 4.6,
+              "ci95": [
+                1.6,
+                7.6
+              ],
+              "p": 0.0019,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B-sw4096-sink4": {
+          "macro": {
+            "a_mean": 6.3,
+            "b_mean": 3.58,
+            "delta_pp": 2.72,
+            "ci95": [
+              0.67,
+              4.7
+            ],
+            "p": 0.0124,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 6.0,
+              "b_mean": 7.0,
+              "delta_pp": -1.0,
+              "ci95": [
+                -6.0,
+                4.0
+              ],
+              "p": 0.7074,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.5,
+              "b_mean": 3.75,
+              "delta_pp": 1.75,
+              "ci95": [
+                0.0,
+                3.5
+              ],
+              "p": 0.0497,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 7.4,
+              "b_mean": 0.0,
+              "delta_pp": 7.4,
+              "ci95": [
+                5.2,
+                9.8
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-sigmoid-100B": {
+          "macro": {
+            "a_mean": 6.3,
+            "b_mean": 18.78,
+            "delta_pp": -12.48,
+            "ci95": [
+              -14.93,
+              -10.23
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 6.0,
+              "b_mean": 15.0,
+              "delta_pp": -9.0,
+              "ci95": [
+                -15.0,
+                -4.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.5,
+              "b_mean": 12.75,
+              "delta_pp": -7.25,
+              "ci95": [
+                -9.75,
+                -4.75
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 7.4,
+              "b_mean": 28.6,
+              "delta_pp": -21.2,
+              "ci95": [
+                -24.8,
+                -17.8
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-old": {
+          "macro": {
+            "a_mean": 6.3,
+            "b_mean": 8.28,
+            "delta_pp": -1.98,
+            "ci95": [
+              -3.37,
+              -0.52
+            ],
+            "p": 0.0081,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 6.0,
+              "b_mean": 5.0,
+              "delta_pp": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ],
+              "p": 0.3661,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.5,
+              "b_mean": 3.25,
+              "delta_pp": 2.25,
+              "ci95": [
+                0.75,
+                4.0
+              ],
+              "p": 0.0026,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 7.4,
+              "b_mean": 16.6,
+              "delta_pp": -9.2,
+              "ci95": [
+                -12.6,
+                -5.8
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-align": {
+          "macro": {
+            "a_mean": 6.3,
+            "b_mean": 0.53,
+            "delta_pp": 5.77,
+            "ci95": [
+              3.95,
+              7.78
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 6.0,
+              "b_mean": 0.0,
+              "delta_pp": 6.0,
+              "ci95": [
+                2.0,
+                11.0
+              ],
+              "p": 0.0029,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.5,
+              "b_mean": 0.0,
+              "delta_pp": 5.5,
+              "ci95": [
+                3.5,
+                7.5
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 7.4,
+              "b_mean": 1.6,
+              "delta_pp": 5.8,
+              "ci95": [
+                3.2,
+                8.4
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-naive-lc": {
+          "macro": {
+            "a_mean": 6.3,
+            "b_mean": 9.5,
+            "delta_pp": -3.2,
+            "ci95": [
+              -5.22,
+              -1.22
+            ],
+            "p": 0.0022,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 6.0,
+              "b_mean": 7.0,
+              "delta_pp": -1.0,
+              "ci95": [
+                -6.0,
+                3.0
+              ],
+              "p": 0.6719,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.5,
+              "b_mean": 5.5,
+              "delta_pp": 0.0,
+              "ci95": [
+                -1.5,
+                1.5
+              ],
+              "p": 0.9939,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 7.4,
+              "b_mean": 16.0,
+              "delta_pp": -8.6,
+              "ci95": [
+                -12.4,
+                -4.8
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B-lc": {
+          "macro": {
+            "a_mean": 6.3,
+            "b_mean": 24.68,
+            "delta_pp": -18.38,
+            "ci95": [
+              -22.02,
+              -14.83
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 6.0,
+              "b_mean": 49.0,
+              "delta_pp": -43.0,
+              "ci95": [
+                -53.0,
+                -33.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.5,
+              "b_mean": 24.25,
+              "delta_pp": -18.75,
+              "ci95": [
+                -21.25,
+                -16.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 7.4,
+              "b_mean": 0.8,
+              "delta_pp": 6.6,
+              "ci95": [
+                4.2,
+                9.2
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-naive-lc_vs_steadyslot-v3-old": {
+          "macro": {
+            "a_mean": 9.5,
+            "b_mean": 8.28,
+            "delta_pp": 1.22,
+            "ci95": [
+              -0.38,
+              2.9
+            ],
+            "p": 0.1449,
+            "sig": false,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 7.0,
+              "b_mean": 5.0,
+              "delta_pp": 2.0,
+              "ci95": [
+                -2.0,
+                6.0
+              ],
+              "p": 0.3283,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.5,
+              "b_mean": 3.25,
+              "delta_pp": 2.25,
+              "ci95": [
+                1.0,
+                3.75
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 16.0,
+              "b_mean": 16.6,
+              "delta_pp": -0.6,
+              "ci95": [
+                -3.2,
+                2.2
+              ],
+              "p": 0.6599,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "kda-hybrid-100B-lc_vs_kda-hybrid-100B": {
+          "macro": {
+            "a_mean": 24.68,
+            "b_mean": 15.1,
+            "delta_pp": 9.58,
+            "ci95": [
+              5.88,
+              13.37
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 49.0,
+              "b_mean": 31.0,
+              "delta_pp": 18.0,
+              "ci95": [
+                7.0,
+                29.0
+              ],
+              "p": 0.0009,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 24.25,
+              "b_mean": 11.5,
+              "delta_pp": 12.75,
+              "ci95": [
+                10.0,
+                15.5
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.8,
+              "b_mean": 2.8,
+              "delta_pp": -2.0,
+              "ci95": [
+                -3.6,
+                -0.6
+              ],
+              "p": 0.0035,
+              "sig": true,
+              "n": 100
+            }
+          }
+        }
+      }
+    },
+    "L16384": {
+      "arms": {
+        "steadyslot-v3-align-lc": {
+          "mean": 3.27,
+          "tasks": {
+            "niah_multikey_1": 4.0,
+            "niah_multivalue": 5.0,
+            "vt": 0.8
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-naive-lc": {
+          "mean": 2.17,
+          "tasks": {
+            "niah_multikey_1": 3.0,
+            "niah_multivalue": 3.5,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B-lc": {
+          "mean": 28.25,
+          "tasks": {
+            "niah_multikey_1": 58.0,
+            "niah_multivalue": 24.75,
+            "vt": 2.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-align": {
+          "mean": 0.0,
+          "tasks": {
+            "niah_multikey_1": 0.0,
+            "niah_multivalue": 0.0,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-old": {
+          "mean": 1.58,
+          "tasks": {
+            "niah_multikey_1": 3.0,
+            "niah_multivalue": 1.75,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B": {
+          "mean": 3.08,
+          "tasks": {
+            "niah_multikey_1": 1.0,
+            "niah_multivalue": 0.25,
+            "vt": 8.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B-sw4096-sink4": {
+          "mean": 0.0,
+          "tasks": {
+            "niah_multikey_1": 0.0,
+            "niah_multivalue": 0.0,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-sigmoid-100B": {
+          "mean": 14.3,
+          "tasks": {
+            "niah_multikey_1": 12.0,
+            "niah_multivalue": 10.5,
+            "vt": 20.4
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        }
+      },
+      "pairs": {
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B": {
+          "macro": {
+            "a_mean": 3.27,
+            "b_mean": 3.08,
+            "delta_pp": 0.18,
+            "ci95": [
+              -1.58,
+              2.03
+            ],
+            "p": 0.8547,
+            "sig": false,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 1.0,
+              "delta_pp": 3.0,
+              "ci95": [
+                -1.0,
+                8.0
+              ],
+              "p": 0.1709,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.0,
+              "b_mean": 0.25,
+              "delta_pp": 4.75,
+              "ci95": [
+                2.75,
+                6.75
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.8,
+              "b_mean": 8.0,
+              "delta_pp": -7.2,
+              "ci95": [
+                -9.6,
+                -4.8
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B-sw4096-sink4": {
+          "macro": {
+            "a_mean": 3.27,
+            "b_mean": 0.0,
+            "delta_pp": 3.27,
+            "ci95": [
+              1.93,
+              4.82
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 0.0,
+              "delta_pp": 4.0,
+              "ci95": [
+                1.0,
+                8.0
+              ],
+              "p": 0.0163,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.0,
+              "b_mean": 0.0,
+              "delta_pp": 5.0,
+              "ci95": [
+                3.0,
+                7.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.8,
+              "b_mean": 0.0,
+              "delta_pp": 0.8,
+              "ci95": [
+                0.0,
+                1.8
+              ],
+              "p": 0.0472,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-sigmoid-100B": {
+          "macro": {
+            "a_mean": 3.27,
+            "b_mean": 14.3,
+            "delta_pp": -11.03,
+            "ci95": [
+              -13.38,
+              -8.85
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 12.0,
+              "delta_pp": -8.0,
+              "ci95": [
+                -14.0,
+                -3.0
+              ],
+              "p": 0.0005,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.0,
+              "b_mean": 10.5,
+              "delta_pp": -5.5,
+              "ci95": [
+                -8.0,
+                -3.25
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.8,
+              "b_mean": 20.4,
+              "delta_pp": -19.6,
+              "ci95": [
+                -22.8,
+                -16.2
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-old": {
+          "macro": {
+            "a_mean": 3.27,
+            "b_mean": 1.58,
+            "delta_pp": 1.68,
+            "ci95": [
+              0.88,
+              2.68
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 3.0,
+              "delta_pp": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ],
+              "p": 0.3667,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.0,
+              "b_mean": 1.75,
+              "delta_pp": 3.25,
+              "ci95": [
+                1.75,
+                5.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.8,
+              "b_mean": 0.0,
+              "delta_pp": 0.8,
+              "ci95": [
+                0.0,
+                1.8
+              ],
+              "p": 0.0472,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-align": {
+          "macro": {
+            "a_mean": 3.27,
+            "b_mean": 0.0,
+            "delta_pp": 3.27,
+            "ci95": [
+              1.93,
+              4.82
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 0.0,
+              "delta_pp": 4.0,
+              "ci95": [
+                1.0,
+                8.0
+              ],
+              "p": 0.0163,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.0,
+              "b_mean": 0.0,
+              "delta_pp": 5.0,
+              "ci95": [
+                3.0,
+                7.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.8,
+              "b_mean": 0.0,
+              "delta_pp": 0.8,
+              "ci95": [
+                0.0,
+                1.8
+              ],
+              "p": 0.0472,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-naive-lc": {
+          "macro": {
+            "a_mean": 3.27,
+            "b_mean": 2.17,
+            "delta_pp": 1.1,
+            "ci95": [
+              0.28,
+              2.1
+            ],
+            "p": 0.0047,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 3.0,
+              "delta_pp": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ],
+              "p": 0.3667,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.0,
+              "b_mean": 3.5,
+              "delta_pp": 1.5,
+              "ci95": [
+                -0.25,
+                3.25
+              ],
+              "p": 0.0758,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.8,
+              "b_mean": 0.0,
+              "delta_pp": 0.8,
+              "ci95": [
+                0.0,
+                1.8
+              ],
+              "p": 0.0472,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B-lc": {
+          "macro": {
+            "a_mean": 3.27,
+            "b_mean": 28.25,
+            "delta_pp": -24.98,
+            "ci95": [
+              -28.4,
+              -21.63
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 58.0,
+              "delta_pp": -54.0,
+              "ci95": [
+                -64.0,
+                -44.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 5.0,
+              "b_mean": 24.75,
+              "delta_pp": -19.75,
+              "ci95": [
+                -22.0,
+                -17.5
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.8,
+              "b_mean": 2.0,
+              "delta_pp": -1.2,
+              "ci95": [
+                -3.0,
+                0.6
+              ],
+              "p": 0.1792,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-naive-lc_vs_steadyslot-v3-old": {
+          "macro": {
+            "a_mean": 2.17,
+            "b_mean": 1.58,
+            "delta_pp": 0.58,
+            "ci95": [
+              0.25,
+              1.08
+            ],
+            "p": 0.0011,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 3.0,
+              "b_mean": 3.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 3.5,
+              "b_mean": 1.75,
+              "delta_pp": 1.75,
+              "ci95": [
+                0.75,
+                3.0
+              ],
+              "p": 0.0009,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 0.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "kda-hybrid-100B-lc_vs_kda-hybrid-100B": {
+          "macro": {
+            "a_mean": 28.25,
+            "b_mean": 3.08,
+            "delta_pp": 25.17,
+            "ci95": [
+              21.8,
+              28.55
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 58.0,
+              "b_mean": 1.0,
+              "delta_pp": 57.0,
+              "ci95": [
+                47.0,
+                67.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 24.75,
+              "b_mean": 0.25,
+              "delta_pp": 24.5,
+              "ci95": [
+                23.25,
+                26.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 2.0,
+              "b_mean": 8.0,
+              "delta_pp": -6.0,
+              "ci95": [
+                -8.4,
+                -3.6
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        }
+      }
+    },
+    "L32768": {
+      "arms": {
+        "steadyslot-v3-align-lc": {
+          "mean": 2.0,
+          "tasks": {
+            "niah_multikey_1": 4.0,
+            "niah_multivalue": 2.0,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-naive-lc": {
+          "mean": 2.0,
+          "tasks": {
+            "niah_multikey_1": 4.0,
+            "niah_multivalue": 2.0,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B-lc": {
+          "mean": 20.8,
+          "tasks": {
+            "niah_multikey_1": 38.0,
+            "niah_multivalue": 21.0,
+            "vt": 3.4
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-align": {
+          "mean": 0.0,
+          "tasks": {
+            "niah_multikey_1": 0.0,
+            "niah_multivalue": 0.0,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "steadyslot-v3-old": {
+          "mean": 2.0,
+          "tasks": {
+            "niah_multikey_1": 4.0,
+            "niah_multivalue": 2.0,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B": {
+          "mean": 0.8,
+          "tasks": {
+            "niah_multikey_1": 0.0,
+            "niah_multivalue": 0.0,
+            "vt": 2.4
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-hybrid-100B-sw4096-sink4": {
+          "mean": 0.0,
+          "tasks": {
+            "niah_multikey_1": 0.0,
+            "niah_multivalue": 0.0,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        },
+        "kda-sigmoid-100B": {
+          "mean": 3.17,
+          "tasks": {
+            "niah_multikey_1": 6.0,
+            "niah_multivalue": 3.5,
+            "vt": 0.0
+          },
+          "n_per_task": {
+            "niah_multikey_1": 100,
+            "niah_multivalue": 100,
+            "vt": 100
+          }
+        }
+      },
+      "pairs": {
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B": {
+          "macro": {
+            "a_mean": 2.0,
+            "b_mean": 0.8,
+            "delta_pp": 1.2,
+            "ci95": [
+              -0.12,
+              2.77
+            ],
+            "p": 0.083,
+            "sig": false,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 0.0,
+              "delta_pp": 4.0,
+              "ci95": [
+                1.0,
+                8.0
+              ],
+              "p": 0.0186,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 2.0,
+              "b_mean": 0.0,
+              "delta_pp": 2.0,
+              "ci95": [
+                0.75,
+                3.5
+              ],
+              "p": 0.0003,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 2.4,
+              "delta_pp": -2.4,
+              "ci95": [
+                -3.8,
+                -1.2
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B-sw4096-sink4": {
+          "macro": {
+            "a_mean": 2.0,
+            "b_mean": 0.0,
+            "delta_pp": 2.0,
+            "ci95": [
+              0.75,
+              3.5
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 0.0,
+              "delta_pp": 4.0,
+              "ci95": [
+                1.0,
+                8.0
+              ],
+              "p": 0.0186,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 2.0,
+              "b_mean": 0.0,
+              "delta_pp": 2.0,
+              "ci95": [
+                0.75,
+                3.5
+              ],
+              "p": 0.0003,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 0.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-sigmoid-100B": {
+          "macro": {
+            "a_mean": 2.0,
+            "b_mean": 3.17,
+            "delta_pp": -1.17,
+            "ci95": [
+              -2.25,
+              -0.33
+            ],
+            "p": 0.0005,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 6.0,
+              "delta_pp": -2.0,
+              "ci95": [
+                -5.0,
+                0.0
+              ],
+              "p": 0.1325,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 2.0,
+              "b_mean": 3.5,
+              "delta_pp": -1.5,
+              "ci95": [
+                -2.75,
+                -0.5
+              ],
+              "p": 0.0033,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 0.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-old": {
+          "macro": {
+            "a_mean": 2.0,
+            "b_mean": 2.0,
+            "delta_pp": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p": 1.0,
+            "sig": false,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 4.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 2.0,
+              "b_mean": 2.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 0.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-align": {
+          "macro": {
+            "a_mean": 2.0,
+            "b_mean": 0.0,
+            "delta_pp": 2.0,
+            "ci95": [
+              0.75,
+              3.5
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 0.0,
+              "delta_pp": 4.0,
+              "ci95": [
+                1.0,
+                8.0
+              ],
+              "p": 0.0186,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 2.0,
+              "b_mean": 0.0,
+              "delta_pp": 2.0,
+              "ci95": [
+                0.75,
+                3.5
+              ],
+              "p": 0.0003,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 0.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_steadyslot-v3-naive-lc": {
+          "macro": {
+            "a_mean": 2.0,
+            "b_mean": 2.0,
+            "delta_pp": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p": 1.0,
+            "sig": false,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 4.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 2.0,
+              "b_mean": 2.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 0.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-align-lc_vs_kda-hybrid-100B-lc": {
+          "macro": {
+            "a_mean": 2.0,
+            "b_mean": 20.8,
+            "delta_pp": -18.8,
+            "ci95": [
+              -22.22,
+              -15.42
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 38.0,
+              "delta_pp": -34.0,
+              "ci95": [
+                -44.0,
+                -24.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 2.0,
+              "b_mean": 21.0,
+              "delta_pp": -19.0,
+              "ci95": [
+                -21.5,
+                -16.5
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 3.4,
+              "delta_pp": -3.4,
+              "ci95": [
+                -5.2,
+                -1.8
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            }
+          }
+        },
+        "steadyslot-v3-naive-lc_vs_steadyslot-v3-old": {
+          "macro": {
+            "a_mean": 2.0,
+            "b_mean": 2.0,
+            "delta_pp": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p": 1.0,
+            "sig": false,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 4.0,
+              "b_mean": 4.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 2.0,
+              "b_mean": 2.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 0.0,
+              "b_mean": 0.0,
+              "delta_pp": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0,
+              "sig": false,
+              "n": 100
+            }
+          }
+        },
+        "kda-hybrid-100B-lc_vs_kda-hybrid-100B": {
+          "macro": {
+            "a_mean": 20.8,
+            "b_mean": 0.8,
+            "delta_pp": 20.0,
+            "ci95": [
+              16.73,
+              23.3
+            ],
+            "p": 0.0001,
+            "sig": true,
+            "n_total": 300
+          },
+          "by_task": {
+            "niah_multikey_1": {
+              "a_mean": 38.0,
+              "b_mean": 0.0,
+              "delta_pp": 38.0,
+              "ci95": [
+                29.0,
+                47.02
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "niah_multivalue": {
+              "a_mean": 21.0,
+              "b_mean": 0.0,
+              "delta_pp": 21.0,
+              "ci95": [
+                19.0,
+                23.0
+              ],
+              "p": 0.0001,
+              "sig": true,
+              "n": 100
+            },
+            "vt": {
+              "a_mean": 3.4,
+              "b_mean": 2.4,
+              "delta_pp": 1.0,
+              "ci95": [
+                -1.0,
+                3.2
+              ],
+              "p": 0.3553,
+              "sig": false,
+              "n": 100
+            }
+          }
+        }
+      }
+    }
+  },
+  "babilong_ext_ci": {
+    "arms": {
+      "B13-kda-hybrid-100B": {
+        "8k": {
+          "mean": 39.6,
+          "se_pp": 2.85,
+          "ci95": [
+            34.02,
+            45.18
+          ],
+          "n_total": 250
+        },
+        "16k": {
+          "mean": 33.2,
+          "se_pp": 2.8,
+          "ci95": [
+            27.71,
+            38.69
+          ],
+          "n_total": 250
+        }
+      },
+      "B13-kda-hybrid-100B-lc": {
+        "8k": {
+          "mean": 41.2,
+          "se_pp": 2.91,
+          "ci95": [
+            35.5,
+            46.9
+          ],
+          "n_total": 250
+        },
+        "16k": {
+          "mean": 35.2,
+          "se_pp": 2.99,
+          "ci95": [
+            29.35,
+            41.05
+          ],
+          "n_total": 250
+        }
+      },
+      "B13-kda-sigmoid-100B": {
+        "8k": {
+          "mean": 40.0,
+          "se_pp": 2.85,
+          "ci95": [
+            34.42,
+            45.58
+          ],
+          "n_total": 250
+        },
+        "16k": {
+          "mean": 33.6,
+          "se_pp": 2.88,
+          "ci95": [
+            27.96,
+            39.24
+          ],
+          "n_total": 250
+        }
+      },
+      "B13-steadyslot-kda": {
+        "8k": {
+          "mean": 31.6,
+          "se_pp": 2.68,
+          "ci95": [
+            26.36,
+            36.84
+          ],
+          "n_total": 250
+        },
+        "16k": {
+          "mean": 26.4,
+          "se_pp": 2.59,
+          "ci95": [
+            21.32,
+            31.48
+          ],
+          "n_total": 250
+        }
+      },
+      "B13-steadyslot-v3-align": {
+        "8k": {
+          "mean": 32.0,
+          "se_pp": 2.8,
+          "ci95": [
+            26.52,
+            37.48
+          ],
+          "n_total": 250
+        },
+        "16k": {
+          "mean": 24.4,
+          "se_pp": 2.71,
+          "ci95": [
+            19.08,
+            29.72
+          ],
+          "n_total": 250
+        }
+      },
+      "B13-steadyslot-v3-align-lc": {
+        "8k": {
+          "mean": 40.8,
+          "se_pp": 2.86,
+          "ci95": [
+            35.19,
+            46.41
+          ],
+          "n_total": 250
+        },
+        "16k": {
+          "mean": 35.6,
+          "se_pp": 2.89,
+          "ci95": [
+            29.93,
+            41.27
+          ],
+          "n_total": 250
+        }
+      },
+      "B13-steadyslot-v3-naive-lc": {
+        "8k": {
+          "mean": 34.8,
+          "se_pp": 2.72,
+          "ci95": [
+            29.46,
+            40.14
+          ],
+          "n_total": 250
+        },
+        "16k": {
+          "mean": 31.6,
+          "se_pp": 2.79,
+          "ci95": [
+            26.12,
+            37.08
+          ],
+          "n_total": 250
+        }
+      }
+    },
+    "pairs": {
+      "B13-steadyslot-v3-align-lc_vs_B13-kda-hybrid-100B": {
+        "8k": {
+          "delta_pp": 1.2,
+          "se_indep_pp": 4.04,
+          "ci95_indep": [
+            -6.71,
+            9.11
+          ],
+          "z": 0.3,
+          "p_indep": 0.7663
+        },
+        "16k": {
+          "delta_pp": 2.4,
+          "se_indep_pp": 4.02,
+          "ci95_indep": [
+            -5.49,
+            10.29
+          ],
+          "z": 0.6,
+          "p_indep": 0.5509
+        }
+      },
+      "B13-steadyslot-v3-align-lc_vs_B13-kda-sigmoid-100B": {
+        "8k": {
+          "delta_pp": 0.8,
+          "se_indep_pp": 4.04,
+          "ci95_indep": [
+            -7.11,
+            8.71
+          ],
+          "z": 0.2,
+          "p_indep": 0.8429
+        },
+        "16k": {
+          "delta_pp": 2.0,
+          "se_indep_pp": 4.08,
+          "ci95_indep": [
+            -6.0,
+            10.0
+          ],
+          "z": 0.49,
+          "p_indep": 0.624
+        }
+      },
+      "B13-steadyslot-v3-align-lc_vs_B13-steadyslot-v3-align": {
+        "8k": {
+          "delta_pp": 8.8,
+          "se_indep_pp": 4.0,
+          "ci95_indep": [
+            0.96,
+            16.64
+          ],
+          "z": 2.2,
+          "p_indep": 0.0279
+        },
+        "16k": {
+          "delta_pp": 11.2,
+          "se_indep_pp": 3.96,
+          "ci95_indep": [
+            3.43,
+            18.97
+          ],
+          "z": 2.83,
+          "p_indep": 0.0047
+        }
+      },
+      "B13-steadyslot-v3-align-lc_vs_B13-steadyslot-kda": {
+        "8k": {
+          "delta_pp": 9.2,
+          "se_indep_pp": 3.92,
+          "ci95_indep": [
+            1.52,
+            16.88
+          ],
+          "z": 2.35,
+          "p_indep": 0.0189
+        },
+        "16k": {
+          "delta_pp": 9.2,
+          "se_indep_pp": 3.88,
+          "ci95_indep": [
+            1.59,
+            16.81
+          ],
+          "z": 2.37,
+          "p_indep": 0.0178
+        }
+      },
+      "B13-steadyslot-v3-align-lc_vs_B13-steadyslot-v3-naive-lc": {
+        "8k": {
+          "delta_pp": 6.0,
+          "se_indep_pp": 3.95,
+          "ci95_indep": [
+            -1.74,
+            13.74
+          ],
+          "z": 1.52,
+          "p_indep": 0.1285
+        },
+        "16k": {
+          "delta_pp": 4.0,
+          "se_indep_pp": 4.02,
+          "ci95_indep": [
+            -3.87,
+            11.87
+          ],
+          "z": 1.0,
+          "p_indep": 0.3194
+        }
+      },
+      "B13-steadyslot-v3-align-lc_vs_B13-kda-hybrid-100B-lc": {
+        "8k": {
+          "delta_pp": -0.4,
+          "se_indep_pp": 4.08,
+          "ci95_indep": [
+            -8.4,
+            7.6
+          ],
+          "z": -0.1,
+          "p_indep": 0.9219
+        },
+        "16k": {
+          "delta_pp": 0.4,
+          "se_indep_pp": 4.16,
+          "ci95_indep": [
+            -7.75,
+            8.55
+          ],
+          "z": 0.1,
+          "p_indep": 0.9234
+        }
+      }
+    }
+  },
+  "lmeval_se": {
+    "B13-steadyslot-v3-align-lc": {
+      "mean_acc": 58.66,
+      "pooled_se_pp": null
+    },
+    "B13-steadyslot-v3-align": {
+      "mean_acc": 59.1,
+      "pooled_se_pp": null
+    },
+    "B13-steadyslot-v3-naive-lc": {
+      "mean_acc": 57.65,
+      "pooled_se_pp": null
+    },
+    "B13-kda-hybrid-100B-lc": {
+      "mean_acc": 58.49,
+      "pooled_se_pp": null
+    },
+    "B13-steadyslot-kda": {
+      "mean_acc": 57.52,
+      "pooled_se_pp": null
+    },
+    "B13-kda-hybrid": {
+      "mean_acc": 58.92,
+      "pooled_se_pp": null
+    },
+    "B13-kda": {
+      "mean_acc": 59.01,
+      "pooled_se_pp": null
+    }
+  }
+}

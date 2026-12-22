@@ -1,0 +1,24 @@
+{
+ "model": "runs/fair/pretrain/S2/gdp/final",
+ "tasks": {
+  "niah_multikey_1": {
+   "score": 8.5,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "niah_multivalue": {
+   "score": 5.12,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "vt": {
+   "score": 4.4,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "variable_tracking"
+  }
+ },
+ "mean": 6.01
+}

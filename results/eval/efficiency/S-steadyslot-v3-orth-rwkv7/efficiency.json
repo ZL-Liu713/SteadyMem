@@ -1,0 +1,88 @@
+{
+ "steadyslot-v3-orth-rwkv7": {
+  "8191": {
+   "params": 131810328,
+   "batch_size": 1,
+   "dtype": "fp32",
+   "state_bytes": 8045280,
+   "resident_storage_bytes": 8045280,
+   "resident_after_step1": 8063856,
+   "resident_after_decode": 6261984,
+   "state_bytes_after_decode": 6261984,
+   "prefill_s": 0.1477,
+   "decode_ms": 33.753,
+   "decode_tok_s": 29.63,
+   "peak_gb": 1.637
+  },
+  "8192": {
+   "params": 131810328,
+   "batch_size": 1,
+   "dtype": "fp32",
+   "state_bytes": 8063856,
+   "resident_storage_bytes": 8063856,
+   "resident_after_step1": 5704704,
+   "resident_after_decode": 6280560,
+   "state_bytes_after_decode": 6280560,
+   "prefill_s": 0.1489,
+   "decode_ms": 33.964,
+   "decode_tok_s": 29.44,
+   "peak_gb": 1.637
+  },
+  "8319": {
+   "params": 131810328,
+   "batch_size": 1,
+   "dtype": "fp32",
+   "state_bytes": 8045280,
+   "resident_storage_bytes": 8045280,
+   "resident_after_step1": 8063856,
+   "resident_after_decode": 6261984,
+   "state_bytes_after_decode": 6261984,
+   "prefill_s": 0.1454,
+   "decode_ms": 33.635,
+   "decode_tok_s": 29.73,
+   "peak_gb": 1.654
+  },
+  "16384": {
+   "params": 131810328,
+   "batch_size": 1,
+   "dtype": "fp32",
+   "state_bytes": 8063856,
+   "resident_storage_bytes": 8063856,
+   "resident_after_step1": 5704704,
+   "resident_after_decode": 6280560,
+   "state_bytes_after_decode": 6280560,
+   "prefill_s": 0.2558,
+   "decode_ms": 33.78,
+   "decode_tok_s": 29.6,
+   "peak_gb": 2.705
+  },
+  "32768": {
+   "params": 131810328,
+   "batch_size": 1,
+   "dtype": "fp32",
+   "state_bytes": 8063856,
+   "resident_storage_bytes": 8063856,
+   "resident_after_step1": 5704704,
+   "resident_after_decode": 6280560,
+   "state_bytes_after_decode": 6280560,
+   "prefill_s": 0.4702,
+   "decode_ms": 33.895,
+   "decode_tok_s": 29.5,
+   "peak_gb": 4.84
+  },
+  "65536": {
+   "params": 131810328,
+   "batch_size": 1,
+   "dtype": "fp32",
+   "state_bytes": 8063856,
+   "resident_storage_bytes": 8063856,
+   "resident_after_step1": 5704704,
+   "resident_after_decode": 6280560,
+   "state_bytes_after_decode": 6280560,
+   "prefill_s": 0.9813,
+   "decode_ms": 33.992,
+   "decode_tok_s": 29.42,
+   "peak_gb": 9.11
+  }
+ }
+}

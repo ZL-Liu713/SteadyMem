@@ -1,0 +1,24 @@
+{
+ "model": "runs/fair/pretrain/S2/gsa-rwkv7/final",
+ "tasks": {
+  "niah_multikey_1": {
+   "score": 7.0,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "niah_multivalue": {
+   "score": 3.88,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "niah"
+  },
+  "vt": {
+   "score": 0.0,
+   "n": 200,
+   "metric": "string_match_all",
+   "ruler_task": "variable_tracking"
+  }
+ },
+ "mean": 3.63
+}

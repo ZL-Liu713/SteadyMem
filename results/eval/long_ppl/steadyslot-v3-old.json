@@ -1,0 +1,67 @@
+{
+  "name": "steadyslot-v3-old",
+  "model": "runs/fair/pretrain/B13/steadyslot-kda/final",
+  "dtype": "bf16",
+  "hybrid_window": null,
+  "hybrid_sink": 0,
+  "books": {
+    "n_seqs": 3,
+    "seq_len": 65536,
+    "buckets": {
+      "0-4k": {
+        "nll": 2.825,
+        "ppl": 16.86
+      },
+      "4k-8k": {
+        "nll": 2.8249,
+        "ppl": 16.859
+      },
+      "8k-16k": {
+        "nll": 2.8539,
+        "ppl": 17.355
+      },
+      "16k-32k": {
+        "nll": 2.878,
+        "ppl": 17.779
+      },
+      "32k-64k": {
+        "nll": 2.921,
+        "ppl": 18.56
+      }
+    },
+    "overall_nll": 2.8898,
+    "overall_ppl": 17.991,
+    "resident_cache_mb": 38.76,
+    "seconds": 25.8
+  },
+  "fwedu": {
+    "n_seqs": 4,
+    "seq_len": 65536,
+    "buckets": {
+      "0-4k": {
+        "nll": 1.9747,
+        "ppl": 7.204
+      },
+      "4k-8k": {
+        "nll": 1.9494,
+        "ppl": 7.025
+      },
+      "8k-16k": {
+        "nll": 1.9204,
+        "ppl": 6.824
+      },
+      "16k-32k": {
+        "nll": 2.078,
+        "ppl": 7.989
+      },
+      "32k-64k": {
+        "nll": 2.0153,
+        "ppl": 7.503
+      }
+    },
+    "overall_nll": 2.0125,
+    "overall_ppl": 7.482,
+    "resident_cache_mb": 38.76,
+    "seconds": 3.2
+  }
+}

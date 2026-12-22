@@ -1,0 +1,17 @@
+{
+  "dataset": "E1-Delayed-v1",
+  "file": "runs/fair/task/delayed_revision.jsonl.gz",
+  "sha256": "d3ade1baecc4f56af348bda7e5611b698efa1eae7cf337b87e99baadc55ce0da",
+  "n_worlds": 576,
+  "n_cases": 3456,
+  "init_len_min_max": [
+    64,
+    187
+  ],
+  "g1_actual_mean": {
+    "0": 0.0,
+    "512": 531.6,
+    "2048": 2065.8,
+    "4096": 4115.4
+  }
+}

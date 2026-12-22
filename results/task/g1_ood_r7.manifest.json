@@ -1,0 +1,31 @@
+{
+  "dataset": "G1-OOD-Template-Lexicon-Filler",
+  "file": "runs/fair/task/g1_ood_r7.jsonl.gz",
+  "sha256": "7f52b1fc76a26f4b60a64bf7345c75867c35e9ab91ea2cb53f5d68164a7b7ce1",
+  "seed": 2026122001,
+  "split": "OOD",
+  "filler_source": [
+    "rand_book_1.txt",
+    "rand_book_2.txt",
+    "rand_book_3.txt"
+  ],
+  "loads": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "gaps": [
+    8192,
+    16384,
+    32768
+  ],
+  "per_cell_base_worlds": 16,
+  "n_worlds": 384,
+  "n_cases": 1152,
+  "mean_total_len_by_gap": {
+    "8192": 8361.4,
+    "16384": 16551.3,
+    "32768": 32937.3
+  }
+}

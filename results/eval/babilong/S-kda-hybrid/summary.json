@@ -1,0 +1,44 @@
+{
+ "model": "runs/fair/pretrain/S2/kda-hybrid/final",
+ "arm": "kda-hybrid",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.1562,
+ "by_length": {
+  "0k": {
+   "qa1": 52.0,
+   "qa2": 50.0,
+   "qa3": 47.0,
+   "qa4": 73.0,
+   "qa5": 86.0,
+   "mean": 61.6
+  },
+  "1k": {
+   "qa1": 45.0,
+   "qa2": 39.0,
+   "qa3": 42.0,
+   "qa4": 65.0,
+   "qa5": 76.0,
+   "mean": 53.4
+  },
+  "2k": {
+   "qa1": 40.0,
+   "qa2": 39.0,
+   "qa3": 38.0,
+   "qa4": 50.0,
+   "qa5": 79.0,
+   "mean": 49.2
+  },
+  "4k": {
+   "qa1": 33.0,
+   "qa2": 26.0,
+   "qa3": 37.0,
+   "qa4": 38.0,
+   "qa5": 73.0,
+   "mean": 41.4
+  }
+ }
+}

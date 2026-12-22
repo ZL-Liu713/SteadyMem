@@ -1,0 +1,28 @@
+{
+ "model": "runs/fair/pretrain/B13/kda-hybrid-100B-lc/final",
+ "arm": "kda-hybrid",
+ "steps": 400,
+ "batch": 8,
+ "lr": 0.0001,
+ "seed": 0,
+ "prompt": "{context}\nQuestion: {question}\nAnswer:",
+ "final_train_loss": 0.0195,
+ "by_length": {
+  "8k": {
+   "qa1": 58.0,
+   "qa2": 28.0,
+   "qa3": 22.0,
+   "qa4": 32.0,
+   "qa5": 66.0,
+   "mean": 41.2
+  },
+  "16k": {
+   "qa1": 42.0,
+   "qa2": 24.0,
+   "qa3": 38.0,
+   "qa4": 30.0,
+   "qa5": 42.0,
+   "mean": 35.2
+  }
+ }
+}
