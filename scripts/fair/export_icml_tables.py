@@ -174,8 +174,9 @@ def export_tab_m_blind_delayed() -> None:
         e2l = t2l["extrap_8k"]["arms"][k]
         d5 = dl512["arms"][k]
         dg = dlge["arms"][k]
+        tint = r"\rowcolor{blue!5}" if k.startswith("steadyslot") else ""
         rows.append(
-            f"{lbl} & {comp} & "
+            f"{tint}{lbl} & {comp} & "
             f"{a1['A']['mean']:.1f} / {a1['B']['mean']:.1f} & "
             f"{a1['joint']['mean']:.2f}$\\pm${a1['joint']['seed_sd']:.1f} & {e1['joint']['mean']:.2f} & "
             f"{a2l['joint']['mean']:.2f}$\\pm${a2l['joint']['seed_sd']:.1f} & {e2l['joint']['mean']:.2f} & "
@@ -202,8 +203,9 @@ def export_tab_m_blind_delayed() -> None:
             e2l = t2l_42["extrap_8k"]["arms"][k]
             d5 = dl512_42["arms"][k]
             dg = dlge_42["arms"][k]
+            tint = r"\rowcolor{blue!5}" if k.startswith("steadyslot") else ""
             rows.append(
-                f"{lbl} & $O(1)$ & "
+                f"{tint}{lbl} & $O(1)$ & "
                 f"{a1['A']['mean']:.1f} / {a1['B']['mean']:.1f} & "
                 f"{a1['joint']['mean']:.2f}$\\pm${a1['joint']['seed_sd']:.1f} & {e1['joint']['mean']:.2f} & "
                 f"{a2l['joint']['mean']:.2f}$\\pm${a2l['joint']['seed_sd']:.1f} & {e2l['joint']['mean']:.2f} & "
@@ -212,16 +214,16 @@ def export_tab_m_blind_delayed() -> None:
             )
 
     rows.append(r"\midrule")
-    rows.append(r"\multicolumn{10}{l}{\textit{Within-seed paired $\Delta$Joint (pp) with two-way (world $\times$ adapt-seed, $B{=}20{,}000$) 95\% CIs (in-window single-init-seed deltas $<15$\,pp are directional; Section~\ref{sec:protocol}):}} \\")
+    rows.append(r"\multicolumn{10}{l}{\textit{Within-seed paired $\Delta$Joint (pp) with two-way (world $\times$ adapt-seed, $B{=}20{,}000$) 95\% CIs stacked beneath (deltas $<15$\,pp directional; Sec.~\ref{sec:protocol}):}} \\")
 
     def cell(d: dict[str, Any]) -> str:
         ci = d["twoway_ci95"]
         sig = (ci[0] > 0) or (ci[1] < 0)
         val = rf"\textbf{{{d['delta_pp']:+.2f}}}" if sig else f"{d['delta_pp']:+.2f}"
-        return rf"{val} {fmt_ci(ci, 1, signed=True)}"
+        return rf"\makecell[r]{{{val}\\\scriptsize{{[{ci[0]:+.1f},{ci[1]:+.1f}]}}}}"
 
     def cell_two_seed(d: dict[str, Any]) -> str:
-        return rf"{d['delta_mean_pp']:+.2f} \scriptsize{{({d['delta_s3407_pp']:+.1f} / {d['delta_s4242_pp']:+.1f})}}"
+        return rf"\makecell[r]{{{d['delta_mean_pp']:+.2f}\\\scriptsize{{({d['delta_s3407_pp']:+.1f}/{d['delta_s4242_pp']:+.1f})}}}}"
 
     pair_specs = [
         ("steadyslot-rwkv7_vs_kda-hybrid", r"\texttt{SteadySlot-RWKV7} vs.\ $O(T)$ \texttt{KDA-Hybrid} (s3407)"),
@@ -266,17 +268,17 @@ def export_tab_m_blind_delayed() -> None:
 
     body = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{M-rung (314M / 15B) blind evaluation on $T^*$ (3s Full-FT, $\pm$SD), $T^{**}$ (5s LoRA, $\pm$SD), and out-of-window \texttt{E1-Delayed} ($G_1{\ge}512$, $n_B{=}240$ \texttt{base\_id}s $=480$W, \texttt{base\_id}-clustered CIs), plus init seed \texttt{4242}.} On \texttt{RWKV-7}, \texttt{seed=4242} reverses Full-FT (2-seed mean indistinguishable from zero, shown as \texttt{s3407 / s4242} without pooled CI), whereas frozen LoRA trails on both seeds ($-4.97$/$-4.81$\,pp). Full tables in Appendices~\ref{app:delayed}--\ref{app:stats}.}
+\caption{\textbf{M-rung (314M / 15B) blind evaluation on $T^*$ (3s Full-FT, $\pm$SD), $T^{**}$ (5s LoRA, $\pm$SD), and out-of-window \texttt{E1-Delayed} ($G_1{\ge}512$, $n_B{=}240$ $=480$W), plus init seed \texttt{4242}.} On \texttt{RWKV-7}, \texttt{seed=4242} reverses Full-FT (2-seed mean indistinguishable from zero), while frozen LoRA trails on both seeds ($-4.97$/$-4.81$\,pp). Full breakdowns in Appendices~\ref{app:delayed}--\ref{app:stats}.}
 \label{tab:m_blind_delayed}
-\vskip 0.02in
-\setlength{\tabcolsep}{2.7pt}
-\renewcommand{\arraystretch}{0.88}
+\vskip 0.01in
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{0.86}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lc c rr rr c rr@{}}
 \toprule
 & & \multicolumn{3}{c}{Frozen Blind $T^*$ (Full-FT, 3s)} & \multicolumn{2}{c}{Frozen $T^{**}$ (LoRA, 5s)} & \multicolumn{3}{c}{\texttt{E1-Delayed} Out-of-Window (3s)} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
-Model (314M / 15B) & State & $A$ / $B$ & Joint${\ge}1\text{k}$$\pm$SD & 8k & Joint${\ge}1\text{k}$$\pm$SD & 8k & $A_{\text{new}}$/$B_{\text{ret}}$ ($G_1{\ge}512$) & \textbf{Joint}$_{G_1{\ge}512}$ & Joint$_{512..2\text{k}}$ \\
+Model (314M / 15B) & State & $A$ / $B$ & Joint${\ge}1\text{k}$$\pm$SD & 8k & Joint${\ge}1\text{k}$$\pm$SD & 8k & $A_{\text{new}}$/$B_{\text{ret}}$ ($G_1{\ge}512$) & Joint$_{G_1{\ge}512}$ & Joint$_{512..2\text{k}}$ \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -338,7 +340,7 @@ def export_tab_s_calibrated() -> None:
             r"\multicolumn{7}{l}{\textit{External 132M / 5B Baselines (Block Ref.: \texttt{SteadySlot-v3-RWKV7 s3407}; $\Delta = \text{Row} - \text{Ref.}$)}} \\",
             "ext_blk",
             [
-                ("mamba3", r"Mamba-3 \textit{(ICLR'26 Oral)}$^\dagger$", r"$O(1)$", "S2/mamba3"),
+                ("mamba3", r"Mamba-3 \textit{(ICLR'26 Oral)}", r"$O(1)$", "S2/mamba3"),
                 ("kda-hybrid", r"KDA-Hybrid \textit{(3:1 full attn)}", r"$O(T)$", "S2/kda-hybrid"),
                 ("gdn2", r"Gated DeltaNet-2 \textit{(2026)}", r"$O(1)$", "S2/gdn2"),
                 ("comba", r"Comba \textit{(NeurIPS'25)}", r"$O(1)$", "S2/comba"),
@@ -389,17 +391,18 @@ def export_tab_s_calibrated() -> None:
                 else:
                     dstr = "--"
             j_cell = rf"\textbf{{{j1:.2f}}}$\pm${sd1:.2f}" if k in ("steadyslot-v3-orth-rwkv7", "steadyslot-rwkv7") else rf"{j1:.2f}$\pm${sd1:.2f}"
+            tint = r"\rowcolor{blue!5}" if k in ("steadyslot-v3-orth-rwkv7", "steadyslot-v3-orth-kda") else ""
             rows.append(
-                f"{lbl} & {comp} & {fmt(vl, 4)} & {j0:.2f} & {a1:.1f} / {b1:.1f} & {j_cell} & {dstr} \\\\"
+                f"{tint}{lbl} & {comp} & {fmt(vl, 4)} & {j0:.2f} & {a1:.1f} / {b1:.1f} & {j_cell} & {dstr} \\\\"
             )
 
     body = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{Calibrated 3-seed S-rung screening and Parseval isolation (132M / 5B, 1{,}024 steps, $\text{lr}{=}10^{-4}$; two-way 95\% CIs; bold $\Delta$ only when CI excludes 0; $\Delta{=}\text{Row}-\text{Block Ref.}$).} All four \texttt{SteadySlot-RWKV7} variants beat 3:1 \texttt{GSA-RWKV7} by $+24.4$--$+34.6$\,pp ($p{<}10^{-4}$). \textbf{\texttt{v3+Parseval}} cuts $M{=}d{=}64$ Gram collapse $20\times$ and rescues \texttt{S-KDA} delayed Joint $4.4\times$ at zero inference cost (Table~\ref{tab:v4_disentangle}); all 5 arms with val loss $>2.60$ sit $\le 2.7\%$.}
+\caption{\textbf{Calibrated 3-seed S-rung screening and Parseval isolation (132M / 5B, $1{,}024$ steps, $\text{lr}{=}10^{-4}$; two-way 95\% CIs; bold $\Delta$ when CI excludes 0; $\Delta{=}\text{Row}-\text{Block Ref.}$).} All four \texttt{SteadySlot-RWKV7} variants beat 3:1 \texttt{GSA-RWKV7} by $+24.4$--$+34.6$\,pp ($p{<}10^{-4}$); \textbf{\texttt{v3+Parseval}} cuts $M{=}d{=}64$ Gram collapse $20\times$ and lifts \texttt{S-KDA} delayed Joint $4.4\times$ at zero cost (Table~\ref{tab:v4_disentangle}).}
 \label{tab:s_calibrated}
-\vskip 0.02in
-\setlength{\tabcolsep}{3.4pt}
-\renewcommand{\arraystretch}{0.84}
+\vskip 0.01in
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{0.88}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lc rrc r l@{}}
 \toprule
@@ -454,34 +457,34 @@ def export_tab_p3_1b3() -> None:
     sp_del = g1g2.get("b13_spotlight_deladapt_3s", {})
 
     specs = [
-        ("steadyslot-v3-align-lc", r"\textbf{1.36B SteadySlot-v3-Align-LC (2.25B, 3-stg)}", r"$O(1)$",
+        ("steadyslot-v3-align-lc", r"\textbf{SteadySlot-v3-Align-LC (2.25B, 3-stg)}", r"$O(1)$",
          "B13-steadyslot-v3-align-lc", "B13-steadyslot-v3-align-lc", "B13-steadyslot-v3-align-lc",
          "steadyslot-v3-align-lc-s0", "steadyslot-v3-align-lc", "steadyslot-kda", "steadyslot-v3-align-lc", "steadyslot-v3-kda"),
-        ("steadyslot-v3-naive-lc", r"1.36B SteadySlot-v3-Naive-LC \textit{(2.25B, 16k ctrl)}", r"$O(1)$",
+        ("steadyslot-v3-naive-lc", r"SteadySlot-v3-Naive-LC \textit{(2.25B, 16k ctrl)}", r"$O(1)$",
          "B13-steadyslot-v3-naive-lc", None, "B13-steadyslot-v3-naive-lc",
          None, None, "steadyslot-kda", "steadyslot-v3-naive-lc", "steadyslot-v3-kda"),
-        ("steadyslot-v3-align", r"1.36B SteadySlot-v3-Align \textit{(2.0B, 4k-only abl.)}", r"$O(1)$",
+        ("steadyslot-v3-align", r"SteadySlot-v3-Align \textit{(2.0B, 4k-only abl.)}", r"$O(1)$",
          "B13-steadyslot-v3-align", "B13-steadyslot-v3-align", "B13-steadyslot-v3-align",
          "steadyslot-v3-align-s0", "steadyslot-v3-align", "steadyslot-kda", "steadyslot-v3-align", "steadyslot-v3-kda"),
-        ("steadyslot-kda-2B", r"\textbf{1.36B SteadySlot-v3-KDA} \textit{(naive 2B)}", r"$O(1)$",
+        ("steadyslot-kda-2B", r"\textbf{SteadySlot-v3-KDA} \textit{(naive 2B)}", r"$O(1)$",
          "B13-steadyslot-kda", "B13-steadyslot-kda", "B13-steadyslot-kda",
          "steadyslot-kda-s0", "steadyslot-kda", "steadyslot-kda", "steadyslot-kda", "steadyslot-v3-kda"),
-        ("steadyslot-v4-kda-2B", r"1.36B SteadySlot-v4-KDA \textit{(+Quad/Ovr, 2B)}", r"$O(1)$",
+        ("steadyslot-v4-kda-2B", r"SteadySlot-v4-KDA \textit{(+Quad/Ovr, 2B)}", r"$O(1)$",
          "B13-steadyslot-v4-kda", "B13-steadyslot-v4-kda", "B13-steadyslot-v4-kda",
          "steadyslot-v4-kda-s0", "steadyslot-v4-kda", "steadyslot-v4-kda", "steadyslot-v4-kda", "steadyslot-v3-kda"),
-        ("kda-hybrid-100B-lc", r"1.36B KDA-Hybrid-100B-LC \textit{(+0.25B@16k ctrl)}", r"$O(T)$",
+        ("kda-hybrid-100B-lc", r"KDA-Hybrid-100B-LC \textit{(+0.25B@16k ctrl)}", r"$O(T)$",
          "B13-kda-hybrid-100B-lc", None, "B13-kda-hybrid-100B-lc",
          None, None, "kda-sigmoid-hybrid-1.3B-100B", "kda-hybrid-100B-lc", "kda-hybrid-2B"),
-        ("kda-hybrid-2B", r"1.36B KDA-Hybrid \textit{(base-matched 2B)}", r"$O(T)$",
+        ("kda-hybrid-2B", r"KDA-Hybrid \textit{(base-matched 2B)}", r"$O(T)$",
          "B13-kda-hybrid-2B", "B13-kda-hybrid-2B", "B13-kda-hybrid-2B",
          "kda-hybrid-2B-lora-s0", "kda-hybrid-2B-lora", "kda-sigmoid-hybrid-1.3B-100B", "kda-hybrid-2B", "kda-hybrid-2B"),
-        ("kda-sigmoid-2B", r"1.36B KDA-Sigmoid \textit{(indep.\ 102B ref.)}", r"$O(1)$",
+        ("kda-sigmoid-2B", r"KDA-Sigmoid \textit{(indep.\ 102B ref.)}", r"$O(1)$",
          "B13-kda-sigmoid-2B", "B13-kda-sigmoid-2B", "B13-kda-sigmoid-2B",
          "kda-sigmoid-2B-lora-s0", "kda-sigmoid-2B-lora", "KDA-Sigmoid-1.3B-100B", "kda-sigmoid-2B", "kda-sigmoid-2B"),
-        ("kda-hybrid-100B", r"1.36B KDA-Hybrid \textit{(100B uncontinued)}", r"$O(T)$",
+        ("kda-hybrid-100B", r"KDA-Hybrid \textit{(100B uncontinued)}", r"$O(T)$",
          "B13-kda-hybrid", "B13-kda-hybrid", "B13-kda-hybrid",
          "kda-hybrid-s0", "kda-hybrid", "kda-sigmoid-hybrid-1.3B-100B", "kda-hybrid-100B", "kda-hybrid-2B"),
-        ("kda-sigmoid-100B", r"1.36B KDA-Sigmoid \textit{(100B uncontinued)}", r"$O(1)$",
+        ("kda-sigmoid-100B", r"KDA-Sigmoid \textit{(100B uncontinued)}", r"$O(1)$",
          "B13-kda", "B13-kda", "B13-kda",
          "kda-s0", "kda", "KDA-Sigmoid-1.3B-100B", "kda-sigmoid-100B", "kda-sigmoid-2B"),
     ]
@@ -552,18 +555,19 @@ def export_tab_p3_1b3() -> None:
         else:
             e64 = eff[ek]["65536"]
             eff_col = f"{e64['resident_storage_bytes']/1e6:.1f} ({e64['decode_ms']:.1f}ms)"
+        tint = r"\rowcolor{blue!5}" if vk in ("steadyslot-v3-align-lc", "steadyslot-kda-2B") else ""
         rows.append(
-            f"{lbl} & {comp} & {v:.4f} & {lm:.2f} & {b14_s} & {ru_s} & "
+            f"{tint}{lbl} & {comp} & {v:.4f} & {lm:.2f} & {b14_s} & {ru_s} & "
             f"{t2_13_s} & {t2_8_s} & {g1p_s} & {g1o_s} & {g2_s} & {eff_col} \\\\"
         )
 
     body = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{1.36B $O(T)\!\to\!O(1)$ linearization: 3-stage \texttt{Align-LC} ($2.25$B), matched $0.25$B@16k controls (\texttt{Naive-LC}, \texttt{Hybrid-100B-LC}), 4k-only \texttt{Align}, naive $2$B \texttt{v3}/\texttt{v4}, and 100B originals (LoRA $r{=}16$).} \texttt{G1'}/\texttt{G1-OOD} report 3-seed means $\pm$ SD at 32k ($6\text{e-}4$, $n_B{=}64$; $^*$=1s); 64k MB (Dec) is fused-Triton \texttt{bf16} serving ($B{=}1$, $83.6\times$ vs.\ Hybrid). \texttt{Align-LC} cures 4k-only \texttt{Align}'s $>8$k cliff while passing H5 ($1.9884$/$58.66\%$), whereas \texttt{Naive-LC} fails H5 ($2.0226$/$57.65\%$) and trails on low-LR \texttt{G1-OOD} ($-22.1$\,pp, $t_2{=}10.4$), and \texttt{Hybrid-LC} collapses to $9.1\%$ on low-LR \texttt{G1'} ($-31.3$\,pp, $t_2{=}19.2$; Table~\ref{tab:g1_g2_v4}).}
+\caption{\textbf{1.36B $O(T)\!\to\!O(1)$ linearization: 3-stage \texttt{Align-LC} ($2.25$B), matched $0.25$B@16k controls (\texttt{Naive-LC}, \texttt{Hybrid-100B-LC}), 4k-only \texttt{Align}, naive $2$B \texttt{v3}/\texttt{v4}, and 100B originals (LoRA $r{=}16$).} \texttt{G1'}/\texttt{G1-OOD} report 3-seed means $\pm$ SD at 32k ($6\text{e-}4$, $n_B{=}64$; $^*$=1s); 64k MB (Dec) is fused-Triton \texttt{bf16} serving ($B{=}1$, $83.6\times$ vs.\ Hybrid). \texttt{Align-LC} cures 4k-only \texttt{Align}'s $>8$k cliff while passing H5 ($1.9884$/$58.66\%$), separating alignment from curriculum (Table~\ref{tab:g1_g2_v4}).}
 \label{tab:p3_1b3}
-\vskip 0.02in
-\setlength{\tabcolsep}{2.2pt}
-\renewcommand{\arraystretch}{0.86}
+\vskip 0.01in
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.89}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lc rrr r rr c c c r@{}}
 \toprule
@@ -1582,13 +1586,14 @@ def export_tab_freeze_manifests() -> None:
             rf"\caption{{\textbf{{SHA-256 freeze manifest for {desc}.}} Frozen at \texttt{{{fz['frozen_at']}}}, recorded code commit \texttt{{{fz['git_commit'][:12]}}} (manifest committed at \texttt{{50bb0be}} for $T^*$, \texttt{{162978e}} for $T^{{**}}$), \texttt{{dirty={str(fz['git_dirty']).lower()}}}. Pre-evaluation blind splits \texttt{{G1'}} (\texttt{{571e498c...}}, $n_B{{=}}64$/gap), \texttt{{G2'}} (\texttt{{1a147903...}}, $n_B{{=}}64$/gap), and out-of-template literary-filler \texttt{{G1-OOD}} (\texttt{{7f52b1fc...}}, $n_B{{=}}64$/gap) are frozen in \texttt{{freeze\_r6\_blind.json}} and \texttt{{freeze\_r7\_ood.json}}.}}" "\n"
             rf"\label{{{lbl}}}" "\n"
             r"\vskip 0.04in" "\n"
+            r"\resizebox{\textwidth}{!}{%" "\n"
             r"\begin{tabular}{@{}l r l@{}}" "\n"
             r"\toprule" "\n"
             r"Relative Checkpoint Path & Size (bytes) & SHA-256 Prefix (full 64-hex in manifest JSON) \\" "\n"
             r"\midrule" "\n"
             + "\n".join(rows) + "\n"
             r"\bottomrule" "\n"
-            r"\end{tabular}" "\n"
+            r"\end{tabular}}" "\n"
             r"\vskip -0.06in" "\n"
             r"\end{table*}" "\n"
         )
