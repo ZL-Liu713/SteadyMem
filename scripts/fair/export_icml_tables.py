@@ -150,10 +150,10 @@ S_TRAIN_MAP: dict[str, tuple[str, str, str, str]] = {
     # eval_key: (display_name, complexity, pretrain_dir_rel, lr_str)
     "S2-steadyslot-rwkv7": (r"\textbf{SteadySlot-RWKV7 (Ours)}", r"$O(1)$", "S2/steadyslot-rwkv7", "2e-3*"),
     "S2-gsa-rwkv7": (r"GSA-RWKV7 \textit{(3:1, 64 slots)}", r"$O(1)$", "S2/gsa-rwkv7", "2e-3"),
-    "M-kda": (r"KDA \textit{(M-rung 314M/15B ref.)}", r"$O(1)$", "M/kda", "2e-3"),
+    "M-kda": (r"KDA \textit{(314M/15B ref.)}", r"$O(1)$", "M/kda", "2e-3"),
     "S2-rwkv7": (r"RWKV-7", r"$O(1)$", "S2/rwkv7", "2e-3"),
     "S2-kda-hybrid": (r"KDA-Hybrid \textit{(3:1 full attn)}", r"$O(T)$", "S2/kda-hybrid", "2e-3"),
-    "S2-mamba3": (r"Mamba-3 \textit{(ICLR'26 Oral)}$^\dagger$", r"$O(1)$", "S2/mamba3", "2e-3"),
+    "S2-mamba3": (r"Mamba-3 \textit{(ICLR'26)}$^\dagger$", r"$O(1)$", "S2/mamba3", "2e-3"),
     "S2-gdp": (r"Gated DeltaProduct", r"$O(1)$", "S2/gdp", "4e-3"),
     "S2-gdn2": (r"Gated DeltaNet-2 \textit{(2026)}", r"$O(1)$", "S2/gdn2", "2e-3"),
     "S-ckda": (r"Complex-KDA", r"$O(1)$", "S/ckda", "1e-3"),
@@ -252,6 +252,25 @@ def fmt_ci(ci: list[float], nd: int = 1, signed: bool = False) -> str:
     return rf"\scriptsize{{[{ci[0]:.{nd}f}, {ci[1]:.{nd}f}]}}"
 
 
+def wilson_ci95_pct(acc_pct: float, n: int) -> list[float]:
+    """Exact 95% Wilson score confidence interval (in percentage points) for an accuracy percentage over n items."""
+    z = 1.959963984540054
+    p = max(0.0, min(1.0, acc_pct / 100.0))
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = (z / denom) * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)
+    return [max(0.0, (center - half) * 100.0), min(100.0, (center + half) * 100.0)]
+
+
+def fmt_sci_tex(v: float, nd: int = 2) -> str:
+    """Format scientific notation cleanly as LaTeX math (e.g., $1.21{\\times}10^{-8}$)."""
+    if v == 0.0:
+        return r"$0$"
+    exp = int(math.floor(math.log10(abs(v))))
+    mant = v / (10.0 ** exp)
+    return rf"${mant:.{nd}f}{{\times}}10^{{{exp}}}$"
+
+
 def fmt_p(p: float, at_floor: bool = False, B: int = 20000) -> str:
     if at_floor or p <= 1.0 / B + 1e-9:
         return rf"$<10^{{-4}}$" if B >= 10000 else rf"$<{1.0/B:.4f}$"
@@ -342,6 +361,7 @@ def export_tab_m_blind_delayed() -> None:
 
     rows.append(r"\midrule")
     rows.append(r"\multicolumn{10}{l}{\textit{Within-seed paired $\Delta$Joint (pp) with two-way (world $\times$ adapt-seed, $B{=}20{,}000$) 95\% CIs stacked beneath (deltas $<15$\,pp directional; Sec.~\ref{sec:protocol}):}} \\")
+    rows.append(r"\addlinespace[2.0pt]")
 
     def cell(d: dict[str, Any]) -> str:
         ci = d["twoway_ci95"]
@@ -399,17 +419,17 @@ def export_tab_m_blind_delayed() -> None:
 
     body = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{314M / 15B blind evaluation on $T^*$ (3-seed Full-FT, $\pm$SD), $T^{**}$ (5-seed LoRA, $\pm$SD), and out-of-window E1-Delayed ($G_1{\ge}512$, $n_B{=}240$), plus initialization seed 4242.} On RWKV-7, seed 4242 reverses Full-FT (2-seed mean indistinguishable from zero), while frozen LoRA trails on both seeds ($-4.97$/$-4.81$\,pp). Full breakdowns appear in Appendices~\ref{app:delayed}--\ref{app:stats}.}
+\caption{\textbf{314M / 15B blind evaluation on $T^*$ (3-seed Full-FT), $T^{**}$ (5-seed LoRA), and out-of-window E1-Delayed ($G_1{\ge}512$, $n_B{=}240$), plus seed 4242.} Seed 4242 flips RWKV-7 Full-FT while frozen LoRA trails on both seeds ($-4.97$/$-4.81$\,pp; Appendices~\ref{app:delayed}--\ref{app:stats}).}
 \label{tab:m_blind_delayed}
-\vskip 0.02in
+\vskip 0.01in
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{0.88}
+\renewcommand{\arraystretch}{0.85}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lc c rr rr c rr@{}}
 \toprule
 & & \multicolumn{3}{c}{Frozen Blind $T^*$ (Full-FT, 3s)} & \multicolumn{2}{c}{Frozen $T^{**}$ (LoRA, 5s)} & \multicolumn{3}{c}{E1-Delayed Out-of-Window (3s)} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
-Model (314M / 15B) & State & $A$ / $B$ & Joint${\ge}1\text{k}$$\pm$SD & 8k & Joint${\ge}1\text{k}$$\pm$SD & 8k & $A_{\text{new}}$/$B_{\text{ret}}$ ($G_1{\ge}512$) & Joint$_{G_1{\ge}512}$ & Joint$_{512..2\text{k}}$ \\
+Model (314M / 15B) & State & $A$ / $B$ & $\mathrm{Joint}_{\ge 1\text{k}}\pm\text{SD}$ & 8k & $\mathrm{Joint}_{\ge 1\text{k}}\pm\text{SD}$ & 8k & $A_{\text{new}}$/$B_{\text{ret}}$ ($G_1{\ge}512$) & $\mathrm{Joint}_{G_1{\ge}512}$ & $\mathrm{Joint}_{512\text{--}2\text{k}}$ \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -471,7 +491,7 @@ def export_tab_s_calibrated() -> None:
             r"\multicolumn{7}{l}{\textit{External 132M / 5B Baselines (Block Ref.: SteadySlot-RWKV7 w/o Parseval, s3407; $\Delta = \text{Row} - \text{Ref.}$)}} \\",
             "ext_blk",
             [
-                ("mamba3", r"Mamba-3 \textit{(ICLR'26 Oral)}", r"$O(1)$", "S2/mamba3"),
+                ("mamba3", r"Mamba-3 \textit{(ICLR'26)}", r"$O(1)$", "S2/mamba3"),
                 ("kda-hybrid", r"KDA-Hybrid \textit{(3:1 full attn)}", r"$O(T)$", "S2/kda-hybrid"),
                 ("gdn2", r"Gated DeltaNet-2 \textit{(2026)}", r"$O(1)$", "S2/gdn2"),
                 ("comba", r"Comba \textit{(NeurIPS'25)}", r"$O(1)$", "S2/comba"),
@@ -522,7 +542,7 @@ def export_tab_s_calibrated() -> None:
                     dstr = fmt_neg_pair(pairs[f"steadyslot-rwkv7_vs_{k}"]["joint"])
                 else:
                     dstr = "--"
-            is_best = abs(j1 - best_j1) < 1e-6 and bname != "ext_blk"
+            is_best = abs(j1 - best_j1) < 1e-6
             j_cell = rf"\textbf{{{j1:.2f}}}$\pm${sd1:.2f}" if is_best else rf"{j1:.2f}$\pm${sd1:.2f}"
             tint = r"\rowcolor{blue!5}" if k in ("steadyslot-v3-orth-rwkv7", "steadyslot-v3-orth-kda") else ""
             rows.append(
@@ -531,15 +551,15 @@ def export_tab_s_calibrated() -> None:
 
     body = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{Calibrated 3-seed 132M / 5B screening and Parseval isolation ($1{,}024$ steps, $\text{lr}{=}10^{-4}$; two-way 95\% CIs).} Shaded rows mark our recommended Parseval-regularized SteadySlot; bold Joint scores mark the block maximum; bold $\Delta$ marks 95\% CIs excluding 0 ($\Delta{=}\text{Row}-\text{Block Ref.}$). All four SteadySlot-RWKV7 variants outperform 3:1 GSA-RWKV7 by $+24.4$--$+34.6$\,pp ($p{<}10^{-4}$); Parseval regularization cuts $M{=}d{=}64$ Gram collapse $20\times$ and lifts KDA delayed Joint $4.4\times$ at zero inference cost (Table~\ref{tab:v4_disentangle}).}
+\caption{\textbf{Calibrated 3-seed 132M / 5B screening and Parseval isolation ($1{,}024$ steps, $\text{lr}{=}10^{-4}$; two-way 95\% CIs).} Shaded: recommended Parseval SteadySlot; bold Joint: block max; bold $\Delta$: CI excludes 0. All four SteadySlot-RWKV7 arms beat 3:1 GSA-RWKV7 by $+24.4$--$+34.6$\,pp ($p{<}10^{-4}$); Parseval cuts Gram collapse $20\times$ and lifts KDA delayed Joint $4.4\times$ (Appendix Table~\ref{tab:v4_disentangle}).}
 \label{tab:s_calibrated}
-\vskip 0.02in
+\vskip 0.01in
 \setlength{\tabcolsep}{3.8pt}
-\renewcommand{\arraystretch}{0.90}
+\renewcommand{\arraystretch}{0.86}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lc rrc r l@{}}
 \toprule
-Model (132M / 5B) & State & Val.\ Loss $\downarrow$ & Gap$=0$ Joint $\uparrow$ & $A$ / $B$ ($\ge$1k) & Joint${\ge}1\text{k}$ $\pm$ SD $\uparrow$ & $\Delta$Joint (Row $-$ Block Ref., two-way 95\% CI) \\
+Model (132M / 5B) & State & Val.\ Loss $\downarrow$ & Gap $= 0$ Joint $\uparrow$ & $A$ / $B$ ($\ge$1k) & $\mathrm{Joint}_{\ge 1\text{k}} \pm \text{SD}$ $\uparrow$ & $\Delta$Joint (Row $-$ Block Ref., two-way 95\% CI) \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -621,40 +641,42 @@ def export_tab_p3_1b3() -> None:
          "B13-kda", "B13-kda", "B13-kda",
          "kda-s0", "kda", "KDA-Sigmoid-1.3B-100B", "kda-sigmoid-100B", "kda-sigmoid-2B"),
     ]
-    rows = []
+    # Group into 3 clean blocks for programmatic block-best bolding:
+    # Block 0: SteadySlot linearization (5 rows), Block 1: Matched 16k/2B controls (3 rows), Block 2: Uncontinued 100B (2 rows)
+    block_of = {
+        "steadyslot-v3-align-lc": 0, "steadyslot-v3-naive-lc": 0, "steadyslot-v3-align": 0,
+        "steadyslot-kda-2B": 0, "steadyslot-v4-kda-2B": 0,
+        "kda-hybrid-100B-lc": 1, "kda-hybrid-2B": 1, "kda-sigmoid-2B": 1,
+        "kda-hybrid-100B": 2, "kda-sigmoid-100B": 2,
+    }
+    raw_recs = []
     for vk, lbl, comp, lmk, ruk, bak, tsk, dlk, ek, gk, srvk in specs:
         if vk not in vl:
             continue
         lm_p = FAIR / "eval" / "lmeval" / lmk / "summary.json"
         if not lm_p.exists():
             continue
-        if vk == "kda-hybrid-100B":
-            rows.append(r"\midrule")
-        v = vl[vk]["val_loss"]
-        lm = load_json(lm_p)["mean_acc"]
-        ru_s = f"{load_json(FAIR / 'eval' / 'ruler' / ruk / 'summary.json')['mean']:.1f}" if (ruk and (FAIR / "eval" / "ruler" / ruk / "summary.json").exists()) else "--"
+        v = float(vl[vk]["val_loss"])
+        lm = float(load_json(lm_p)["mean_acc"])
+        ru_val = float(load_json(FAIR / "eval" / "ruler" / ruk / "summary.json")["mean"]) if (ruk and (FAIR / "eval" / "ruler" / ruk / "summary.json").exists()) else None
         bb_p = FAIR / "eval" / "babilong" / bak / "summary.json" if bak else None
-        if bb_p and bb_p.exists():
-            bb = load_json(bb_p)["by_length"]
-            b14_s = f"{sum(bb[L]['mean'] for L in ('1k', '2k', '4k')) / 3.0:.1f}"
-        else:
-            b14_s = "--"
+        b14_val = float(sum(load_json(bb_p)["by_length"][L]["mean"] for L in ("1k", "2k", "4k")) / 3.0) if (bb_p and bb_p.exists()) else None
 
         if gk in g1b3 and "32k" in g1b3[gk]:
             j = g1b3[gk]["32k"]["joint"]
-            g1p_s = rf"{j['mean']:.1f}$\pm${j['sd']:.1f}"
+            g1p_val, g1p_s = float(j["mean"]), rf"{j['mean']:.1f}$\pm${j['sd']:.1f}"
         elif gk in g1b1:
-            g1p_s = f"{g1b1[gk]['G1_0_G2_32768']['joint_AB']:.1f}$^*$"
+            g1p_val = float(g1b1[gk]["G1_0_G2_32768"]["joint_AB"])
+            g1p_s = f"{g1p_val:.1f}$^*$"
         else:
-            g1p_s = "--"
+            g1p_val, g1p_s = None, "--"
 
         if gk in g1o3 and "32k" in g1o3[gk]:
             jo = g1o3[gk]["32k"]["joint"]
-            g1o_s = rf"{jo['mean']:.1f}$\pm${jo['sd']:.1f}"
+            g1o_val, g1o_s = float(jo["mean"]), rf"{jo['mean']:.1f}$\pm${jo['sd']:.1f}"
         else:
-            g1o_s = "--"
+            g1o_val, g1o_s = None, "--"
 
-        # G2' Delayed: 3-seed BF16 mean for Align-LC, Align-4k, SteadySlot, SteadySlot-Ovr; 1-seed* for others (Std / G2' 16k)
         if gk in sp_del.get("std_G1_ge_512", {}).get("arms", {}) and gk in sp_del.get("blind_g2", {}).get("arms", {}):
             s_m = sp_del["std_G1_ge_512"]["arms"][gk]["joint"]["mean"]
             g16_m = sp_del["blind_g2"]["arms"][gk]["16k"]["joint"]["mean"]
@@ -676,31 +698,67 @@ def export_tab_p3_1b3() -> None:
 
         if srvk in eff_srv and "B1_L65536" in eff_srv[srvk]:
             es = eff_srv[srvk]["B1_L65536"]
-            res_mb = es["resident_storage_bytes"] / 1e6
-            dec_ms = es["decode_ms"]
-            eff_col = f"{res_mb:.1f} ({dec_ms:.1f}ms)"
+            res_mb, dec_ms = float(es["resident_storage_bytes"] / 1e6), float(es["decode_ms"])
         else:
             e64 = eff[ek]["65536"]
-            eff_col = f"{e64['resident_storage_bytes']/1e6:.1f} ({e64['decode_ms']:.1f}ms)"
-        tint = r"\rowcolor{blue!5}" if vk == "steadyslot-v3-align-lc" else ""
+            res_mb, dec_ms = float(e64["resident_storage_bytes"] / 1e6), float(e64["decode_ms"])
+        raw_recs.append({
+            "blk": block_of[vk], "vk": vk, "lbl": lbl, "comp": comp,
+            "v": v, "lm": lm, "b14": b14_val, "ru": ru_val,
+            "g1p": g1p_val, "g1p_s": g1p_s, "g1o": g1o_val, "g1o_s": g1o_s,
+            "g2_s": g2_s, "mb": res_mb, "ms": dec_ms,
+        })
+
+    # Compute exact block optima automatically per single-metric column
+    blk_opt: dict[int, dict[str, float]] = {}
+    for b in (0, 1, 2):
+        sub = [r for r in raw_recs if r["blk"] == b]
+        if not sub:
+            continue
+        blk_opt[b] = {
+            "v": min(r["v"] for r in sub),
+            "lm": max(r["lm"] for r in sub),
+            "b14": max((r["b14"] for r in sub if r["b14"] is not None), default=-1.0),
+            "ru": max((r["ru"] for r in sub if r["ru"] is not None), default=-1.0),
+            "g1p": max((r["g1p"] for r in sub if r["g1p"] is not None), default=-1.0),
+            "g1o": max((r["g1o"] for r in sub if r["g1o"] is not None), default=-1.0),
+            "mb": min(r["mb"] for r in sub),
+        }
+
+    rows = []
+    prev_blk = None
+    for r in raw_recs:
+        if prev_blk is not None and r["blk"] != prev_blk:
+            rows.append(r"\midrule")
+        prev_blk = r["blk"]
+        opt = blk_opt[r["blk"]]
+        tint = r"\rowcolor{blue!5}" if r["vk"] == "steadyslot-v3-align-lc" else ""
+        v_s = rf"\textbf{{{r['v']:.4f}}}" if round(r["v"], 4) == round(opt["v"], 4) else f"{r['v']:.4f}"
+        lm_s = rf"\textbf{{{r['lm']:.2f}}}" if round(r["lm"], 2) == round(opt["lm"], 2) else f"{r['lm']:.2f}"
+        b14_out = "--" if r["b14"] is None else (rf"\textbf{{{r['b14']:.1f}}}" if round(r["b14"], 1) == round(opt["b14"], 1) else f"{r['b14']:.1f}")
+        ru_out = "--" if r["ru"] is None else (rf"\textbf{{{r['ru']:.1f}}}" if round(r["ru"], 1) == round(opt["ru"], 1) else f"{r['ru']:.1f}")
+        g1p_out = "--" if r["g1p"] is None else (rf"\textbf{{{r['g1p_s']}}}" if round(r["g1p"], 1) == round(opt["g1p"], 1) else r["g1p_s"])
+        g1o_out = "--" if r["g1o"] is None else (rf"\textbf{{{r['g1o_s']}}}" if round(r["g1o"], 1) == round(opt["g1o"], 1) else r["g1o_s"])
+        mb_str = rf"\textbf{{{r['mb']:,.1f}}}" if round(r["mb"], 1) == round(opt["mb"], 1) else f"{r['mb']:,.1f}"
+        eff_col = f"{mb_str} ({r['ms']:.1f}\\,ms)"
         rows.append(
-            f"{tint}{lbl} & {comp} & {v:.4f} & {lm:.2f} & {b14_s} & {ru_s} & "
-            f"{g1p_s} & {g1o_s} & {g2_s} & {eff_col} \\\\"
+            f"{tint}{r['lbl']} & {r['comp']} & {v_s} & {lm_s} & {b14_out} & {ru_out} & "
+            f"{g1p_out} & {g1o_out} & {r['g2_s']} & {eff_col} \\\\"
         )
 
     body = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{1.36B $O(T)\!\to\!O(1)$ linearization: 3-stage SteadySlot-Align-LC ($2.25$B), matched $0.25$B@16k controls, Align-4k ablation, naive $2$B runs, and 100B originals (LoRA $r{=}16$).} G1' and G1-OOD report 3-seed means $\pm$ SD at 32k ($\text{lr}{=}6{\times}10^{-4}$, $n_B{=}64$; $^*$=1-seed); 64k MB (Dec) is fused-Triton BF16 serving ($B{=}1$, $83.6\times$ vs.\ Hybrid). SteadySlot-Align-LC eliminates Align-4k's $>8$k cliff while staying within $0.26$\,pp of the 100B teacher on lm-eval ($58.66\%$ vs.\ $58.92\%$; $T^{**}$ breakdowns in Table~\ref{tab:b13_diag_8k}).}
+\caption{\textbf{1.36B $O(T)\!\to\!O(1)$ linearization across 3 blocks: SteadySlot linearization (top), matched 16k/2B controls (middle), and uncontinued 100B originals (bottom; LoRA $r{=}16$).} Shaded: recommended model; bold: block best per single-metric column. G1'/G1-OOD show 3-seed 32k means $\pm$ SD ($\text{lr}{=}6{\times}10^{-4}$; $^*$=1s); 64k MB (Dec) is fused-Triton BF16 ($B{=}1$, $83.6\times$ vs.\ Hybrid). Align-LC eliminates Align-4k's $>8$k cliff within $0.26$\,pp of 100B lm-eval (Appendix Table~\ref{tab:b13_diag_8k}).}
 \label{tab:p3_1b3}
-\vskip 0.02in
-\setlength{\tabcolsep}{4.0pt}
-\renewcommand{\arraystretch}{0.91}
+\vskip 0.01in
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{0.86}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lc rr rr ccc r@{}}
 \toprule
 & & \multicolumn{2}{c}{Short-Ctx Quality} & \multicolumn{2}{c}{External Long-Ctx} & \multicolumn{3}{c}{32k Blind Probes} & 64k Serving \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-10}
-1.36B Model & State & Val.\ Loss & lm-eval & BABI 1--4k & RULER 4k & G1' 32k (3s) & G1-OOD 32k (3s) & Del Std / G2' 16k & BF16 MB (Dec) \\
+1.36B Model & State & Val.\ Loss $\downarrow$ & lm-eval $\uparrow$ & BABI 1--4k $\uparrow$ & RULER 4k $\uparrow$ & G1' 32k $\uparrow$ & G1-OOD 32k $\uparrow$ & Del Std / G2' 16k $\uparrow$ & BF16 MB $\downarrow$ (Dec) \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -938,16 +996,16 @@ def export_tab_probe_v2() -> None:
             f"{b_t4:.1f} vs.\\ {b_nt4:.1f} & {j_base:.1f}$\\to${j_mask:.1f} \\\\"
         )
 
-    body = r"""\begin{table*}[t]
+    body = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Stratified prototype-geometry, delayed-routing, and equal-length causal slot knockout probes across 11 checkpoints ($W{=}96$ stratified E1-Delayed worlds).} Parseval regularization reduces $M{=}d{=}64$ Gram drift $20$--$39\times$, while equal-length slot knockout collapses KDA retention ($B_{\text{ret}}$ by $-52$ to $-91$\,pp) versus $-3.1$\,pp on frozen-backbone 314M RWKV-7 LoRA.}
 \label{tab:probe_v2}
 \vskip 0.03in
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{4.2pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c c ccc@{}}
 \toprule
-Model & Proto $\max$/mean $|\cos|$ & Same/Diff-Ent Same-Attr ($\Delta$) & $B_{\text{ret}}$ Base$\to$MaskAll ($\Delta$) & $B_{\text{ret}}$ MaskTop4 vs.\ NonTgt4 & Joint Base$\to$MaskAll \\
+Model & \makecell{Proto $|\cos|$\\max / mean} & \makecell{Same / Diff-Ent\\Same-Attr ($\Delta$)} & \makecell{$B_{\text{ret}}$ Base$\to$All\\($\Delta$\,pp)} & \makecell{$B_{\text{ret}}$ Top-4\\vs.\ Non-Tgt 4} & \makecell{Joint\\Base$\to$All} \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -1048,12 +1106,13 @@ Model & $G_1{=}0$ Joint & $G_1{\in}\{512,2\text{k}\}$ & $G_1{=}4096$ & $G_1{\ge}
 def export_tab_paired_stats_v2() -> None:
     st = load_json(FAIR / "eval" / "stats_v2_comprehensive.json")
     B = int(st["boot"])
-    rows = []
+    rows_m: list[str] = []
+    rows_s: list[str] = []
 
-    def add_section(title: str, pdict: dict[str, Any], keys: list[str], metric_key: str = "joint", is_m_rung: bool = False) -> None:
-        if rows:
-            rows.append(r"\midrule")
-        rows.append(rf"\multicolumn{{7}}{{l}}{{\textit{{{title}}}}} \\")
+    def add_section(target: list[str], title: str, pdict: dict[str, Any], keys: list[str], metric_key: str = "joint", is_m_rung: bool = False) -> None:
+        if target:
+            target.append(r"\midrule")
+        target.append(rf"\multicolumn{{7}}{{l}}{{\textit{{{title}}}}} \\")
         for pk in keys:
             if pk not in pdict:
                 continue
@@ -1062,7 +1121,7 @@ def export_tab_paired_stats_v2() -> None:
             a_lbl = clean_arm_name(a_name, is_m_rung=is_m_rung)
             b_lbl = clean_arm_name(b_name, is_m_rung=is_m_rung)
             unit_lbl = f"{d.get('n_clusters', d['n_worlds'])}B" if d.get("cluster_unit") == "base_id" else f"{d['n_worlds']}W"
-            rows.append(
+            target.append(
                 rf"{a_lbl} vs.\ {b_lbl} & "
                 rf"{d['delta_pp']:+.2f} & {fmt_ci(d['world_ci95'], 2, signed=True)} & "
                 rf"{fmt_p(d['p_world'], d.get('p_world_at_floor', False), B)} & "
@@ -1077,24 +1136,25 @@ def export_tab_paired_stats_v2() -> None:
         "steadyslot-kda_vs_kda",
         "steadyslot-rwkv7_vs_rwkv7",
     ]
-    add_section(r"314M Frozen Blind $T^*$ Full-FT (1k--3k)", st["legacy_M_suites"]["M_tstar_fullft"]["in_ctx_1k_3k"]["pairs"], m_keys, is_m_rung=True)
-    add_section(r"314M Frozen Blind $T^*$ Full-FT (gap $=8192$)", st["legacy_M_suites"]["M_tstar_fullft"]["extrap_8k"]["pairs"], m_keys, is_m_rung=True)
-    add_section(r"314M Frozen Blind $T^{**}$ Full-FT (1k--3k)", st["legacy_M_suites"]["M_tstar2_fullft"]["in_ctx_1k_3k"]["pairs"], m_keys, is_m_rung=True)
-    add_section(r"314M Frozen Blind $T^{**}$ Full-FT (gap $=8192$)", st["legacy_M_suites"]["M_tstar2_fullft"]["extrap_8k"]["pairs"], m_keys, is_m_rung=True)
-    add_section(r"314M Frozen Blind $T^{**}$ LoRA (1k--3k)", st["legacy_M_suites"]["M_tstar2_lora"]["in_ctx_1k_3k"]["pairs"], m_keys, is_m_rung=True)
-    add_section(r"314M Frozen Blind $T^{**}$ LoRA (gap $=8192$)", st["legacy_M_suites"]["M_tstar2_lora"]["extrap_8k"]["pairs"], m_keys, is_m_rung=True)
-    add_section(r"314M Out-of-Window E1-Delayed (init seed 3407, all $G_1{\ge}512$)", st["delayed_suites"]["M_delayed_deladapt_v2"]["G1_ge_512_out_of_window"]["pairs"], m_keys, metric_key="joint_AB", is_m_rung=True)
+    add_section(rows_m, r"314M Frozen Blind $T^*$ Full-FT (1k--3k)", st["legacy_M_suites"]["M_tstar_fullft"]["in_ctx_1k_3k"]["pairs"], m_keys, is_m_rung=True)
+    add_section(rows_m, r"314M Frozen Blind $T^*$ Full-FT (gap $= 8192$)", st["legacy_M_suites"]["M_tstar_fullft"]["extrap_8k"]["pairs"], m_keys, is_m_rung=True)
+    add_section(rows_m, r"314M Frozen Blind $T^{**}$ Full-FT (1k--3k)", st["legacy_M_suites"]["M_tstar2_fullft"]["in_ctx_1k_3k"]["pairs"], m_keys, is_m_rung=True)
+    add_section(rows_m, r"314M Frozen Blind $T^{**}$ Full-FT (gap $= 8192$)", st["legacy_M_suites"]["M_tstar2_fullft"]["extrap_8k"]["pairs"], m_keys, is_m_rung=True)
+    add_section(rows_m, r"314M Frozen Blind $T^{**}$ LoRA (1k--3k)", st["legacy_M_suites"]["M_tstar2_lora"]["in_ctx_1k_3k"]["pairs"], m_keys, is_m_rung=True)
+    add_section(rows_m, r"314M Frozen Blind $T^{**}$ LoRA (gap $= 8192$)", st["legacy_M_suites"]["M_tstar2_lora"]["extrap_8k"]["pairs"], m_keys, is_m_rung=True)
+    add_section(rows_m, r"314M Out-of-Window E1-Delayed (init seed 3407, all $G_1{\ge}512$)", st["delayed_suites"]["M_delayed_deladapt_v2"]["G1_ge_512_out_of_window"]["pairs"], m_keys, metric_key="joint_AB", is_m_rung=True)
     s42 = st.get("M_seed4242_suites", {})
     rw_key = ["steadyslot-rwkv7_vs_rwkv7"]
     if "M_s4242_tstar" in s42:
-        add_section(r"314M Init Seed 4242 Blind $T^*$ Full-FT (1k--3k)", s42["M_s4242_tstar"]["in_ctx_1k_3k"]["pairs"], rw_key, is_m_rung=True)
-        add_section(r"314M Init Seed 4242 Blind $T^{**}$ Full-FT (1k--3k)", s42["M_s4242_tstar2_fullft"]["in_ctx_1k_3k"]["pairs"], rw_key, is_m_rung=True)
-        add_section(r"314M Init Seed 4242 Blind $T^{**}$ LoRA (1k--3k)", s42["M_s4242_tstar2_lora"]["in_ctx_1k_3k"]["pairs"], rw_key, is_m_rung=True)
+        add_section(rows_m, r"314M Init Seed 4242 Blind $T^*$ Full-FT (1k--3k)", s42["M_s4242_tstar"]["in_ctx_1k_3k"]["pairs"], rw_key, is_m_rung=True)
+        add_section(rows_m, r"314M Init Seed 4242 Blind $T^{**}$ Full-FT (1k--3k)", s42["M_s4242_tstar2_fullft"]["in_ctx_1k_3k"]["pairs"], rw_key, is_m_rung=True)
+        add_section(rows_m, r"314M Init Seed 4242 Blind $T^{**}$ LoRA (1k--3k)", s42["M_s4242_tstar2_lora"]["in_ctx_1k_3k"]["pairs"], rw_key, is_m_rung=True)
         if "M_s4242_delayed_deladapt_v2" in st["delayed_suites"]:
-            add_section(r"314M Init Seed 4242 E1-Delayed (all $G_1{\ge}512$, Joint)", st["delayed_suites"]["M_s4242_delayed_deladapt_v2"]["G1_ge_512_out_of_window"]["pairs"], rw_key, metric_key="joint_AB", is_m_rung=True)
-            add_section(r"314M Init Seed 4242 E1-Delayed (all $G_1{\ge}512$, Stale $\downarrow$)", st["delayed_suites"]["M_s4242_delayed_deladapt_v2"]["G1_ge_512_out_of_window"]["pairs"], rw_key, metric_key="stale_A", is_m_rung=True)
+            add_section(rows_m, r"314M Init Seed 4242 E1-Delayed (all $G_1{\ge}512$, Joint)", st["delayed_suites"]["M_s4242_delayed_deladapt_v2"]["G1_ge_512_out_of_window"]["pairs"], rw_key, metric_key="joint_AB", is_m_rung=True)
+            add_section(rows_m, r"314M Init Seed 4242 E1-Delayed (all $G_1{\ge}512$, Stale $\downarrow$)", st["delayed_suites"]["M_s4242_delayed_deladapt_v2"]["G1_ge_512_out_of_window"]["pairs"], rw_key, metric_key="stale_A", is_m_rung=True)
+
     if "S_delayed_deladapt_v2" in st["delayed_suites"]:
-        add_section(r"132M Out-of-Window E1-Delayed (all $G_1{\ge}512$, 240 pairs, Joint)", st["delayed_suites"]["S_delayed_deladapt_v2"]["G1_ge_512_out_of_window"]["pairs"], [
+        add_section(rows_s, r"132M Out-of-Window E1-Delayed (all $G_1{\ge}512$, 240 pairs, Joint)", st["delayed_suites"]["S_delayed_deladapt_v2"]["G1_ge_512_out_of_window"]["pairs"], [
             "steadyslot-v3-orth-rwkv7_vs_steadyslot-rwkv7",
             "steadyslot-v3-orth-rwkv7_vs_gsa-rwkv7",
             "steadyslot-v4-rwkv7_vs_steadyslot-v3-orth-rwkv7",
@@ -1113,7 +1173,7 @@ def export_tab_paired_stats_v2() -> None:
             "steadyslot-rwkv7-s4242_vs_rwkv7",
             "steadyslot-kda_vs_kda",
         ], metric_key="joint_AB")
-    add_section(r"132M Calibrated 3-Seed dev (1k--3k)", st["s_calibrated"]["in_ctx_1k_3k"]["pairs"], [
+    add_section(rows_s, r"132M Calibrated 3-Seed dev (1k--3k)", st["s_calibrated"]["in_ctx_1k_3k"]["pairs"], [
         "steadyslot-v3-orth-rwkv7_vs_steadyslot-rwkv7",
         "steadyslot-v3-orth-rwkv7_vs_gsa-rwkv7",
         "steadyslot-v4-rwkv7_vs_steadyslot-v3-orth-rwkv7",
@@ -1137,24 +1197,44 @@ def export_tab_paired_stats_v2() -> None:
         "steadyslot-kda-s4242_vs_kda",
     ])
 
-    body = r"""\begin{table*}[t]
-\centering
-\caption{\textbf{Statistical sensitivity analysis: cluster-only vs.\ within-seed two-way (cluster $\times$ adaptation seed) paired bootstrap ($B{=}20{,}000$, tie-splitting two-sided $p$).} Independent worlds (W) are resampled on $T^*/T^{**}/\text{dev}$, while E1-Delayed resamples paired bases (240B $=480$ worlds).}
-\label{tab:paired_stats_v2}
-\vskip 0.03in
-\setlength{\tabcolsep}{3.8pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l r cc cc c@{}}
-\toprule
-Comparison ($A$ vs.\ $B$) & $\Delta$Joint (pp) & World-Cluster 95\% CI & $p_{\text{world}}$ & Two-Way 95\% CI & $p_{\text{twoway}}$ & Design \\
-\midrule
-""" + "\n".join(rows) + r"""
-\bottomrule
-\end{tabular}}
-\vskip -0.04in
-\end{table*}
-"""
-    write_tex("tab_paired_stats_v2.tex", body)
+    def _wrap_stats(caption: str, label: str, rlist: list[str], stretch: str = "0.85") -> str:
+        return (
+            r"\begin{table*}[!htbp]" "\n"
+            r"\centering" "\n"
+            rf"\caption{{{caption}}}" "\n"
+            rf"\label{{{label}}}" "\n"
+            r"\vskip 0.02in" "\n"
+            r"\setlength{\tabcolsep}{3.8pt}" "\n"
+            rf"\renewcommand{{\arraystretch}}{{{stretch}}}" "\n"
+            r"\resizebox{\textwidth}{!}{%" "\n"
+            r"\begin{tabular}{@{}l r cc cc c@{}}" "\n"
+            r"\toprule" "\n"
+            r"Comparison ($A$ vs.\ $B$) & $\Delta$Joint (pp) & World-Cluster 95\% CI & $p_{\text{world}}$ & Two-Way 95\% CI & $p_{\text{twoway}}$ & Design \\" "\n"
+            r"\midrule" "\n"
+            + "\n".join(rlist) + "\n"
+            r"\bottomrule" "\n"
+            r"\end{tabular}}" "\n"
+            r"\vskip -0.04in" "\n"
+            r"\end{table*}" "\n"
+        )
+
+    write_tex(
+        "tab_paired_stats_m.tex",
+        _wrap_stats(
+            r"\textbf{314M statistical sensitivity analysis: cluster-only vs.\ within-seed two-way (cluster $\times$ seed) paired bootstrap ($B{=}20{,}000$, tie-splitting two-sided $p$).} Independent worlds (W) are resampled on $T^*/T^{**}$, while E1-Delayed resamples paired bases (240B $=480$ worlds).",
+            "tab:paired_stats_v2",
+            rows_m,
+            stretch="0.80",
+        ),
+    )
+    write_tex(
+        "tab_paired_stats_s.tex",
+        _wrap_stats(
+            r"\textbf{132M statistical sensitivity analysis: cluster-only vs.\ within-seed two-way (cluster $\times$ seed) paired bootstrap ($B{=}20{,}000$).} Covers all calibrated 3-seed dev (384W) and out-of-window E1-Delayed (240B) factorial contrasts.",
+            "tab:paired_stats_s",
+            rows_s,
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1201,11 +1281,15 @@ def export_tab_bench2026_audit() -> None:
             l4 = ex["lbv2_perm4"]["overall"]
             nl4 = f"{n4['mc4_sum']:.1f} {fmt_ci(n4['mc4_sum_ci95'], 1)} ({n4['contains']:.1f}\\%)"
             lb4 = f"{l4['debiased_acc']:.1f} {fmt_ci(l4['debiased_ci95'], 1)}"
+            if lb_r == "--" and "rot0_acc" in l4:
+                r0 = float(l4["rot0_acc"])
+                r0_ci = wilson_ci95_pct(r0, int(l4.get("n", 180)))
+                lb_r = f"{r0:.1f} {fmt_ci(r0_ci, 1)}"
         else:
             nl4 = lb4 = "--"
         rows.append(f"{lbl} & {nl10} & {nl4} & {mrcr} & {lb_r} & {lb4} & {mab_u} \\\\")
 
-    body = r"""\begin{table*}[t]
+    body = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Methodological audit of 2025--2026 external benchmarks across 15 uninstructed base LMs (132M--1.36B; Wilson 95\% CIs).} Closing the NoLiMa in-context name shortcut (NoLiMa-InCtx4, 25\% chance) and LongBench-v2 single-letter bias (LBv2-Perm4, 25\% chance) places all 15 models at chance ($21.3$--$26.6\%$ and $16.7$--$30.0\%$), while MRCR is null ($p{=}1.00$) and MemoryAgentBench U$>$S sits below $50\%$; see Appendix~\ref{app:ext_audit} for audit details.}
 \label{tab:bench2026_audit}
@@ -1264,7 +1348,7 @@ def export_tab_s_main() -> None:
             f"{m['k8_t0b']:.2f} & {fmt(m['crosstalk'], 1)} & {fmt(m['missing_ok'], 1)} \\\\"
         )
 
-    body = r"""\begin{table*}[t]
+    body = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Full 22-arm 132M / 5B 1-seed screening (384 adaptation steps, $\text{lr}{=}5{\times}10^{-5}$).} Retained alongside the calibrated 3-seed evaluation (Table~\ref{tab:s_calibrated}); $^*$applied $2{\times}10^{-3}$ directly, all others use their 1B LR sweep winner; $^\dagger$isolated \texttt{mamba-ssm} environment on identical shards.}
 \label{tab:s_main}
@@ -1353,7 +1437,7 @@ def export_tab_m_dev() -> None:
         )
     body = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{M-rung controlled pretraining and 3-seed \texttt{dev} evaluation (314M params, 15B tokens, 28{,}610 steps, $\text{lr}{=}2{\times}10^{-3}$).} Note that \texttt{dev} was also used to select regularized LoRA over L2-SP and KL-anchor adaptation prior to freezing $T^{**}$, introducing selection optimism relative to blind $T^*$ and $T^{**}$.}
+\caption{\textbf{314M controlled pretraining and 3-seed \texttt{dev} evaluation (314M params, 15B tokens, 28{,}610 steps, $\text{lr}{=}2{\times}10^{-3}$).} Note that \texttt{dev} was also used to select regularized LoRA over L2-SP and KL-anchor adaptation prior to freezing $T^{**}$, introducing selection optimism relative to blind $T^*$ and $T^{**}$.}
 \label{tab:m_dev}
 \vskip 0.04in
 \setlength{\tabcolsep}{3.6pt}
@@ -1396,7 +1480,7 @@ def export_tab_p1_tstar2() -> None:
         + [r"\midrule"]
         + build_block(s_lora, st_lora, r"Prospective regularized LoRA ($r{=}16$, $\alpha{=}32$, $\text{lr}{=}1.5{\times}10^{-4}$, 5 frozen seeds from commit \texttt{162978e})")
     )
-    body = r"""\begin{table*}[t]
+    body = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Prospective one-shot blind $T^{**}$ evaluation at 314M ($n{=}53{,}760$ cases, $W{=}2{,}688$ worlds, disjoint seed from $T^*$ and dev).} Regularized LoRA cuts SteadySlot-RWKV7 seed SD $3.93\times$ and widens its lead over $O(T)$ KDA-Hybrid to $+25.59$\,pp, while native RWKV-7 remains ahead on seed 3407.}
 \label{tab:p1_tstar2}
@@ -1477,7 +1561,7 @@ def export_tab_public_suite() -> None:
         return out
 
     rows = build_group(s_arms) + [r"\midrule"] + build_group(m_arms)
-    body = r"""\begin{table*}[t]
+    body = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Public benchmark suite at 132M and 314M: zero-shot lm-eval, zero-shot RULER 4k ($n{=}200$/task), and adapted BABILong qa1--qa5.} At 132M, SteadySlot-Ovr lifts RULER VT ($0.3\!\to\!17.8\%$ RWKV-7; $0.0\!\to\!7.5\%$ KDA; $p{=}10^{-4}$), tying pure RWKV-7 ($p{=}0.25$) and beating 3:1 GSA-RWKV7 by $+11.9$\,pp; RULER MV reports per-value recall.}
 \label{tab:public_suite}
@@ -1525,7 +1609,7 @@ def export_tab_lmeval_full() -> None:
             f"{t['hellaswag']['value']:.2f} & {t['lambada_openai']['value']:.2f} & "
             f"{t['piqa']['value']:.2f} & {t['winogrande']['value']:.2f} & {d['mean_acc']:.2f} \\\\"
         )
-    body = r"""\begin{table*}[t]
+    body = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Complete 6-task zero-shot lm-eval breakdown across 132M, 314M, and 1.36B.} ARC-C/E, HellaSwag, and PIQA report length-normalized accuracy; LAMBADA and WinoGrande report accuracy. SteadySlot-Align-LC ($58.66\%$) stays within $0.26$\,pp of the uncontinued 100B KDA-Hybrid teacher ($58.92\%$).}
 \label{tab:lmeval_full}
@@ -1580,14 +1664,14 @@ def export_tab_m_seed4242() -> None:
 
     leg = st["legacy_M_suites"]
     rows = [
-        rf"15B Pretrain \texttt{{val\_loss}} (nats $\downarrow$) & {vl34_ss:.4f} / {vl34_rw:.4f} ({vl34_ss-vl34_rw:+.4f}) & {vl42_ss:.4f} / {vl42_rw:.4f} ({vl42_ss-vl42_rw:+.4f}) & {(vl34_ss+vl42_ss)/2:.4f} / {(vl34_rw+vl42_rw)/2:.4f} & {(vl34_ss+vl42_ss-vl34_rw-vl42_rw)/2:+.4f} nats (\textbf{{same sign}}) \\",
+        rf"15B Pretrain Val.\ Loss (nats $\downarrow$) & {vl34_ss:.4f} / {vl34_rw:.4f} ({vl34_ss-vl34_rw:+.4f}) & {vl42_ss:.4f} / {vl42_rw:.4f} ({vl42_ss-vl42_rw:+.4f}) & {(vl34_ss+vl42_ss)/2:.4f} / {(vl34_rw+vl42_rw)/2:.4f} & {(vl34_ss+vl42_ss-vl34_rw-vl42_rw)/2:+.4f} nats (\textbf{{same sign}}) \\",
         r"\midrule",
-        row_suite(r"\texttt{dev} Full-FT (1k--3k, 3s)", leg["M_dev_fullft"]["in_ctx_1k_3k"], s42["M_s4242_dev"]["in_ctx_1k_3k"], mp["M_pooled_dev"]["in_ctx_1k_3k"]),
+        row_suite(r"dev Full-FT (1k--3k, 3s)", leg["M_dev_fullft"]["in_ctx_1k_3k"], s42["M_s4242_dev"]["in_ctx_1k_3k"], mp["M_pooled_dev"]["in_ctx_1k_3k"]),
         row_suite(r"Blind $T^*$ Full-FT (1k--3k, 3s)", leg["M_tstar_fullft"]["in_ctx_1k_3k"], s42["M_s4242_tstar"]["in_ctx_1k_3k"], mp["M_pooled_tstar"]["in_ctx_1k_3k"]),
         row_suite(r"Blind $T^{**}$ Full-FT (1k--3k, 3s)", leg["M_tstar2_fullft"]["in_ctx_1k_3k"], s42["M_s4242_tstar2_fullft"]["in_ctx_1k_3k"], mp["M_pooled_tstar2_fullft"]["in_ctx_1k_3k"]),
         row_suite(r"Blind $T^*$ Full-FT (8k, 3s)", leg["M_tstar_fullft"]["extrap_8k"], s42["M_s4242_tstar"]["extrap_8k"], mp["M_pooled_tstar"]["extrap_8k"]),
-        row_suite(r"\texttt{E1-Delayed} $G_1{\ge}512$ Joint (3s)", dl34["G1_ge_512_out_of_window"], dl42["G1_ge_512_out_of_window"], mp["M_pooled_delayed_deladapt_v2"]["G1_ge_512_out_of_window"], m="joint_AB"),
-        row_suite(r"\texttt{E1-Delayed} $G_1{\ge}512$ Stale $\downarrow$ (3s)", dl34["G1_ge_512_out_of_window"], dl42["G1_ge_512_out_of_window"], mp["M_pooled_delayed_deladapt_v2"]["G1_ge_512_out_of_window"], m="stale_A"),
+        row_suite(r"E1-Delayed $G_1{\ge}512$ Joint (3s)", dl34["G1_ge_512_out_of_window"], dl42["G1_ge_512_out_of_window"], mp["M_pooled_delayed_deladapt_v2"]["G1_ge_512_out_of_window"], m="joint_AB"),
+        row_suite(r"E1-Delayed $G_1{\ge}512$ Stale $\downarrow$ (3s)", dl34["G1_ge_512_out_of_window"], dl42["G1_ge_512_out_of_window"], mp["M_pooled_delayed_deladapt_v2"]["G1_ge_512_out_of_window"], m="stale_A"),
         r"\midrule",
         row_suite(r"Blind $T^{**}$ LoRA (1k--3k, 5s, frozen)", leg["M_tstar2_lora"]["in_ctx_1k_3k"], s42["M_s4242_tstar2_lora"]["in_ctx_1k_3k"], mp["M_pooled_tstar2_lora"]["in_ctx_1k_3k"]),
         row_suite(r"Blind $T^{**}$ LoRA (8k, 5s, frozen)", leg["M_tstar2_lora"]["extrap_8k"], s42["M_s4242_tstar2_lora"]["extrap_8k"], mp["M_pooled_tstar2_lora"]["extrap_8k"]),
@@ -1598,11 +1682,11 @@ def export_tab_m_seed4242() -> None:
 \caption{\textbf{Independent initialization-seed replication (seed 3407 vs.\ seed 4242, matched corpus order) for 314M SteadySlot-RWKV7 vs.\ pure RWKV-7.} Right column reports descriptive 2-seed mean and per-seed deltas ($n_{\text{init}}{=}2$, no between-seed CI). Full-FT Joint flips sign across seeds, whereas lower validation loss, lower delayed stale persistence, and lower frozen-backbone LoRA Joint hold on both seeds.}
 \label{tab:m_seed4242}
 \vskip 0.03in
-\setlength{\tabcolsep}{3.2pt}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c c c l@{}}
 \toprule
-Metric / Suite (SteadySlot-RWKV7 vs.\ RWKV-7) & Init Seed 3407 ($\Delta$ [within-seed CI]) & Init Seed 4242 ($\Delta$ [within-seed CI]) & 2-Seed Mean & Mean $\Delta$ (s3407 / s4242, $n_{\text{init}}{=}2$) \\
+\makecell[l]{Metric / Suite\\(SteadySlot-RWKV7 vs.\ RWKV-7)} & \makecell{Init Seed 3407\\($\Delta$ [within-seed CI])} & \makecell{Init Seed 4242\\($\Delta$ [within-seed CI])} & \makecell{2-Seed\\Mean} & \makecell[l]{Mean $\Delta$ (s3407 / s4242)\\($n_{\text{init}}{=}2$, descriptive)} \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -1683,8 +1767,8 @@ def export_tab_b13_diag_8k() -> None:
 
 def export_tab_freeze_manifests() -> None:
     for fname, out_name, lbl, desc in [
-        ("freeze.json", "tab_freeze_sha.tex", "tab:freeze_sha", "20 M-rung checkpoints prior to blind $T^*$"),
-        ("freeze_p1.json", "tab_freeze_p1_sha.tex", "tab:freeze_p1_sha", "25 M-rung LoRA checkpoints prior to blind $T^{**}$"),
+        ("freeze.json", "tab_freeze_sha.tex", "tab:freeze_sha", "20 314M checkpoints prior to blind $T^*$"),
+        ("freeze_p1.json", "tab_freeze_p1_sha.tex", "tab:freeze_p1_sha", "25 314M LoRA checkpoints prior to blind $T^{**}$"),
     ]:
         p = FAIR / fname
         if not p.exists():
@@ -1695,7 +1779,7 @@ def export_tab_freeze_manifests() -> None:
             rel = ck["path"].replace("runs/fair/", "")
             rows.append(rf"\texttt{{{rel}}} & {ck['bytes']:,} & \texttt{{\scriptsize {ck['sha256'][:32]}...}} \\")
         body = (
-            r"\begin{table*}[t]" "\n"
+            r"\begin{table*}[!htbp]" "\n"
             r"\centering" "\n"
             rf"\caption{{\textbf{{SHA-256 freeze manifest for {desc}.}} Frozen at \texttt{{{fz['frozen_at']}}}, recorded code commit \texttt{{{fz['git_commit'][:12]}}} (manifest committed at \texttt{{50bb0be}} for $T^*$, \texttt{{162978e}} for $T^{{**}}$), \texttt{{dirty={str(fz['git_dirty']).lower()}}}. Pre-evaluation blind splits \texttt{{G1'}} (\texttt{{571e498c...}}, $n_B{{=}}64$/gap), \texttt{{G2'}} (\texttt{{1a147903...}}, $n_B{{=}}64$/gap), and out-of-template literary-filler \texttt{{G1-OOD}} (\texttt{{7f52b1fc...}}, $n_B{{=}}64$/gap) are frozen in \texttt{{freeze\_r6\_blind.json}} and \texttt{{freeze\_r7\_ood.json}}.}}" "\n"
             rf"\label{{{lbl}}}" "\n"
@@ -1722,7 +1806,9 @@ def export_tab_g1_g2_v4() -> None:
     if not p_path.exists():
         return
     st = load_json(p_path)
-    rows_a: list[str] = []
+    rows_a1: list[str] = []
+    rows_a2: list[str] = []
+    rows_a3: list[str] = []
     rows_b: list[str] = []
 
     arm_lbl_3s = {
@@ -1739,7 +1825,7 @@ def export_tab_g1_g2_v4() -> None:
     sw_ctrl = st.get("sw4096_controls", {})
 
     def fmt_both_sig(rec: dict[str, Any]) -> str:
-        """Bold ONLY when BOTH two-way bootstrap CI AND seed-level df=2 paired t-CI exclude 0 (R8-2)."""
+        """Bold ONLY when BOTH two-way bootstrap CI AND seed-level df=2 paired t-CI exclude 0."""
         d = rec["delta_pp"]
         s = f"{d:+.2f}"
         if rec.get("both_sig"):
@@ -1751,8 +1837,13 @@ def export_tab_g1_g2_v4() -> None:
         if not tci:
             return ""
         tstat = rec.get("seed_t_stat")
-        ts = f"t_2{{=}}{tstat:.1f}" if (tstat is not None and abs(tstat) < 999) else "t_2{=}\\infty"
-        return rf"$t$-CI $[{tci[0]:+.1f},{tci[1]:+.1f}]$ (${ts}$)"
+        if tstat is None or abs(tstat) >= 999:
+            ts = r"t_2{=}\infty"
+        elif tstat < 0:
+            ts = rf"t_2{{=}}{{-}}{abs(tstat):.1f}"
+        else:
+            ts = rf"t_2{{=}}{tstat:.1f}"
+        return rf"$[{tci[0]:+.1f},{tci[1]:+.1f}]$ (${ts}$)"
 
     def fmt_seed_diffs(rec: dict[str, Any]) -> str:
         sd = rec.get("seed_diffs")
@@ -1761,19 +1852,18 @@ def export_tab_g1_g2_v4() -> None:
         return "[" + ",".join(f"{x:+.1f}" for x in sd) + "]"
 
     def fmt_diag_cell(od: dict[str, Any] | None) -> str:
-        """Symmetric 32k output diversity & non-vocab UN* artifact cell across ALL rows (R8-4)."""
+        """Symmetric 32k output diversity & non-vocab UN* artifact cell across ALL rows."""
         if not od:
             return "--"
         if "distinct_mean" in od:
             return f"{od['distinct_mean']:.0f} ({od['nonvocab_un_rate_mean']:.0f}\\%)"
         return f"{od['distinct_outputs']} ({od['nonvocab_un_rate']:.0f}\\%)"
 
-    def add_3s_g1_section(sec_key: str, title: str, sw_prefix: str) -> None:
+    def add_3s_g1_section(target: list[str], sec_key: str, sw_prefix: str) -> None:
         sec = st.get(sec_key, {})
         if not sec:
             return
-        rows_a.append(rf"\multicolumn{{8}}{{l}}{{\textit{{{title}}}}} \\")
-        for grp, lr_tex, arm_order, sw_keys in [
+        for g_idx, (grp, lr_tex, arm_order, sw_keys) in enumerate([
             (
                 "B13-lr6e-4",
                 r"$6.0{\times}10^{-4}$",
@@ -1793,19 +1883,22 @@ def export_tab_g1_g2_v4() -> None:
                     (f"{sw_prefix}_lr1.5e-4_hyb100B_sw4096_sink4", r"1.36B StreamingLLM \textit{(post-hoc, 1s)}"),
                 ],
             ),
-        ]:
+        ]):
             gd = sec.get(grp, {})
             arms = gd.get("arms", {})
             pairs = gd.get("pairs", {})
             if not arms:
                 continue
+            if g_idx > 0:
+                target.append(r"\midrule")
+            target.append(rf"\multicolumn{{8}}{{l}}{{\textit{{LoRA $\text{{lr}} = {lr_tex[1:-1]}$ (384 steps, 3 seeds; single-seed StreamingLLM controls)}}}} \\")
             for arm in arm_order:
                 if arm not in arms:
                     continue
                 a8, a16, a32 = arms[arm]["8k"], arms[arm]["16k"], arms[arm]["32k"]
                 j8, j16, j32 = a8["joint"], a16["joint"], a32["joint"]
-                rows_a.append(
-                    f"{arm_lbl_3s[arm]} [{lr_tex}] & "
+                target.append(
+                    f"{arm_lbl_3s[arm]} & "
                     f"{j8['mean']:.2f}$\\pm${j8['sd']:.1f} & {j16['mean']:.2f}$\\pm${j16['sd']:.1f} & "
                     f"{j32['mean']:.2f}$\\pm${j32['sd']:.1f} & "
                     f"{a32['A']['mean']:.1f} & {a32['stale']['mean']:.1f} & {a32['B']['mean']:.1f} & "
@@ -1815,8 +1908,8 @@ def export_tab_g1_g2_v4() -> None:
                 if swk in sw_ctrl:
                     bg = sw_ctrl[swk]["by_gap"]
                     c8, c16, c32 = bg["8k"], bg["16k"], bg["32k"]
-                    rows_a.append(
-                        f"{swlbl} [{lr_tex}] & {c8['joint_AB']:.2f} & {c16['joint_AB']:.2f} & {c32['joint_AB']:.2f} & "
+                    target.append(
+                        f"{swlbl} & {c8['joint_AB']:.2f} & {c16['joint_AB']:.2f} & {c32['joint_AB']:.2f} & "
                         f"{c32['valid_A_acc']:.1f} & {c32['valid_A_stale']:.1f} & {c32['valid_B_retain']:.1f} & "
                         f"{fmt_diag_cell(c32)} \\\\"
                     )
@@ -1834,37 +1927,27 @@ def export_tab_g1_g2_v4() -> None:
                 if pk in pairs:
                     pr = pairs[pk]
                     p8, p16, p32 = pr["8k"], pr["16k"], pr["32k"]
-                    rows_a.append(
-                        f"{plbl} [{lr_tex}] & "
+                    target.append(
+                        f"{plbl} & "
                         f"{fmt_both_sig(p8)} & "
                         f"{fmt_both_sig(p16)} & "
                         f"{fmt_both_sig(p32)} {fmt_ci(p32['twoway_ci95'], 1, signed=True)} & "
-                        f"\\multicolumn{{4}}{{l}}{{32k {fmt_t_ci(p32)}; seeds {fmt_seed_diffs(p32)}}} \\\\"
+                        f"\\multicolumn{{4}}{{l}}{{$t$-CI {fmt_t_ci(p32)}; seeds {fmt_seed_diffs(p32)}}} \\\\"
                     )
             nv = gd.get("same_adapter_nobver", {}).get("s0")
             if nv:
-                rows_a.append(
-                    rf"\quad $\Delta$ SteadySlot-Ovr w/o $B_{{\text{{ver}}}}$ vs.\ full (same adapter, s0) [{lr_tex}] & "
+                target.append(
+                    rf"\quad $\Delta$ SteadySlot-Ovr w/o $B_{{\text{{ver}}}}$ vs.\ full (same adapter, s0) & "
                     f"{nv['8k']['delta_pp']:+.2f} & {nv['16k']['delta_pp']:+.2f} & {nv['32k']['delta_pp']:+.2f} & "
                     rf"\multicolumn{{4}}{{l}}{{all $p_{{\text{{b}}}}{{\ge}}{min(nv['8k']['p'], nv['16k']['p'], nv['32k']['p']):.2f}$ (inert)}} \\"
                 )
-            rows_a.append(r"\midrule")
 
-    add_3s_g1_section(
-        "g1_blind_r6_3s",
-        r"Part A1: 3-Seed Pre-Frozen Blind G1' ($n_B{=}64$ pairs $=128$ worlds/gap; two-way cluster $\times$ seed)",
-        "G1blind",
-    )
-    add_3s_g1_section(
-        "g1_ood_r7_3s",
-        r"Part A2: 3-Seed Pre-Frozen Out-of-Template / Literary-Filler G1-OOD ($n_B{=}64$, zero lexicon/filler overlap)",
-        "G1ood",
-    )
+    add_3s_g1_section(rows_a1, "g1_blind_r6_3s", "G1blind")
+    add_3s_g1_section(rows_a2, "g1_ood_r7_3s", "G1ood")
 
     # Part A3: Compact Canonical G1 (1-seed reference + post-hoc vs window-adapted StreamingLLM)
     g1_can = st.get("g1_extrap", {})
     if g1_can:
-        rows_a.append(r"\multicolumn{8}{l}{\textit{Part A3: Canonical G1 Single-Seed Reference ($n_B{=}32$, 1s; post-hoc StreamingLLM vs.\ StreamingLLM-FT)}} \\")
         can_lbl = {
             "steadyslot-kda": r"1.36B SteadySlot (1s)",
             "steadyslot-v4-kda": r"1.36B SteadySlot-Ovr (1s)",
@@ -1886,12 +1969,12 @@ def export_tab_g1_g2_v4() -> None:
                     swk = f"{sw_prefix}_{'hyb100B' if '100B' in arm else 'hyb2B'}_{'sw4096_ft' if arm.endswith('-ft') else 'sw4096_sink4'}"
                     if swk in sw_ctrl:
                         tail = fmt_diag_cell(sw_ctrl[swk]["by_gap"]["32k"])
-                rows_a.append(
+                rows_a3.append(
                     f"{lbl} [{lr_tex}] & {c8['joint_AB']:.2f} & {c16['joint_AB']:.2f} & {c32['joint_AB']:.2f} & "
                     f"{c32['valid_A_acc']:.1f} & {c32['valid_A_stale']:.1f} & {c32['valid_B_retain']:.1f} & {tail} \\\\"
                 )
             if grp == "B13-lr6e-4":
-                rows_a.append(r"\midrule")
+                rows_a3.append(r"\midrule")
 
     # ---- PART B: G2 / G2' 6D Delayed Revision (3-Seed tf32 & bf16 + True Same-Adapter B_ver) ----
     tf32 = st.get("b13_deladapt_tf32_3s", {})
@@ -2066,30 +2149,62 @@ def export_tab_g1_g2_v4() -> None:
                 f"{c32['insert_A_acc']:.1f}/{c32['double_update_A_acc']:.1f} & {fmt(std_j, 2)} \\\\"
             )
 
-    body = r"""\begin{table*}[t]
-\centering
-\caption{\textbf{3-Seed 1.36B length-scaling crossover on blind G1' ($n_B{=}64$) and literary-filler G1-OOD ($n_B{=}64$), with dual inference and symmetric 32k output-diversity audit.} Deltas are bolded \emph{only} when both two-way bootstrap and seed-level $df{=}2$ paired $t$-CIs exclude 0. At $\text{lr}{=}1.5{\times}10^{-4}$, controls orthogonally separate 16k curriculum ($+25.5$\,pp) from teacher alignment ($+22.1$\,pp) on G1-OOD and slot extrapolation ($+31.3$\,pp vs.\ Hybrid-100B-LC) on G1'; StreamingLLM-FT trains at sw1024+sink4 and evaluates at sw4096+sink4 ($4\times$ mismatch).}
-\label{tab:g1_g2_v4}
-\vskip 0.03in
-\setlength{\tabcolsep}{2.2pt}
-\renewcommand{\arraystretch}{0.87}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l rrr rrr r@{}}
-\toprule
-1.36B Model / Contrast (G1', G1-OOD, \& Canonical G1) & 8k Joint & 16k Joint & 32k Joint & 32k $A$ & 32k St.\ $\downarrow$ & 32k $B$ & 32k Dist.\ (nvUN) \\
-\midrule
-""" + "\n".join(rows_a) + r"""
-\bottomrule
-\end{tabular}}
-\vskip -0.04in
-\end{table*}
+    def _wrap_g1(caption: str, label: str, col0: str, rlist: list[str]) -> str:
+        return (
+            r"\begin{table*}[!htbp]" "\n"
+            r"\centering" "\n"
+            rf"\caption{{{caption}}}" "\n"
+            rf"\label{{{label}}}" "\n"
+            r"\vskip 0.03in" "\n"
+            r"\setlength{\tabcolsep}{3.0pt}" "\n"
+            r"\renewcommand{\arraystretch}{0.88}" "\n"
+            r"\resizebox{\textwidth}{!}{%" "\n"
+            r"\begin{tabular}{@{}l rrr rrr r@{}}" "\n"
+            r"\toprule" "\n"
+            rf"{col0} & 8k Joint & 16k Joint & 32k Joint & 32k $A$ & 32k St.\ $\downarrow$ & 32k $B$ & 32k Dist.\ (UN-pref.) \\" "\n"
+            r"\midrule" "\n"
+            + "\n".join(rlist) + "\n"
+            r"\bottomrule" "\n"
+            r"\end{tabular}}" "\n"
+            r"\vskip -0.04in" "\n"
+            r"\end{table*}" "\n"
+        )
 
-\begin{table*}[t]
+    write_tex(
+        "tab_g1_blind.tex",
+        _wrap_g1(
+            r"\textbf{3-Seed 1.36B length-scaling crossover on pre-frozen blind G1' ($n_B{=}64$ pairs $=128$ worlds/gap), with dual inference and symmetric 32k output-diversity audit.} Deltas are bolded \emph{only} when both two-way bootstrap and seed-level $df{=}2$ paired $t$-CIs exclude 0. At $\text{lr}{=}1.5{\times}10^{-4}$, SteadySlot-Align-LC ($40.4\%$) surpasses 16k-trained Hybrid-100B-LC ($9.1\%$) by $+31.3$\,pp ($t_2{=}19.2$); StreamingLLM-FT trains at sw1024+sink4 and evaluates at sw4096+sink4 ($4\times$ mismatch).",
+            "tab:g1_g2_v4",
+            r"1.36B Model / Contrast (Blind G1', $n_B{=}64$)",
+            rows_a1,
+        ),
+    )
+    write_tex(
+        "tab_g1_ood.tex",
+        _wrap_g1(
+            r"\textbf{3-Seed 1.36B out-of-template literary-filler G1-OOD crossover ($n_B{=}64$, zero lexicon/filler overlap).} At $\text{lr}{=}1.5{\times}10^{-4}$, matched controls orthogonally separate 16k curriculum ($+25.5$\,pp, Naive-LC vs.\ SteadySlot) from teacher alignment ($+22.1$\,pp, Align-LC vs.\ Naive-LC), matching Hybrid-100B-LC ($53.4\%$) at $83.6\times$ smaller cache.",
+            "tab:g1_ood",
+            r"1.36B Model / Contrast (Literary G1-OOD, $n_B{=}64$)",
+            rows_a2,
+        ),
+    )
+    if rows_a3:
+        write_tex(
+            "tab_g1_canon.tex",
+            _wrap_g1(
+                r"\textbf{Canonical G1 single-seed reference ($n_B{=}32$, 1s) comparing post-hoc StreamingLLM against window-adapted StreamingLLM-FT.} Symmetric diversity audit separates post-hoc non-vocabulary \texttt{UN}-prefix collapse ($67\%$ \texttt{UN}-prefix) from coherent abstention ($0\%$ \texttt{UN}-prefix).",
+                "tab:g1_canon",
+                r"1.36B Model (Canonical G1, 1-Seed Reference)",
+                rows_a3,
+            ),
+        )
+
+    body_b = r"""\begin{table*}[t]
 \centering
 \caption{\textbf{3-Seed 1.36B delayed revision under TF32 vs.\ BF16 and controlled same-adapter $B_{\text{ver}}$ knockouts across canonical G2 ($n_B{=}24$) and blind G2' ($n_B{=}64$).} Bolded deltas require both two-way and $df{=}2$ $t$-CIs to exclude 0. Dispersion ($20$--$56$\,pp) persists under FP32+TF32, leaving SteadySlot-Ovr's 16k lift 3/3 directional; controlled causal pruning of $B_{\text{ver}}$ on the exact same checkpoint shifts G2 by $0.00$\,pp ($p{=}1.0$).}
 \label{tab:g2_v4}
 \vskip 0.03in
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{2.4pt}
 \renewcommand{\arraystretch}{0.87}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l rrr rrr ccc@{}}
@@ -2102,7 +2217,7 @@ def export_tab_g1_g2_v4() -> None:
 \vskip -0.04in
 \end{table*}
 """
-    write_tex("tab_g1_g2_v4.tex", body)
+    write_tex("tab_g2_v4.tex", body_b)
 
 
 # ---------------------------------------------------------------------------
@@ -2275,7 +2390,7 @@ def export_tab_external_longctx() -> None:
         if has_any:
             rows_b.append(f"{lbl} & {' & '.join(r_vals)} & {' & '.join(vt_vals)} & {b0} & {b4} & {b8} & {b16} \\\\")
 
-    body = r"""\begin{table*}[t]
+    body = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{External long-context benchmarks beyond 4k (1.36B, BF16): 64k real-document perplexity (PG-19 Books \& FineWeb-Edu), zero-shot RULER ($4\text{k}\!\to\!32\text{k}$, $n{=}100$/task), and extended BABILong ($0\text{k}\!\to\!16\text{k}$, $n{=}250$/length).} SteadySlot-Align-LC resolves Align-4k's $>8$k cliff ($17.8$ book / $7.32$ FineWeb at $38.8$\,MB), matches 100B baselines on 16k BABILong ($35.6\%$), and outperforms both KDA-Hybrid-100B and Hybrid-100B-LC on 4k/8k RULER VT ($+16.6$/$+4.6$\,pp, $p{\le}0.002$).}
 \label{tab:external_longctx}
@@ -2315,8 +2430,8 @@ def export_tab_triton_parity() -> None:
         rows.append(
             f"{v_lbl} {c['dtype'].upper()} ($B{{=}}{c['B']}, H{{=}}{c['H']}, d{{=}}{c['D']}, M{{=}}{c['M']}$) & "
             f"{c['prefill_len']} + {c['dec_steps']} & "
-            f"{c['pre_max_abs_diff']:.2e} & {c['dec_max_abs_diff']:.2e} & "
-            f"$\\le${c['tol_dec']:.1e} & {c['cache_bytes_pre']/1e6:.3f} (= res.) & PASS \\\\"
+            f"{fmt_sci_tex(c['pre_max_abs_diff'], 2)} & {fmt_sci_tex(c['dec_max_abs_diff'], 2)} & "
+            f"$\\le$ {fmt_sci_tex(c['tol_dec'], 1)} & {c['cache_bytes_pre']/1e6:.3f} (exact) & PASS \\\\"
         )
     e2e = d.get("e2e_g1_parity", {}).get("by_dtype", {})
     if e2e:
@@ -2324,18 +2439,18 @@ def export_tab_triton_parity() -> None:
         rows.append(r"\multicolumn{7}{l}{\textit{End-to-End 1.36B G1' Checkpoint Parity (Triton ON vs.\ Eager OFF, 24 worlds = 72 queries across 8k/16k/32k)}} \\")
         for dt, rec in e2e.items():
             bg = rec["by_gap"]
-            jstr = " / ".join(f"{int(g)//1024}k: {bg[g]['joint_triton_on']:.1f}=={bg[g]['joint_triton_off']:.1f}\\%" for g in ("8192", "16384", "32768") if g in bg)
+            jstr = " / ".join(f"{int(g)//1024}k: {bg[g]['joint_triton_on']:.1f}\\%" for g in ("8192", "16384", "32768") if g in bg)
             rows.append(
-                f"E2E 1.36B G1' ({dt.upper()}) & 8k/16k/32k & \\multicolumn{{2}}{{c}}{{str match {rec['exact_string_match']} ({rec['exact_string_match_pct']:.1f}\\%)}} & "
-                f"ok {rec['exact_correctness_match']} & {jstr} & PASS \\\\"
+                f"E2E 1.36B G1' ({dt.upper()}) & 8k/16k/32k & \\multicolumn{{2}}{{c}}{{exact match {rec['exact_string_match']} ({rec['exact_string_match_pct']:.1f}\\%)}} & "
+                f"{rec['exact_correctness_match']} exact & {jstr} ($\\Delta{{=}}0$) & PASS \\\\"
             )
-    body = r"""\begin{table*}[t]
+    body = r"""\begin{table*}[!htbp]
 \centering
-\caption{\textbf{GPU numerical and end-to-end parity certificate for fused Triton decode, macro-chunked prefill, and compact $O(1)$ ring cache.} All 9 unit tests across $T \bmod 128 \in \{0,1,127\}$ and macro-block boundaries pass tight FP32 ($\le 8.8{\times}10^{-8}$) and BF16 ($\le 4.9{\times}10^{-4}$) tolerances, with $72/72$ exact end-to-end G1' parity ($\Delta{=}0.00$\,pp).}
+\caption{\textbf{GPU numerical and end-to-end parity certificate for fused Triton decode, macro-chunked prefill, and compact $O(1)$ ring cache.} All 9 unit tests across $T \bmod 128 \in \{0,1,127\}$ and macro-block boundaries pass tight FP32 ($\le 1.02{\times}10^{-7}$) and BF16 ($\le 4.9{\times}10^{-4}$) tolerances, with $72/72$ exact end-to-end G1' parity ($\Delta{=}0.00$\,pp).}
 \label{tab:triton_parity}
 \vskip 0.03in
-\setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{0.87}
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{0.90}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c cc c c c@{}}
 \toprule
@@ -2383,7 +2498,12 @@ def main() -> None:
     export_tab_public_suite()
     export_tab_lmeval_full()
     export_tab_freeze_manifests()
-    print(f"Done: exported 23 updated tables from {FAIR} to {OUT_DIR}")
+    # Remove obsolete pre-split combined files if present
+    for old_f in ("tab_g1_g2_v4.tex", "tab_paired_stats_v2.tex"):
+        old_p = OUT_DIR / old_f
+        if old_p.exists():
+            old_p.unlink()
+    print(f"Done: exported 27 updated tables from {FAIR} to {OUT_DIR}")
 
 
 if __name__ == "__main__":

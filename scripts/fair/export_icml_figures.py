@@ -22,17 +22,32 @@ OUT_DIR = ROOT / "paper" / "icml2027" / "figures"
 FONT = "Times New Roman, Liberation Serif, DejaVu Serif, Cambria Math, Georgia, serif"
 SANS = "Liberation Sans, DejaVu Sans, Arial, Segoe UI Symbol, Cambria Math, sans-serif"
 
-# Okabe-Ito colorblind-safe palette
-C_VERMILION = "#D55E00"  # SteadySlot-RWKV7
-C_BLUE = "#0072B2"       # SteadySlot-KDA
-C_GREEN = "#009E73"      # RWKV-7
-C_PURPLE = "#CC79A7"     # KDA-Hybrid
-C_GRAY = "#59606B"       # KDA
-C_AMBER = "#E69F00"      # GSA / salience ablation
-C_SKY = "#56B4E9"        # secondary accent
-C_CRIMSON = "#B91C1C"    # knockout / failure highlight
-C_VIOLET = "#7C3AED"     # v2 / 1.3B hybrid
-C_TEAL = "#0F766E"       # Mamba-3 / seed2
+# Global canonical model-color dictionary (Okabe-Ito colorblind-safe, ZERO cross-figure collision)
+COL_SS_PRIMARY = "#0072B2"  # SteadySlot / SteadySlot-Align-LC (recommended O(1))
+COL_SS_128K = "#0284C7"     # SteadySlot 128k (bright sky-blue dashed + hollow diamonds)
+COL_SS_NAIVE = "#0891B2"    # SteadySlot (naive 2B / w/o Align, cyan-teal)
+COL_SS_UNREG = "#60A5FA"    # SteadySlot (w/o Parseval ablation, light steel blue)
+COL_SS_OVR = "#D55E00"      # SteadySlot-Ovr (+Quad/Ovr variant, vermilion)
+COL_ALIGN_4K = "#E69F00"    # Align-4k (4k-only ablation, amber gold)
+COL_SIGMOID = "#009E73"     # KDA-Sigmoid-100B / 2B (pure O(1) strong ref, emerald)
+COL_HYB_100B = "#CC79A7"    # KDA-Hybrid-100B (O(T) teacher, rose-magenta)
+COL_HYB_2B = "#A855F7"      # KDA-Hybrid-2B (O(T) 2B control, orchid-purple)
+COL_HYB_LC = "#6D28D9"      # Hybrid-100B-LC (16k O(T) control, deep violet)
+COL_STREAM = "#B91C1C"      # StreamingLLM / StreamingLLM-FT / knockout highlight (crimson)
+COL_NEUTRAL = "#475569"     # GSA (3:1) / pure KDA / neutral baseline (slate gray)
+COL_VT_BAR = "#334155"      # RULER VT single-task hatched bar in Fig 2(b) (slate-navy)
+
+# Legacy aliases mapped cleanly to canonical palette
+C_VERMILION = COL_SS_OVR
+C_BLUE = COL_SS_PRIMARY
+C_GREEN = COL_SIGMOID
+C_PURPLE = COL_HYB_100B
+C_GRAY = "#59606B"
+C_AMBER = COL_ALIGN_4K
+C_SKY = "#56B4E9"
+C_CRIMSON = COL_STREAM
+C_VIOLET = COL_HYB_LC
+C_TEAL = "#0F766E"
 C_INK = "#111827"
 C_MUTED = "#4B5563"
 C_GRID = "#E5E7EB"
@@ -85,6 +100,8 @@ def txt(
     rotate: float | None = None,
     halo: bool = False,
 ) -> str:
+    if weight == "italic":
+        weight, style = "normal", "italic"
     rot = f' transform="rotate({rotate:.1f} {x:.1f} {y:.1f})"' if rotate is not None else ""
     hl = ' paint-order="stroke" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"' if halo else ""
     return (
@@ -104,11 +121,17 @@ def raw_txt(
     weight: str = "normal",
     style: str = "normal",
     font: str = SANS,
+    rotate: float | None = None,
+    halo: bool = False,
 ) -> str:
+    if weight == "italic":
+        weight, style = "normal", "italic"
+    rot = f' transform="rotate({rotate:.1f} {x:.1f} {y:.1f})"' if rotate is not None else ""
+    hl = ' paint-order="stroke" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"' if halo else ""
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" '
         f'text-anchor="{anchor}" fill="{fill}" font-weight="{weight}" '
-        f'font-style="{style}">{inner_xml}</text>'
+        f'font-style="{style}"{rot}{hl}>{inner_xml}</text>'
     )
 
 
@@ -141,141 +164,196 @@ def _rm(s: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# MAIN-BODY FIGURE 1: SteadySlot Architecture Schematic (ICML Oral Aesthetic)
+# MAIN-BODY FIGURE 1: Zero-Formula Conceptual State-Evolution Diagram (720x278 -> 1.0\textwidth, >=6.2pt)
 # ---------------------------------------------------------------------------
 def build_fig1_architecture() -> None:
-    W, H = 940, 336
-    C_STEEL = "#2B5C8F"
-    C_TEAL_A = "#2A8C7B"
-    C_ORANGE = "#D96B27"
+    W, H = 720, 278
+    C_STEEL = "#0072B2"
+    C_TEAL_A = "#0F766E"
+    C_ORANGE = "#D55E00"
     C_SLATE = "#475569"
     defs = (
-        '<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        '<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">'
         f'<path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="{C_SLATE}"/></marker>'
-        '<marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        '<marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">'
         f'<path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="{C_STEEL}"/></marker>'
-        '<marker id="arrO" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        '<marker id="arrO" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">'
         f'<path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="{C_ORANGE}"/></marker>'
+        '<marker id="arrT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">'
+        f'<path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="{C_TEAL_A}"/></marker>'
     )
     g: list[str] = []
 
     def box(x: float, y: float, w: float, h: float, fill: str, stroke: str, rx: float = 6, sw: float = 1.2, dash: str = "") -> None:
         da = f' stroke-dasharray="{dash}"' if dash else ""
-        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{da}/>')
+        g.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{da}/>')
 
-    def arrow(x1: float, y1: float, x2: float, y2: float, color: str = C_SLATE, sw: float = 1.3, marker: str = "arr") -> None:
-        g.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="{sw}" marker-end="url(#{marker})"/>')
+    def arrow(x1: float, y1: float, x2: float, y2: float, color: str = C_SLATE, sw: float = 1.4, marker: str = "arr") -> None:
+        g.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="{sw}" marker-end="url(#{marker})"/>')
 
-    g.append(txt(W / 2, 21, "SteadySlot: Strictly O(1) Prototype-Routed Competitive Slot Memory (3:1 Recurrent Stack)", 12.6, "middle", C_INK, "bold"))
+    def padlock(cx: float, cy: float, col: str = C_TEAL_A) -> None:
+        g.append(f'<path d="M {cx-3.0:.1f} {cy-1.0:.1f} L {cx-3.0:.1f} {cy-3.6:.1f} A 3.0 3.0 0 0 1 {cx+3.0:.1f} {cy-3.6:.1f} L {cx+3.0:.1f} {cy-1.0:.1f}" fill="none" stroke="{col}" stroke-width="1.3"/>')
+        g.append(f'<rect x="{cx-4.2:.1f}" y="{cy-1.2:.1f}" width="8.4" height="6.2" rx="1.4" fill="{col}"/>')
+        g.append(f'<circle cx="{cx:.1f}" cy="{cy+1.9:.1f}" r="1.1" fill="#FFFFFF"/>')
 
-    # ---- Panel (a): 3:1 Stack ----
-    box(16, 36, 166, 286, "#F8FAFC", "#CBD5E1", rx=8, sw=1.1)
-    g.append(txt(99, 55, "(a) 3:1 O(1) Stack", 11.2, "middle", C_INK, "bold"))
-    g.append(txt(99, 70, "Every 4th layer replaces Attn", 8.0, "middle", C_MUTED, font=SANS))
+    # ---- Panel (a): 3:1 Hybrid-Free O(1) Stack (x=6..150, w=144) ----
+    box(6, 6, 144, 266, "#F8FAFC", "#CBD5E1", rx=7, sw=1.1)
+    g.append(txt(78, 24, "(a) 3:1 O(1) Stack", 11.4, "middle", C_INK, "bold", font=FONT))
+    g.append(txt(78, 38, "Replaces every 4th Attn", 9.0, "middle", C_MUTED, font=SANS))
 
     layers = [
-        (246, "Layer 4l+0: KDA / RWKV-7", "#FFFFFF", "#94A3B8", C_INK, False),
-        (202, "Layer 4l+1: KDA / RWKV-7", "#FFFFFF", "#94A3B8", C_INK, False),
-        (158, "Layer 4l+2: KDA / RWKV-7", "#FFFFFF", "#94A3B8", C_INK, False),
-        (104, "Layer 4l+3: SteadySlot", "#FFF4EC", C_ORANGE, "#9A3412", True),
+        (194, "4&#x2113;+0: KDA / RWKV-7", "#FFFFFF", "#94A3B8", C_INK, False),
+        (154, "4&#x2113;+1: KDA / RWKV-7", "#FFFFFF", "#94A3B8", C_INK, False),
+        (114, "4&#x2113;+2: KDA / RWKV-7", "#FFFFFF", "#94A3B8", C_INK, False),
+        (64, "4&#x2113;+3: SteadySlot", "#FFF4EC", C_ORANGE, "#9A3412", True),
     ]
     for y, lbl, fl, st, tc, is_ss in layers:
-        lh = 38 if is_ss else 32
-        box(30, y, 138, lh, fl, st, rx=5, sw=1.6 if is_ss else 1.0)
-        g.append(txt(99, y + lh / 2 + 3.5, lbl, 8.4, "middle", tc, "bold" if is_ss else "normal", font=SANS))
-    for y_from, y_to in [(246, 236), (202, 192), (158, 144)]:
-        arrow(99, y_from, 99, y_to, "#64748B", 1.2)
-    g.append(txt(99, 91, "Zero O(T) KV-cache", 8.2, "middle", C_TEAL_A, "bold", font=SANS))
-    box(30, 290, 138, 22, "#EEF4FA", "#B6CCE2", rx=4, sw=0.9)
-    g.append(txt(99, 304, "O(1) ring cache · 38.8 MB", 7.8, "middle", C_STEEL, "bold", font=SANS))
+        lh = 36 if is_ss else 28
+        box(16, y, 124, lh, fl, st, rx=5, sw=1.7 if is_ss else 1.0)
+        g.append(raw_txt(78, y + lh / 2 + 3.6, lbl, 9.6 if is_ss else 9.0, "middle", tc, "bold" if is_ss else "normal", font=SANS))
+    for yf, yt in [(194, 184), (154, 144), (114, 102)]:
+        arrow(78, yf, 78, yt, "#64748B", 1.2)
+    g.append(txt(78, 55, "Zero O(T) KV anywhere", 9.0, "middle", C_TEAL_A, "bold", font=SANS))
 
-    # Zoom connectors from SteadySlot layer to detail container
-    g.append(f'<line x1="168" y1="104" x2="202" y2="38" stroke="{C_ORANGE}" stroke-width="1.1" stroke-dasharray="4,3"/>')
-    g.append(f'<line x1="168" y1="142" x2="202" y2="320" stroke="{C_ORANGE}" stroke-width="1.1" stroke-dasharray="4,3"/>')
+    box(16, 232, 124, 30, "#EEF5FA", "#9CC1DF", rx=4.5, sw=1.0)
+    g.append(txt(78, 245, "O(1) Ring Cache", 9.3, "middle", C_STEEL, "bold", font=SANS))
+    g.append(txt(78, 257, "38.8 MB/seq · 83.6×", 8.8, "middle", C_MUTED, font=SANS))
 
-    # Main SteadySlot layer container
-    box(202, 36, 722, 286, "#FCFCFD", C_ORANGE, rx=9, sw=1.2, dash="5,3")
+    # Smooth zoom connectors from Layer 4l+3 to expanded Panels (b)+(c)
+    g.append(f'<line x1="140" y1="66" x2="162" y2="10" stroke="{C_ORANGE}" stroke-width="1.15" stroke-dasharray="4,3"/>')
+    g.append(f'<line x1="140" y1="98" x2="162" y2="268" stroke="{C_ORANGE}" stroke-width="1.15" stroke-dasharray="4,3"/>')
 
-    # Input projection card
-    box(216, 102, 108, 134, "#FFFFFF", "#64748B", rx=6, sw=1.1)
-    g.append(raw_txt(270, 121, f'Chunk {_it("x")}{_sub("c")}', 10.6, "middle", C_INK, "bold", font=FONT))
-    g.append(txt(270, 136, "C = 128 tokens", 7.9, "middle", C_MUTED, font=SANS))
-    g.append(raw_txt(270, 157, f'{_it("q")} = RMSNorm({_it("W")}{_sub("q")}{_it("x")})', 8.1, "middle", C_INK, font=FONT))
-    g.append(raw_txt(270, 176, f'{_it("k")} = RMSNorm({_it("W")}{_sub("k")}{_it("x")})', 8.1, "middle", C_INK, font=FONT))
-    g.append(raw_txt(270, 195, f'{_it("v")} = {_it("W")}{_sub("v")}{_it("x")}', 8.1, "middle", C_INK, font=FONT))
-    g.append(raw_txt(270, 215, f'{_it("w")} = &#x03C3;({_it("W")}{_sub("w")}{_it("x")} + {_it("b")}{_sub("w")})', 8.3, "middle", C_STEEL, "bold", font=FONT))
+    # Outer orange frame enclosing SteadySlot layer (Panels b + c)
+    box(162, 6, 552, 266, "#FCFCFD", C_ORANGE, rx=8, sw=1.2, dash="5,3")
 
-    # ---- Panel (b): Prototype-Routed Competitive Write ----
-    box(348, 48, 256, 114, "#F3F8FC", C_STEEL, rx=7, sw=1.3)
-    g.append(txt(476, 66, "(b) Prototype-Routed Competitive Write", 10.3, "middle", C_STEEL, "bold"))
-    # Mini orthogonal prototype bank visual strip (M x d)
-    for si in range(6):
-        sx = 360 + si * 7.5
-        shade = "#2B5C8F" if si in (1, 4) else "#93B5D6"
-        g.append(f'<rect x="{sx:.1f}" y="75" width="5.5" height="14" rx="1.2" fill="{shade}"/>')
-    g.append(raw_txt(412, 85, f'Static prototypes {_it("A")} &#x2208; &#x211D;{_sup("H×M×d")} (+ Parseval)', 8.2, "start", C_INK, "bold", font=FONT))
-    g.append(raw_txt(476, 104, f'{_it("P")}{_sub("m,i")} = softmax{_sub("m")}( &#x03C4; &#x27E8;&#x00C2;{_sub("m")}, k&#x0302;{_sub("i")}&#x27E9; ),   {_it("u")}{_sub("m,i")} = {_it("w")}{_sub("i")}{_it("P")}{_sub("m,i")}', 8.7, "middle", C_STEEL, "bold", font=FONT))
-    g.append(raw_txt(476, 123, f'{_it("U")}{_sub("c,m")} = &#x03A3;{_sub("i")} {_it("u")}{_sub("m,i")} ,   {_it("a")}{_sub("c,m")} = exp(&#x2212;&#x03B1;{_sub("h")}{_it("U")}{_sub("c,m")}) &#x2208; (0,1]', 8.5, "middle", C_INK, font=FONT))
-    g.append(raw_txt(476, 141, f'Filler: {_it("w")}{_sub("i")}&#x2192;0 &#x21D2; {_it("a")}{_sub("c")}&#x2192;1 (freeze)  ·  &#x03C6;({_it("x")}) = &#x2212;expm1(&#x2212;{_it("x")})/{_it("x")}', 8.0, "middle", C_TEAL_A, "bold", font=FONT))
+    # ---- Panel (b): Prototype-Routed Competitive State Evolution (x=170..526, w=356) ----
+    box(170, 14, 356, 250, "#FFFFFF", "#CBD5E1", rx=6, sw=1.0)
+    g.append(txt(348, 30, "(b) Prototype-Routed Competitive State Evolution", 11.4, "middle", C_STEEL, "bold", font=FONT))
 
-    # ---- Panel (c): Non-Expansive Parallel Prefix Scan ----
-    box(348, 188, 256, 108, "#F2FAF8", C_TEAL_A, rx=7, sw=1.3)
-    g.append(txt(476, 206, "(c) Non-Expansive Parallel Prefix Scan", 10.3, "middle", "#1D6B5D", "bold"))
-    g.append(raw_txt(476, 224, f'{_it("S")}{_sub("c")} = {_it("a")}{_sub("c")} &#x2299; {_it("S")}{_sub("c−1")} + {_it("b")}{_sub("c")} ,   {_it("S")} = ({_it("K")}, {_it("V")}, {_it("p")})', 8.9, "middle", C_INK, "bold", font=FONT))
-    xs = [386, 422, 458, 494, 530, 566]
-    for xi in xs:
-        g.append(f'<circle cx="{xi}" cy="246" r="4.0" fill="{C_TEAL_A}"/>')
-        g.append(f'<circle cx="{xi}" cy="267" r="4.0" fill="#1D6B5D"/>')
-    for i in range(len(xs) - 1):
-        g.append(f'<line x1="{xs[i]}" y1="246" x2="{xs[i+1]}" y2="267" stroke="{C_TEAL_A}" stroke-width="1.0" stroke-opacity="0.72"/>')
-    for i in range(len(xs) - 2):
-        g.append(f'<line x1="{xs[i]}" y1="246" x2="{xs[i+2]}" y2="267" stroke="#1D6B5D" stroke-width="0.95" stroke-opacity="0.55"/>')
-    g.append(raw_txt(476, 286, f'&#x2308;log{_sub("2")} {_it("N")}&#x2309; parallel steps  ·  fixed-input &#x03C1; &#x2264; 1', 8.0, "middle", "#1D6B5D", "bold", font=FONT))
+    # Three timeline stage pills across the top of Panel (b)
+    stages = [
+        (180, 102, "Init: A=v₀, B=u₀", "salience w ↑ (Eq. 1)", "#EFF6FF", C_STEEL, C_STEEL),
+        (298, 102, "32k Filler Tokens", "w→0 ⇒ a→1 (Eq. 3)", "#F0FDFA", C_TEAL_A, C_TEAL_A),
+        (416, 102, "Rev: Update A→v₁", "salience w ↑ (Eq. 1)", "#FFF7ED", C_ORANGE, "#9A3412"),
+    ]
+    for sx, sw, t1, t2, fl, st, tc in stages:
+        box(sx, 39, sw, 30, fl, st, rx=4.5, sw=1.15)
+        g.append(txt(sx + sw / 2, 52, t1, 9.2, "middle", tc, "bold", font=SANS))
+        g.append(txt(sx + sw / 2, 64, t2, 8.6, "middle", C_MUTED, font=SANS))
+        arrow(sx + sw / 2, 69, sx + sw / 2, 82, st, 1.3, "arrB" if st == C_STEEL else ("arrT" if st == C_TEAL_A else "arrO"))
+    arrow(282, 54, 296, 54, C_SLATE, 1.2)
+    arrow(400, 54, 414, 54, C_SLATE, 1.2)
 
-    # Orthogonal connectors between input, (b), and (c)
-    g.append(f'<path d="M 324 148 L 336 148 L 336 105 L 346 105" fill="none" stroke="{C_STEEL}" stroke-width="1.3" marker-end="url(#arrB)"/>')
-    arrow(476, 162, 476, 186, C_SLATE, 1.3, "arr")
-    g.append(raw_txt(484, 178, f'Decoupled from {_it("K")}{_sub("c−1")} (no feedback)', 7.6, "start", C_SLATE, "italic", font=FONT))
+    # Three persistent slot-bank state snapshots (showing M=64 slots evolving across 32k tokens!)
+    banks = [
+        (180, [
+            (f'Slot {_it("m")}{_sub("A")}: A : v{_sub("0")}', "#DBEAFE", C_STEEL, C_STEEL, False),
+            (f'Slot {_it("m")}{_sub("B")}: B : u{_sub("0")}', "#CCFBF1", C_TEAL_A, "#115E59", False),
+            (f'Slot {_it("m")}{_sub("·")}: empty', "#F1F5F9", "#94A3B8", "#64748B", False),
+        ]),
+        (298, [
+            (f'Slot {_it("m")}{_sub("A")}: A : v{_sub("0")}', "#DBEAFE", C_STEEL, C_STEEL, True),
+            (f'Slot {_it("m")}{_sub("B")}: B : u{_sub("0")}', "#CCFBF1", C_TEAL_A, "#115E59", True),
+            (f'Slot {_it("m")}{_sub("·")}: empty', "#F1F5F9", "#94A3B8", "#64748B", False),
+        ]),
+        (416, [
+            (f'Slot {_it("m")}{_sub("A")}: A : v{_sub("1")}', "#FFEDD5", C_ORANGE, "#9A3412", False),
+            (f'Slot {_it("m")}{_sub("B")}: B : u{_sub("0")}', "#CCFBF1", C_TEAL_A, "#115E59", True),
+            (f'Slot {_it("m")}{_sub("·")}: empty', "#F1F5F9", "#94A3B8", "#64748B", False),
+        ]),
+    ]
+    for bx, slots in banks:
+        box(bx, 84, 102, 70, "#F8FAFC", "#CBD5E1", rx=5, sw=0.95)
+        for idx_s, (slbl, sfl, sst, stc, locked) in enumerate(slots):
+            sy = 89 + idx_s * 21
+            box(bx + 5, sy, 92, 18, sfl, sst, rx=3, sw=1.15 if idx_s < 2 else 0.8)
+            g.append(raw_txt(bx + 9.5, sy + 12.2, slbl, 8.9, "start", stc, "bold" if idx_s < 2 else "normal", font=SANS))
+            if locked:
+                padlock(bx + 89, sy + 9.2, sst)
+    # Bold state-transfer arrows between the 3 slot banks
+    arrow(282, 119, 296, 119, C_TEAL_A, 1.7, "arrT")
+    arrow(400, 119, 414, 119, C_ORANGE, 1.7, "arrO")
 
-    # ---- Panel (d): Unified Softmax Readout ----
-    box(636, 48, 274, 248, "#FFFFFF", C_ORANGE, rx=7, sw=1.3)
-    g.append(txt(773, 66, "(d) Unified Softmax Readout", 10.5, "middle", "#9A3412", "bold"))
-    g.append(txt(773, 81, "Joint attention over persistent slots & local KV", 8.0, "middle", C_MUTED, font=SANS))
+    # Three crisp visual mechanism captions right below the 3 slot banks (with mini icons!)
+    # 1. Mini orthogonal axes icon + Parseval label
+    ox, oy = 186, 169
+    g.append(f'<line x1="{ox}" y1="{oy}" x2="{ox+11}" y2="{oy}" stroke="{C_STEEL}" stroke-width="1.3"/>')
+    g.append(f'<line x1="{ox}" y1="{oy}" x2="{ox}" y2="{oy-10}" stroke="{C_TEAL_A}" stroke-width="1.3"/>')
+    g.append(f'<rect x="{ox}" y="{oy-3.5}" width="3.5" height="3.5" fill="none" stroke="{C_SLATE}" stroke-width="0.7"/>')
+    g.append(txt(202, 168, "Parseval Orth. (Eq. 2)", 8.7, "start", C_STEEL, "bold", font=SANS))
+    # 2. Mini padlock + Zero Decay
+    padlock(305, 166, C_TEAL_A)
+    g.append(txt(314, 168, "Zero Time Decay", 8.7, "start", C_TEAL_A, "bold", font=SANS))
+    # 3. Targeted Overwrite
+    g.append(txt(467, 168, "Targeted Ovr · B Intact", 8.7, "middle", "#9A3412", "bold", font=SANS))
 
-    # Three compact tensor-memory blocks side-by-side
-    box(648, 92, 88, 52, "#FFF4EC", C_ORANGE, rx=4, sw=1.2)
-    g.append(raw_txt(692, 107, f'{_it("M")} = 64 Slots ({_it("S")}{_sub("c−2")})', 8.0, "middle", "#9A3412", "bold", font=FONT))
-    g.append(txt(692, 121, "0 distance decay", 7.3, "middle", C_TEAL_A, "bold", font=SANS))
-    g.append(raw_txt(692, 135, f'+(1&#x2212;{_it("p")}){_it("b")}{_sub("empty")}', 7.4, "middle", C_MUTED, font=FONT))
+    # Divider line inside Panel (b) separating state story from parallel scan insight
+    g.append('<line x1="180" y1="179" x2="518" y2="179" stroke="#E2E8F0" stroke-width="1.0"/>')
 
-    box(740, 92, 74, 52, "#F1F5F9", "#64748B", rx=4, sw=1.0)
-    g.append(raw_txt(777, 107, f'Prev {_it("C")}=128', 8.0, "middle", C_INK, "bold", font=FONT))
-    g.append(txt(777, 121, "exact KV", 7.3, "middle", C_MUTED, font=SANS))
-    g.append(raw_txt(777, 135, f'&#x2212;{_it("s")}{_sub("h")} log(1+&#x0394;)', 7.3, "middle", C_STEEL, font=FONT))
+    # Bottom section of Panel (b): Why Static Prototypes? + Hillis-Steele Butterfly
+    box(178, 185, 340, 72, "#F2FAF8", C_TEAL_A, rx=5.5, sw=1.1)
+    g.append(txt(186, 199, "Why Static Prototypes? Parallel Prefix Scan (Eq. 1 & 3)", 9.6, "start", "#115E59", "bold", font=FONT))
+    g.append(raw_txt(186, 216, f'<tspan font-weight="bold">&#x00D7;</tspan> Dynamic keys: {_it("S")}{_sub("c−1")} feedback &#x2192; gradient spikes', 9.0, "start", COL_STREAM, font=SANS))
+    g.append(raw_txt(186, 232, f'&#x2713; Static anchors {_it("A")}: diagonal scan · &#x03C1; &#x2264; 1', 9.1, "start", "#115E59", "bold", font=SANS))
+    g.append(raw_txt(186, 247, f'&#x2308;log{_sub("2")} {_it("N")}&#x2309; parallel steps (5 at 4k) · convex update', 8.8, "start", C_MUTED, font=SANS))
 
-    box(818, 92, 80, 52, "#E2E8F0", "#475569", rx=4, sw=1.0)
-    g.append(raw_txt(858, 107, f'Cur {_it("C")}=128', 8.0, "middle", C_INK, "bold", font=FONT))
-    g.append(txt(858, 121, "causal mask", 7.3, "middle", C_MUTED, font=SANS))
-    g.append(raw_txt(858, 135, f'&#x2212;{_it("s")}{_sub("h")} log(1+&#x0394;)', 7.3, "middle", C_STEEL, font=FONT))
+    # Compact 5-node Hillis-Steele butterfly topology with vertical carry edges (no floating dots!)
+    bxs = [420, 441, 462, 483, 504]
+    for xi in bxs:
+        g.append(f'<line x1="{xi}" y1="212" x2="{xi}" y2="239" stroke="#94A3B8" stroke-width="0.85" stroke-dasharray="2,1.5"/>')
+    for i in range(len(bxs) - 1):
+        g.append(f'<line x1="{bxs[i]}" y1="212" x2="{bxs[i+1]}" y2="239" stroke="{C_TEAL_A}" stroke-width="1.05" stroke-opacity="0.78"/>')
+    for i in range(len(bxs) - 2):
+        g.append(f'<line x1="{bxs[i]}" y1="212" x2="{bxs[i+2]}" y2="239" stroke="#115E59" stroke-width="0.95" stroke-opacity="0.58"/>')
+    for xi in bxs:
+        g.append(f'<circle cx="{xi}" cy="212" r="3.4" fill="{C_TEAL_A}"/>')
+        g.append(f'<circle cx="{xi}" cy="239" r="3.4" fill="#115E59"/>')
+    g.append(txt(462, 253, "Parallel Scan", 8.5, "middle", "#115E59", "bold", font=SANS))
 
-    arrow(773, 144, 773, 155, C_ORANGE, 1.2, "arrO")
-    box(656, 157, 234, 21, "#F8FAFC", "#CBD5E1", rx=4, sw=0.9)
-    g.append(raw_txt(773, 171, f'K&#x0303;{_sub("slot")} &#x2190; RMSNorm({_it("K")}{_sub("c−2")})  (outside recurrence)', 8.0, "middle", C_INK, font=FONT))
-    arrow(773, 178, 773, 189, C_ORANGE, 1.2, "arrO")
+    # ---- Panel (c): Unified Slot-Local Readout (x=534..708, w=174) ----
+    box(534, 14, 174, 250, "#FFFFFF", C_ORANGE, rx=6, sw=1.2)
+    g.append(txt(621, 30, "(c) Unified Readout (Eq. 4)", 11.2, "middle", "#9A3412", "bold", font=FONT))
 
-    box(656, 191, 234, 34, "#FEF6EB", C_ORANGE, rx=5, sw=1.1)
-    g.append(raw_txt(773, 212, f'{_it("o")}{_sub("c")} = softmax({_it("r")}{_sub("h")} {_it("q")}{_sub("c")} {_it("K")}{_sub("all")}{_sup("T")} + {_it("B")}{_sub("slot,loc")}) {_it("V")}{_sub("all")}', 8.7, "middle", "#7C2D12", "bold", font=FONT))
+    # Query pill
+    box(564, 41, 114, 24, "#F8FAFC", "#64748B", rx=4.5, sw=1.0)
+    g.append(raw_txt(621, 56, f'Query {_it("q")}{_sub("c")} (chunk {_it("c")})', 9.4, "middle", C_INK, "bold", font=FONT))
+    arrow(621, 65, 621, 79, C_ORANGE, 1.3, "arrO")
 
-    arrow(773, 225, 773, 236, C_SLATE, 1.2, "arr")
-    box(656, 238, 234, 29, "#F1F5F9", "#475569", rx=5, sw=1.1)
-    g.append(raw_txt(773, 256, f'{_it("y")}{_sub("c")} = {_it("W")}{_sub("o")}({_it("o")}{_sub("c")} &#x2299; &#x03C3;({_it("W")}{_sub("g")}{_it("x")}{_sub("c")}))', 8.7, "middle", C_INK, "bold", font=FONT))
+    # Single Softmax Competition container with generous padding inside M=64 Slots pill
+    box(541, 81, 160, 88, "#FFF7ED", C_ORANGE, rx=5.5, sw=1.15)
+    g.append(txt(621, 94, "Single Softmax Competition", 9.3, "middle", "#9A3412", "bold", font=SANS))
 
-    g.append(txt(773, 285, "Fused Triton decode · O(1) pre-allocated ring cache", 7.6, "middle", C_MUTED, font=SANS))
+    box(546, 101, 64, 61, "#EFF6FF", C_STEEL, rx=3.5, sw=1.15)
+    g.append(raw_txt(578, 115, f'{_it("M")}=64 Slots', 8.8, "middle", C_STEEL, "bold", font=SANS))
+    g.append(raw_txt(578, 129, f'({_it("S")}{_sub("c−2")})', 9.1, "middle", C_INK, "bold", font=FONT))
+    g.append(txt(578, 143, "0 decay", 8.6, "middle", C_TEAL_A, "bold", font=SANS))
+    g.append(txt(578, 155, "RMSNorm", 8.0, "middle", C_MUTED, font=SANS))
 
-    # Clean orthogonal connectors into Panel (d)
-    g.append(f'<path d="M 604 242 L 620 242 L 620 118 L 634 118" fill="none" stroke="{C_ORANGE}" stroke-width="1.4" marker-end="url(#arrO)"/>')
-    g.append(f'<path d="M 324 196 L 336 196 L 336 306 L 624 306 L 624 132 L 634 132" fill="none" stroke="#64748B" stroke-width="1.15" stroke-dasharray="3,2" marker-end="url(#arr)"/>')
-    g.append(raw_txt(480, 317, f'Local KV bypass: {_it("q")}{_sub("c")}, [prev | cur] KV', 7.8, "middle", C_SLATE, font=FONT))
+    box(613, 101, 41, 61, "#F1F5F9", "#64748B", rx=3.5, sw=0.95)
+    g.append(txt(633.5, 115, "Prev", 8.8, "middle", C_INK, "bold", font=SANS))
+    g.append(txt(633.5, 129, "C=128", 8.4, "middle", C_INK, font=SANS))
+    g.append(txt(633.5, 143, "exact", 8.2, "middle", C_MUTED, font=SANS))
+    g.append(txt(633.5, 155, "KV", 8.2, "middle", C_MUTED, font=SANS))
+
+    box(657, 101, 39, 61, "#E2E8F0", "#475569", rx=3.5, sw=0.95)
+    g.append(txt(676.5, 115, "Cur", 8.8, "middle", C_INK, "bold", font=SANS))
+    g.append(txt(676.5, 129, "C=128", 8.4, "middle", C_INK, font=SANS))
+    g.append(txt(676.5, 143, "causal", 8.2, "middle", C_MUTED, font=SANS))
+    g.append(txt(676.5, 155, "KV", 8.2, "middle", C_MUTED, font=SANS))
+
+    # Crisp arrow straight from Softmax Competition down to Gated Output, with side note clearly styled as annotation
+    arrow(621, 169, 621, 198, C_ORANGE, 1.4, "arrO")
+    box(548, 173, 146, 17, "#F8FAFC", "#CBD5E1", rx=3.5, sw=0.85, dash="3,2")
+    g.append(raw_txt(621, 184.5, f'{_it("S")}{_sub("c−2")} avoids chunk {_it("c")}−1 double-count', 8.0, "middle", C_MUTED, style="italic", font=SANS))
+
+    # Gated Output + Fused Triton badge
+    box(548, 200, 146, 52, "#EEF5FA", C_STEEL, rx=5, sw=1.15)
+    g.append(raw_txt(621, 220, f'Gated Output {_it("y")}{_sub("c")}', 10.0, "middle", C_STEEL, "bold", font=FONT))
+    g.append(txt(621, 236, "Fused Triton Decode", 8.8, "middle", C_INK, "bold", font=SANS))
+    g.append(txt(621, 247, "2C=256 local · 0 host sync", 8.0, "middle", C_MUTED, font=SANS))
+
+    # Connector from Panel (b) final slot bank directly to Panel (c) M=64 slots
+    arrow(518, 119, 545, 119, C_STEEL, 1.7, "arrB")
 
     save_svg("fig1_architecture.svg", W, H, g, defs)
 
@@ -295,7 +373,7 @@ def build_fig_delayed_and_s_calib() -> None:
 
     # Panel A: M-rung E1-Delayed ALL out-of-window (G1 >= 512, 480 worlds, M-deladapt-v2, seed 3407 + seed 4242)
     px1, py1, pw1, ph1 = 56, 48, 396, 218
-    g.append(txt(px1 + pw1 / 2, 24, "(a) M-Rung E1-Delayed All Out-of-Window (G₁≥512 > 2C)", 11.1, "middle", C_INK, "bold"))
+    g.append(txt(px1 + pw1 / 2, 24, "(a) 314M E1-Delayed All Out-of-Window (G₁≥512 > 2C)", 11.1, "middle", C_INK, "bold"))
     m_models = [
         ("SS-RWKV7\n(s3407)", "steadyslot-rwkv7", dlge, True),
         ("RWKV-7\n(s3407)", "rwkv7", dlge, False),
@@ -361,24 +439,24 @@ def build_fig_delayed_and_s_calib() -> None:
 
     # Panel B: Calibrated 3-seed S-rung (horizontal bars: gap=1k-3k solid + gap=0 diamond marker)
     px2, py2, pw2, ph2 = 594, 48, 302, 224
-    g.append(txt(px2 + pw2 / 2 - 20, 24, "(b) Calibrated 3-Seed S-Rung (132M/5B, 1k–3k Joint %)", 11.1, "middle", C_INK, "bold"))
+    g.append(txt(px2 + pw2 / 2 - 20, 24, "(b) Calibrated 3-Seed 132M Screening (1k–3k Joint %)", 11.1, "middle", C_INK, "bold"))
     s_bars = [
-        ("SteadySlot-RWKV7 (Ours)", "steadyslot-v3-orth-rwkv7", C_VERMILION),
-        ("SS-RWKV7 (w/o Par.)", "steadyslot-rwkv7", "#EA580C"),
-        ("SS-Ovr-RWKV7", "steadyslot-v4-rwkv7", "#B45309"),
-        ("SS-RWKV7 (s4242)", "steadyslot-rwkv7-s4242", "#F97316"),
-        ("No-Salience (w=0.5)", "abl-no-salience", C_AMBER),
-        ("RWKV-7 (Pure)", "rwkv7", C_GREEN),
-        ("SS-KDA (s4242)", "steadyslot-kda-s4242", C_TEAL),
-        ("GSA-RWKV7 (3:1)", "gsa-rwkv7", C_CRIMSON),
-        ("SS-KDA (w/o Par.)", "steadyslot-kda", C_BLUE),
-        ("Mamba-3 (ICLR'26)", "mamba3", "#0284C7"),
-        ("SS-Ovr-KDA", "steadyslot-v4-kda", "#1D4ED8"),
+        ("SteadySlot-RWKV7 (Ours)", "steadyslot-v3-orth-rwkv7", COL_SS_PRIMARY),
+        ("SS-RWKV7 (w/o Par.)", "steadyslot-rwkv7", COL_SS_UNREG),
+        ("SS-Ovr-RWKV7", "steadyslot-v4-rwkv7", COL_SS_OVR),
+        ("SS-RWKV7 (s4242)", "steadyslot-rwkv7-s4242", "#0284C7"),
+        ("No-Salience (w=0.5)", "abl-no-salience", COL_ALIGN_4K),
+        ("RWKV-7 (Pure)", "rwkv7", COL_SIGMOID),
+        ("SS-KDA (s4242)", "steadyslot-kda-s4242", COL_SS_NAIVE),
+        ("GSA-RWKV7 (3:1)", "gsa-rwkv7", COL_STREAM),
+        ("SS-KDA (w/o Par.)", "steadyslot-kda", "#38BDF8"),
+        ("Mamba-3 (ICLR'26)", "mamba3", "#0F766E"),
+        ("SS-Ovr-KDA", "steadyslot-v4-kda", "#B45309"),
         ("SteadySlot-KDA (Ours)", "steadyslot-v3-orth-kda", "#0369A1"),
-        ("M=0 (2C SWA)", "abl-m0-swa", "#9CA3AF"),
-        ("KDA-Hybrid (O(T))", "kda-hybrid", C_PURPLE),
-        ("KDA (Pure)", "kda", C_GRAY),
-        ("GDN-2 (2026)", "gdn2", C_SKY),
+        ("M=0 (2C SWA)", "abl-m0-swa", "#64748B"),
+        ("KDA-Hybrid (O(T))", "kda-hybrid", COL_HYB_100B),
+        ("KDA (Pure)", "kda", COL_NEUTRAL),
+        ("GDN-2 (2026)", "gdn2", "#4338CA"),
     ]
     s_bars = [(l, k, c) for l, k, c in s_bars if k in scal]
     s_bars.sort(key=lambda item: scal[item[1]]["joint"]["mean"], reverse=True)
@@ -428,37 +506,101 @@ def build_fig_delayed_and_s_calib() -> None:
 
 
 # ---------------------------------------------------------------------------
-# MAIN-BODY FIGURE 3: Physically Resident Cache + Equal-Length Causal Knockout
+# MAIN-BODY FIGURE 4 (Single-Column): Equal-Length Causal Slot Knockout (Section 6)
 # ---------------------------------------------------------------------------
-def build_fig_resident_and_causal() -> None:
+def build_fig_causal_knockout() -> None:
+    p2_specs = [
+        ("1.36B\nSS-Ovr\nDelAd.", FAIR / "diag/probe_v2/B13-deladapt-v2-steadyslot-v4-kda.json"),
+        ("1.36B\nSS-Ovr\nLoRA", FAIR / "diag/probe_v2/B13-steadyslot-v4-kda-s0.json"),
+        ("1.36B\nSteadySlot\nLoRA", FAIR / "diag/probe_v2/B13-steadyslot-kda-s0.json"),
+        ("314M\nSS-KDA\nFull-FT", FAIR / "diag/probe_v2/M-fullft-steadyslot-kda-s0.json"),
+        ("314M\nSS-RW7\nFull-FT", FAIR / "diag/probe_v2/M-fullft-steadyslot-rwkv7-s0.json"),
+        ("314M\nSS-RW7\nLoRA", FAIR / "diag/probe_v2/M-lora-steadyslot-rwkv7-s0.json"),
+    ]
+    p2_specs = [(l, p) for l, p in p2_specs if p.exists()]
+    if not p2_specs:
+        return
+
+    W, H = 360, 196
+    g: list[str] = []
+    px, py, pw, ph = 44, 18, 308, 118
+    ymax = 109.0
+    my = lambda v: py + ph - min(max(v, 0.0), ymax) / ymax * ph
+
+    for yv in [0, 25, 50, 75, 100]:
+        yy = my(yv)
+        g.append(f'<line x1="{px}" y1="{yy:.1f}" x2="{px+pw}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="0.9"/>')
+        g.append(txt(px - 5, yy + 3.2, f"{yv}%", 9.4, "end", C_MUTED, font=SANS))
+
+    gw = pw / len(p2_specs)
+    bw = 11.5
+    for i, (lbl, path) in enumerate(p2_specs):
+        d = load_json(path)["equal_length_causal_knockout"]
+        b0 = d["baseline"]["valid_B_acc"]
+        bt4 = d["mask_target_top4"]["valid_B_acc"]
+        ball = d["mask_all_slots"]["valid_B_acc"]
+        cx = px + (i + 0.5) * gw
+        for bx, val, col in [
+            (cx - 1.5 * bw - 1.5, b0, COL_SS_PRIMARY),
+            (cx - 0.5 * bw, bt4, COL_ALIGN_4K),
+            (cx + 0.5 * bw + 1.5, ball, COL_STREAM),
+        ]:
+            bh_v = max(1.6, py + ph - my(val))
+            y_v = py + ph - bh_v
+            g.append(f'<rect x="{bx:.1f}" y="{y_v:.1f}" width="{bw:.1f}" height="{bh_v:.1f}" fill="{col}" rx="1.5"/>')
+        diff = ball - b0
+        diff_str = f"−{abs(diff):.0f} pp" if diff < 0 else f"+{diff:.0f} pp"
+        top_v = max(b0, bt4, ball)
+        g.append(txt(cx, my(top_v) - 5.0, diff_str, 9.2, "middle", COL_STREAM if diff < -20 else COL_SIGMOID, "bold", font=SANS, halo=True))
+        ls = lbl.split("\n")
+        g.append(txt(cx, py + ph + 11.0, ls[0], 8.6, "middle", C_INK, "bold", font=SANS))
+        g.append(txt(cx, py + ph + 20.0, ls[1], 8.3, "middle", C_INK, font=SANS))
+        g.append(txt(cx, py + ph + 28.5, ls[2], 7.8, "middle", C_MUTED, font=SANS))
+
+    g.append(f'<line x1="{px}" y1="{py}" x2="{px}" y2="{py+ph}" stroke="{C_INK}" stroke-width="1.15"/>')
+    g.append(f'<line x1="{px}" y1="{py+ph}" x2="{px+pw}" y2="{py+ph}" stroke="{C_INK}" stroke-width="1.15"/>')
+    g.append(raw_txt(12, py + ph / 2, f'Non-target retention {_it("B")}{_sub("ret")} (%)', 10.0, "middle", C_INK, font=SANS, rotate=-90))
+
+    ly = 186
+    for lx, col, lb in [
+        (20, COL_SS_PRIMARY, "Baseline (all slots)"),
+        (134, COL_ALIGN_4K, "Mask top-4"),
+        (216, COL_STREAM, "Mask all 64 slots"),
+    ]:
+        g.append(f'<rect x="{lx}" y="{ly-8.5}" width="9.5" height="8.5" fill="{col}" rx="1.5"/>')
+        g.append(txt(lx + 13, ly - 0.5, lb, 9.2, "start", C_INK, font=SANS))
+
+    save_svg("fig_causal_knockout.svg", W, H, g)
+
+
+# ---------------------------------------------------------------------------
+# APPENDIX FIGURE: Physically Resident Cache Scaling (8k*–64k, FP32 log MB)
+# ---------------------------------------------------------------------------
+def build_fig_resident_cache() -> None:
     se = load_json(FAIR / "eval" / "efficiency" / "S-resident" / "efficiency.json")
     me = load_json(FAIR / "eval" / "efficiency" / "M-resident" / "efficiency.json")
     be = load_json(FAIR / "eval" / "efficiency" / "B13-resident" / "efficiency.json")
 
-    W, H = 920, 338
+    W, H = 560, 272
     g: list[str] = []
-
-    # Panel A: Physically Resident Storage (8191 -> 65536, log MB)
-    px1, py1, pw1, ph1 = 58, 48, 380, 218
+    # Reserve clean curve-free right margin (x=376..552) for direct end-of-line labels in exact rank order!
+    px1, py1, pw1, ph1 = 58, 36, 316, 186
     ctx_keys = ["8191", "16384", "32768", "65536"]
     ctx_lbl = ["8k*", "16k", "32k", "64k"]
-    lymin, lymax = math.log10(3.5), math.log10(13500.0)
+    lymin, lymax = math.log10(3.5), math.log10(14500.0)
 
-    def mx1(i: int) -> float:
-        return px1 + 16 + i / 3.0 * (pw1 - 32)
+    mx1 = lambda i: px1 + 18 + i / 3.0 * (pw1 - 32)
+    my1 = lambda mb: py1 + ph1 - (math.log10(mb) - lymin) / (lymax - lymin) * ph1
 
-    def my1(mb: float) -> float:
-        return py1 + ph1 - (math.log10(mb) - lymin) / (lymax - lymin) * ph1
-
-    g.append(txt(px1 + pw1 / 2, 24, "(a) Physically Resident Cache Storage (8k–64k, log MB)", 11.2, "middle", C_INK, "bold"))
+    g.append(txt(W / 2, 20, "Physically Resident H100 Cache Storage Across Sequence Lengths (FP32, log MB)", 11.4, "middle", C_INK, "bold"))
     for yv in [5, 15, 50, 150, 500, 2000, 6000]:
         yy = my1(yv)
-        g.append(f'<line x1="{px1}" y1="{yy:.1f}" x2="{px1+pw1}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="1"/>')
-        g.append(txt(px1 - 6, yy + 3.2, f"{yv}", 8.4, "end", C_MUTED, font=SANS))
+        g.append(f'<line x1="{px1}" y1="{yy:.1f}" x2="{px1+pw1}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="0.95"/>')
+        g.append(txt(px1 - 7, yy + 3.2, f"{yv:,}", 9.2, "end", C_MUTED, font=SANS))
     for i, xl in enumerate(ctx_lbl):
         xx = mx1(i)
         g.append(f'<line x1="{xx:.1f}" y1="{py1+ph1}" x2="{xx:.1f}" y2="{py1+ph1+4}" stroke="{C_INK}" stroke-width="1"/>')
-        g.append(txt(xx, py1 + ph1 + 15, xl, 8.6, "middle", C_MUTED, font=SANS))
+        g.append(txt(xx, py1 + ph1 + 16, xl, 9.6, "middle", C_INK, font=SANS))
 
     def res_mbs(obj, key):
         return [obj[key][L]["resident_storage_bytes"] / 1e6 for L in ctx_keys]
@@ -471,89 +613,40 @@ def build_fig_resident_and_causal() -> None:
     s_ssr = res_mbs(se, "steadyslot-rwkv7")
 
     series = [
-        ("1.36B Hybrid", b_hyb, C_VIOLET, 2.2, "6,3"),
-        ("S / Full Attn", s_attn, C_CRIMSON, 1.9, "4,2"),
-        ("M / Hybrid", m_hyb, C_PURPLE, 2.1, "6,2,2,2"),
-        ("1.36B SS-KDA", b_ss, C_BLUE, 2.5, ""),
-        ("M / SS-RWKV7", m_ssr, C_VERMILION, 2.4, ""),
-        ("S / SS-RWKV7", s_ssr, C_GREEN, 2.0, ""),
+        (b_hyb, COL_HYB_LC, 2.3, "6,3"),
+        (s_attn, COL_STREAM, 2.0, "4,2"),
+        (m_hyb, COL_HYB_100B, 2.1, "6,2,2,2"),
+        (b_ss, COL_SS_PRIMARY, 2.6, ""),
+        (m_ssr, COL_SS_OVR, 2.3, ""),
+        (s_ssr, COL_SIGMOID, 2.1, ""),
     ]
-    for _, vals, col, sw, dash in series:
+    for vals, col, sw, dash in series:
         pts = [(mx1(i), my1(vals[i])) for i in range(4)]
         g.append(polyline(pts, col, sw, dash))
         for i in range(4):
-            g.append(f'<circle cx="{mx1(i):.1f}" cy="{my1(vals[i]):.1f}" r="2.7" fill="{col}"/>')
+            g.append(f'<circle cx="{mx1(i):.1f}" cy="{my1(vals[i]):.1f}" r="3.0" fill="{col}" stroke="#FFFFFF" stroke-width="0.7"/>')
 
-    # Non-overlapping labels with halos, cleanly separated from dashed lines
-    g.append(txt(mx1(3) - 4, my1(b_hyb[3]) - 7, f"1.36B Hybrid ({b_hyb[3]:.0f} MB)", 7.4, "end", C_VIOLET, "bold", font=SANS, halo=True))
-    g.append(txt(mx1(2) + 8, my1(s_attn[2]) - 8, f"S/Attn ({s_attn[3]:.0f} MB @64k)", 7.2, "end", C_CRIMSON, "bold", font=SANS, halo=True))
-    g.append(txt(mx1(3) - 4, my1(m_hyb[3]) + 13, f"M/Hybrid ({m_hyb[3]:.0f} MB)", 7.3, "end", C_PURPLE, "bold", font=SANS, halo=True))
-    g.append(txt(mx1(3) - 4, my1(b_ss[3]) - 7, f"1.36B SteadySlot ({b_ss[3]:.1f} MB · 124×)", 7.4, "end", C_BLUE, "bold", font=SANS, halo=True))
-    g.append(txt(mx1(3) - 4, my1(m_ssr[3]) - 7, f"M/SteadySlot ({m_ssr[3]:.1f} MB · 156×)", 7.4, "end", C_VERMILION, "bold", font=SANS, halo=True))
-    g.append(txt(mx1(3) - 4, my1(s_ssr[3]) + 12, f"S/SteadySlot ({s_ssr[3]:.1f} MB · 150×)", 7.4, "end", C_GREEN, "bold", font=SANS, halo=True))
+    # Strictly curve-free right-margin direct labels in EXACT top-to-bottom rank order (ZERO line crossings!)
+    rx_end = mx1(3)
+    lx_lbl = px1 + pw1 + 12
+    end_labels = [
+        (my1(b_hyb[3]), my1(b_hyb[3]) - 5.0, COL_HYB_LC, f"1.36B Hybrid ({b_hyb[3]:,.0f} MB @64k)"),
+        (my1(s_attn[3]), my1(s_attn[3]) + 6.5, COL_STREAM, f"132M Full Attn ({s_attn[3]:,.0f} MB @64k)"),
+        (my1(m_hyb[3]), my1(m_hyb[3]) + 11.0, COL_HYB_100B, f"314M Hybrid ({m_hyb[3]:,.0f} MB @64k)"),
+        (my1(b_ss[3]), my1(b_ss[3]) + 2.5, COL_SS_PRIMARY, f"1.36B SteadySlot ({b_ss[3]:.1f} MB · 124×)"),
+        (my1(m_ssr[3]), my1(m_ssr[3]) + 1.5, COL_SS_OVR, f"314M SteadySlot ({m_ssr[3]:.1f} MB · 156×)"),
+        (my1(s_ssr[3]), my1(s_ssr[3]) + 4.0, COL_SIGMOID, f"132M SteadySlot ({s_ssr[3]:.1f} MB · 150×)"),
+    ]
+    for yd, yl, col, lbl in end_labels:
+        g.append(f'<line x1="{rx_end+4:.1f}" y1="{yd:.1f}" x2="{lx_lbl-2.5:.1f}" y2="{yl-3.0:.1f}" stroke="{col}" stroke-width="0.9" stroke-opacity="0.75"/>')
+        g.append(txt(lx_lbl, yl, lbl, 8.8, "start", col, "bold", font=SANS))
 
     g.append(f'<line x1="{px1}" y1="{py1}" x2="{px1}" y2="{py1+ph1}" stroke="{C_INK}" stroke-width="1.2"/>')
     g.append(f'<line x1="{px1}" y1="{py1+ph1}" x2="{px1+pw1}" y2="{py1+ph1}" stroke="{C_INK}" stroke-width="1.2"/>')
-    g.append(txt(px1 + pw1 / 2, py1 + ph1 + 32, "Sequence length T (deduplicated physical GPU storage, H100)", 8.6, "middle", C_INK))
-    g.append(txt(17, py1 + ph1 / 2, "Resident cache storage (MB)", 9.6, "middle", C_INK, rotate=-90))
+    g.append(txt(px1 + pw1 / 2, py1 + ph1 + 36, "Sequence length T (8k* = 8,191; physical GPU storage)", 9.5, "middle", C_INK))
+    g.append(txt(16, py1 + ph1 / 2, "Resident cache storage (MB)", 10.2, "middle", C_INK, rotate=-90))
 
-    # Panel B: Equal-Length Causal Slot Knockout (probe_v2 on E1-Delayed G1,G2>=512)
-    px2, py2, pw2, ph2 = 504, 48, 392, 218
-    g.append(raw_txt(px2 + pw2 / 2, 24, f'(b) Equal-Length Causal Knockout on E1-Delayed ({_it("B")}{_sub("ret")} %)', 11.1, "middle", C_INK, "bold", font=FONT))
-    p2_specs = [
-        ("1.36B SS-Ovr\nDelAdapt", FAIR / "diag/probe_v2/B13-deladapt-v2-steadyslot-v4-kda.json"),
-        ("1.36B SS-Ovr\nLoRA", FAIR / "diag/probe_v2/B13-steadyslot-v4-kda-s0.json"),
-        ("1.36B SS\nLoRA", FAIR / "diag/probe_v2/B13-steadyslot-kda-s0.json"),
-        ("M-FullFT\nSS-KDA", FAIR / "diag/probe_v2/M-fullft-steadyslot-kda-s0.json"),
-        ("M-FullFT\nSS-RWKV7", FAIR / "diag/probe_v2/M-fullft-steadyslot-rwkv7-s0.json"),
-        ("M-LoRA\nSS-RWKV7", FAIR / "diag/probe_v2/M-lora-steadyslot-rwkv7-s0.json"),
-    ]
-    p2_specs = [(l, p) for l, p in p2_specs if p.exists()]
-    ymax2 = 100.0
-
-    def my2(v: float) -> float:
-        return py2 + ph2 - min(v, ymax2) / ymax2 * ph2
-
-    for yv in [0, 20, 40, 60, 80, 100]:
-        yy = my2(yv)
-        g.append(f'<line x1="{px2}" y1="{yy:.1f}" x2="{px2+pw2}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="1"/>')
-        g.append(txt(px2 - 6, yy + 3.2, f"{yv}%", 8.4, "end", C_MUTED, font=SANS))
-
-    gw2 = pw2 / len(p2_specs)
-    bw2 = 13.5 if len(p2_specs) >= 6 else 16.5
-    for i, (lbl, path) in enumerate(p2_specs):
-        d = load_json(path)["equal_length_causal_knockout"]
-        b0 = d["baseline"]["valid_B_acc"]
-        bt4 = d["mask_target_top4"]["valid_B_acc"]
-        ball = d["mask_all_slots"]["valid_B_acc"]
-        cx = px2 + (i + 0.5) * gw2
-        for bx, val, col in [
-            (cx - 1.5 * bw2 - 2, b0, C_BLUE),
-            (cx - 0.5 * bw2, bt4, C_AMBER),
-            (cx + 0.5 * bw2 + 2, ball, C_CRIMSON),
-        ]:
-            bh_v = max(1.8, py2 + ph2 - my2(val))
-            g.append(f'<rect x="{bx:.1f}" y="{my2(val):.1f}" width="{bw2:.1f}" height="{bh_v:.1f}" fill="{col}" rx="1.8"/>')
-        diff = ball - b0
-        g.append(txt(cx, my2(b0) - 5, f"{diff:+.0f}pp", 7.8, "middle", C_CRIMSON if diff < -20 else C_GREEN, "bold", font=SANS))
-        l1, l2 = lbl.split("\n")
-        g.append(txt(cx, py2 + ph2 + 13, l1, 7.8, "middle", C_INK, "bold", font=SANS))
-        g.append(txt(cx, py2 + ph2 + 23, l2, 7.2, "middle", C_MUTED, font=SANS))
-
-    g.append(f'<line x1="{px2}" y1="{py2}" x2="{px2}" y2="{py2+ph2}" stroke="{C_INK}" stroke-width="1.2"/>')
-    g.append(f'<line x1="{px2}" y1="{py2+ph2}" x2="{px2+pw2}" y2="{py2+ph2}" stroke="{C_INK}" stroke-width="1.2"/>')
-    g.append(txt(462, py2 + ph2 / 2, "Non-target retention B (%)", 9.4, "middle", C_INK, rotate=-90))
-
-    ly = 324
-    for lx, col, lb in [
-        (500, C_BLUE, "Baseline (all slots)"),
-        (620, C_AMBER, "Mask target top-4"),
-        (745, C_CRIMSON, "Mask all 64 slots"),
-    ]:
-        g.append(f'<rect x="{lx}" y="{ly-8.5}" width="10" height="9" fill="{col}" rx="1.5"/>')
-        g.append(txt(lx + 13, ly - 0.5, lb, 8.0, "start", C_INK, font=SANS))
-
-    save_svg("fig_resident_and_causal.svg", W, H, g)
+    save_svg("fig_resident_cache.svg", W, H, g)
 
 
 # ---------------------------------------------------------------------------
@@ -579,7 +672,7 @@ def build_fig2_stability() -> None:
     mx1 = lambda x: px1 + (x - xmin) / (xmax - xmin) * pw
     my1 = lambda y: py1 + ph - (y - ymin) / (ymax - ymin) * ph
 
-    g.append(txt(px1 + pw / 2, 28, "(a) S-rung Validation Loss (first 10k steps)", 11.8, "middle", C_INK, "bold"))
+    g.append(txt(px1 + pw / 2, 28, "(a) 132M Validation Loss (first 10k steps)", 11.8, "middle", C_INK, "bold"))
     for yv in [2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8]:
         yy = my1(yv)
         g.append(f'<line x1="{px1}" y1="{yy:.1f}" x2="{px1+pw}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="1"/>')
@@ -685,7 +778,31 @@ def build_fig4_m_val_curves() -> None:
         if pi == 0:
             g.append(txt(19, py + ph / 2, "Validation cross-entropy loss (nats)", 10.0, "middle", C_INK, rotate=-90))
         for k, _, col, sw, dash in reversed(arms):
-            pts = [(mx(x), my(y)) for x, y in curves[k] if xmin <= x <= xmax and ymin <= y <= ymax]
+            raw = curves[k]
+            if pi == 0:
+                pts = [(mx(x), my(y)) for x, y in raw if xmin <= x <= xmax and ymin <= y <= ymax]
+            else:
+                # Clip curve cleanly against panel top/left boundaries so curves never float mid-air
+                pts = []
+                for idx in range(len(raw)):
+                    x1, y1 = raw[idx]
+                    if idx > 0:
+                        x0, y0 = raw[idx - 1]
+                        # Interpolate entry across left edge x=xmin
+                        if x0 < xmin <= x1:
+                            t = (xmin - x0) / max(x1 - x0, 1e-9)
+                            yc = y0 + t * (y1 - y0)
+                            if ymin <= yc <= ymax:
+                                pts.append((mx(xmin), my(yc)))
+                            x0, y0 = xmin, yc
+                        # Interpolate downward crossing of top border y=ymax
+                        if x0 >= xmin and y0 > ymax >= y1:
+                            t = (ymax - y0) / (y1 - y0)
+                            xc = x0 + t * (x1 - x0)
+                            if xmin <= xc <= xmax:
+                                pts.append((mx(xc), my(ymax)))
+                    if xmin <= x1 <= xmax and ymin <= y1 <= ymax:
+                        pts.append((mx(x1), my(y1)))
             g.append(polyline(pts, col, sw, dash))
             if pi == 1 and pts:
                 g.append(f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="2.7" fill="{col}"/>')
@@ -804,55 +921,51 @@ def build_fig_ext_audit() -> None:
 
 
 # ---------------------------------------------------------------------------
-# APPENDIX FIGURE: 18-Arm S-Rung Val Loss vs Calibrated Joint Scatter (R3 §3.9)
+# APPENDIX FIGURE: 22-Arm 132M Val Loss vs Calibrated Joint Scatter
 # ---------------------------------------------------------------------------
 def build_fig_s_valloss_vs_joint() -> None:
     st = load_json(FAIR / "eval" / "stats_v2_comprehensive.json")["s_calibrated"]
     ic = st["in_ctx_1k_3k"]["arms"]
 
-    # Explicit collision-free target (lx_data, ly_data, anchor) with fine leader lines
+    # Explicit collision-free target (lx_data, ly_data, anchor, elbow_gutter_x_px_or_None)
+    # All 5 KDA labels stay strictly LEFT of x_cliff = mx(2.594) via right-gutter elbows!
     specs = [
-        ("steadyslot-v3-orth-rwkv7", "SteadySlot-RWKV7 (Ours)", "S2/steadyslot-v3-orth-rwkv7", C_VERMILION, (2.536, 85.0, "start")),
-        ("steadyslot-rwkv7", "SS-RWKV7 (w/o Par.)", "S2/steadyslot-rwkv7", "#EA580C", (2.536, 77.5, "start")),
-        ("steadyslot-v4-rwkv7", "SS-Ovr-RWKV7", "S2/steadyslot-v4-rwkv7", "#B45309", (2.536, 70.5, "start")),
-        ("steadyslot-rwkv7-s4242", "SS-RWKV7 (s4242)", "S2-seed4242/steadyslot-rwkv7", "#D97706", (2.536, 63.5, "start")),
-        ("abl-no-salience", "No-Salience (w=0.5)", "S2-ablate/no-salience", C_AMBER, (2.536, 56.5, "start")),
-        ("rwkv7", "RWKV-7 (Pure)", "S2/rwkv7", C_GREEN, (2.541, 49.5, "start")),
-        ("gsa-rwkv7", "GSA-RWKV7 (3:1)", "S2/gsa-rwkv7", C_CRIMSON, (2.548, 42.5, "start")),
-        ("abl-m0-swa", "M=0 (2C SWA)", "S2-ablate/m0-swa", "#64748B", (2.538, 25.0, "start")),
-        ("mamba3", "Mamba-3", "S2/mamba3", "#0284C7", (2.564, 38.0, "end")),
-        ("kda-hybrid", "KDA-Hybrid", "S2/kda-hybrid", C_PURPLE, (2.564, 30.5, "end")),
-        ("gdn2", "GDN-2", "S2/gdn2", C_SKY, (2.564, 22.5, "end")),
-        ("comba", "Comba", "S2/comba", "#64748B", (2.571, 6.5, "end")),
-        ("steadyslot-kda-s4242", "SS-KDA (s4242)", "S2-seed4242/steadyslot-kda", C_TEAL, (2.587, 52.0, "start")),
-        ("steadyslot-kda", "SS-KDA (w/o Par.)", "S2/steadyslot-kda", C_BLUE, (2.587, 43.0, "start")),
-        ("steadyslot-v4-kda", "SS-Ovr-KDA", "S2/steadyslot-v4-kda", "#1D4ED8", (2.587, 35.0, "start")),
-        ("steadyslot-v3-orth-kda", "SteadySlot-KDA (Ours)", "S2/steadyslot-v3-orth-kda", "#0369A1", (2.587, 27.0, "start")),
-        ("kda", "KDA (Pure)", "S2/kda", C_GRAY, (2.587, 19.0, "start")),
-        ("mamba2", "Mamba-2 [4e-3^]", "S2/mamba2", "#14B8A6", (2.601, 10.5, "middle")),
-        ("hgrn2", "HGRN-2 [4e-3^]", "S2/hgrn2", "#6366F1", (2.625, 22.0, "middle")),
-        ("gsa", "GSA (18L) [2e-3*]", "S2/gsa", "#64748B", (2.642, 12.0, "middle")),
-        ("attn", "RoPE Attn [2e-3 int.]", "S2/attn", C_CRIMSON, (2.671, 22.0, "middle")),
-        ("mom", "MoM [4e-3^]", "S2/mom", "#EC4899", (2.705, 11.5, "middle")),
+        ("steadyslot-v3-orth-rwkv7", "SteadySlot-RWKV7 (Ours)", "S2/steadyslot-v3-orth-rwkv7", COL_SS_OVR, (2.536, 86.0, "start", None)),
+        ("steadyslot-rwkv7", "SS-RWKV7 (w/o Par.)", "S2/steadyslot-rwkv7", "#EA580C", (2.536, 78.5, "start", None)),
+        ("steadyslot-v4-rwkv7", "SS-Ovr-RWKV7", "S2/steadyslot-v4-rwkv7", "#B45309", (2.536, 71.0, "start", None)),
+        ("steadyslot-rwkv7-s4242", "SS-RWKV7 (s4242)", "S2-seed4242/steadyslot-rwkv7", "#D97706", (2.536, 63.5, "start", None)),
+        ("abl-no-salience", "No-Salience (w=0.5)", "S2-ablate/no-salience", COL_ALIGN_4K, (2.536, 56.0, "start", None)),
+        ("rwkv7", "RWKV-7 (Pure)", "S2/rwkv7", COL_SIGMOID, (2.540, 48.5, "start", None)),
+        ("gsa-rwkv7", "GSA-RWKV7 (3:1)", "S2/gsa-rwkv7", COL_STREAM, (2.547, 41.2, "start", None)),
+        ("abl-m0-swa", "M=0 (2C SWA)", "S2-ablate/m0-swa", "#64748B", (2.538, 22.0, "start", None)),
+        ("mamba3", "Mamba-3", "S2/mamba3", "#0284C7", (2.562, 34.5, "end", None)),
+        ("kda-hybrid", "KDA-Hybrid", "S2/kda-hybrid", COL_HYB_100B, (2.562, 26.8, "end", None)),
+        ("gdn2", "GDN-2", "S2/gdn2", C_SKY, (2.562, 19.2, "end", None)),
+        ("comba", "Comba", "S2/comba", "#64748B", (2.569, 6.2, "end", None)),
+        ("steadyslot-kda-s4242", "SS-KDA (s4242)", "S2-seed4242/steadyslot-kda", C_TEAL, (2.5885, 86.0, "end", 356.0)),
+        ("steadyslot-kda", "SS-KDA (w/o Par.)", "S2/steadyslot-kda", COL_SS_NAIVE, (2.5885, 77.5, "end", 353.0)),
+        ("steadyslot-v4-kda", "SS-Ovr-KDA", "S2/steadyslot-v4-kda", "#1D4ED8", (2.5885, 69.0, "end", 350.0)),
+        ("steadyslot-v3-orth-kda", "SteadySlot-KDA (Ours)", "S2/steadyslot-v3-orth-kda", COL_SS_PRIMARY, (2.5885, 60.5, "end", 347.0)),
+        ("kda", "KDA (Pure)", "S2/kda", COL_NEUTRAL, (2.591, 13.5, "end", None)),
+        ("mamba2", f"Mamba-2 [4&#x00D7;10{_sup('−3')}^]", "S2/mamba2", "#14B8A6", (2.608, 12.0, "middle", None)),
+        ("hgrn2", f"HGRN-2 [4&#x00D7;10{_sup('−3')}^]", "S2/hgrn2", "#6366F1", (2.632, 23.0, "middle", None)),
+        ("gsa", f"GSA (18L) [2&#x00D7;10{_sup('−3')}*]", "S2/gsa", "#64748B", (2.648, 12.0, "middle", None)),
+        ("attn", f"RoPE Attn [2&#x00D7;10{_sup('−3')} int.]", "S2/attn", COL_STREAM, (2.676, 23.0, "middle", None)),
+        ("mom", f"MoM [4&#x00D7;10{_sup('−3')}^]", "S2/mom", "#EC4899", (2.705, 12.0, "middle", None)),
     ]
 
-    W, H = 900, 352
+    W, H = 900, 354
     g: list[str] = []
-    px, py, pw, ph = 62, 52, 798, 236
-    xmin, xmax, ymin, ymax = 2.515, 2.725, -5.5, 92.0
+    px, py, pw, ph = 62, 52, 798, 238
+    xmin, xmax, ymin, ymax = 2.515, 2.725, -5.5, 92.5
     mx = lambda x: px + (x - xmin) / (xmax - xmin) * pw
     my = lambda y: py + ph - (y - ymin) / (ymax - ymin) * ph
 
     g.append(txt(px + pw / 2, 22, "132M / 5B Pretraining Validation Loss vs. Calibrated 3-Seed Joint (1k–3k)", 11.4, "middle", C_INK, "bold"))
 
-    # Clean non-overlapping zone headers (strictly separated across x_cliff)
-    x_cliff = mx(2.592)
+    # Clean non-overlapping zone headers (draw gridlines FIRST so zero gridline ever slices text!)
+    x_cliff = mx(2.594)
     g.append(f'<rect x="{x_cliff:.1f}" y="{py}" width="{px+pw-x_cliff:.1f}" height="{ph}" fill="#FEF2F2" opacity="0.68"/>')
-    g.append(f'<line x1="{x_cliff:.1f}" y1="{py}" x2="{x_cliff:.1f}" y2="{py+ph}" stroke="{C_CRIMSON}" stroke-width="1.3" stroke-dasharray="5,3"/>')
-    g.append(txt((px + x_cliff) / 2, py - 8, "Working regime (val. loss ≤ 2.58; iso-loss separation)", 8.4, "middle", "#075985", "bold", font=SANS))
-    g.append(txt((x_cliff + px + pw) / 2, py - 8, "Collapse regime (val. loss > 2.60 → Joint ≤ 2.7%)", 8.4, "middle", C_CRIMSON, "bold", font=SANS))
-    g.append(txt((x_cliff + px + pw) / 2, py + 15, "^ 4e-3 upper grid edge · * unswept · int. interior opt.", 7.3, "middle", "#991B1B", font=SANS))
-
     for yv in [0, 20, 40, 60, 80]:
         yy = my(yv)
         g.append(f'<line x1="{px}" y1="{yy:.1f}" x2="{px+pw}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="1"/>')
@@ -861,13 +974,25 @@ def build_fig_s_valloss_vs_joint() -> None:
         xx = mx(xv)
         g.append(f'<line x1="{xx:.1f}" y1="{py}" x2="{xx:.1f}" y2="{py+ph}" stroke="{C_GRID}" stroke-width="0.9"/>')
         g.append(txt(xx, py + ph + 15, f"{xv:.2f}", 8.6, "middle", C_MUTED, font=SANS))
+    g.append(f'<line x1="{x_cliff:.1f}" y1="{py}" x2="{x_cliff:.1f}" y2="{py+ph}" stroke="{COL_STREAM}" stroke-width="1.3" stroke-dasharray="5,3"/>')
+    g.append(txt((px + x_cliff) / 2, py - 8, "Working regime (val. loss ≤ 2.581; iso-loss separation)", 8.5, "middle", "#075985", "bold", font=SANS))
+    g.append(txt((x_cliff + px + pw) / 2, py - 8, "Collapse regime (val. loss > 2.60 → Joint ≤ 2.7%)", 8.5, "middle", COL_STREAM, "bold", font=SANS))
+    # Opaque light-pink pill AFTER gridlines so x=2.64 never erases digits in 4×10⁻³!
+    cx_pill = (x_cliff + px + pw) / 2.0
+    g.append(f'<rect x="{cx_pill - 122:.1f}" y="{py + 5.5:.1f}" width="244" height="16.5" rx="3.5" fill="#FEF2F2" stroke="#FECACA" stroke-width="0.8"/>')
+    g.append(raw_txt(cx_pill, py + 16.5, f'^ 4&#x00D7;10{_sup("−3")} upper grid edge &#x00B7; * unswept &#x00B7; int. interior opt.', 7.6, "middle", "#991B1B", font=SANS))
 
     g.append(f'<line x1="{px}" y1="{py}" x2="{px}" y2="{py+ph}" stroke="{C_INK}" stroke-width="1.2"/>')
     g.append(f'<line x1="{px}" y1="{py+ph}" x2="{px+pw}" y2="{py+ph}" stroke="{C_INK}" stroke-width="1.2"/>')
     g.append(txt(px + pw / 2, py + ph + 34, "5B-token FineWeb-Edu validation loss (nats, lower is better)", 9.8, "middle", C_INK))
     g.append(txt(19, py + ph / 2, "Calibrated 3-seed Joint ≥ 1k (%)", 9.8, "middle", C_INK, rotate=-90))
 
-    for k, lbl, rel, col, (lx_d, ly_d, anc) in specs:
+    # 3-pass Z-order rendering: (1) whiskers + leader lines, (2) data circles, (3) haloed labels LAST
+    lines_layer: list[str] = []
+    dots_layer: list[str] = []
+    labels_layer: list[str] = []
+
+    for k, lbl, rel, col, (lx_d, ly_d, anc, elbow_x) in specs:
         if k not in ic:
             continue
         tp = FAIR / "pretrain" / rel / "train.jsonl"
@@ -881,42 +1006,48 @@ def build_fig_s_valloss_vs_joint() -> None:
         sd = float(ic[k]["joint"]["seed_sd"])
         cx, cy = mx(vl), my(jm)
         lx, ly = mx(lx_d), my(ly_d)
-        lo, hi = max(0.0, jm - sd), min(89.0, jm + sd)
-        g.append(f'<line x1="{cx:.1f}" y1="{my(lo):.1f}" x2="{cx:.1f}" y2="{my(hi):.1f}" stroke="{col}" stroke-width="1.15" stroke-opacity="0.65"/>')
-        # Fine leader line from point to label
-        ex = lx - 2.5 if anc == "start" else (lx + 2.5 if anc == "end" else lx)
-        ey = ly - 2.5 if anc != "middle" else ly + 3.0
-        g.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#94A3B8" stroke-width="0.75"/>')
+        lo, hi = max(0.0, jm - sd), min(89.5, jm + sd)
+        lines_layer.append(f'<line x1="{cx:.1f}" y1="{my(lo):.1f}" x2="{cx:.1f}" y2="{my(hi):.1f}" stroke="{col}" stroke-width="1.2" stroke-opacity="0.65"/>')
+        if elbow_x is not None:
+            pts_e = [(cx, cy), (elbow_x, cy), (elbow_x, ly - 2.6), (lx + 2.5, ly - 2.6)]
+            lines_layer.append(polyline(pts_e, "#94A3B8", 0.8))
+        else:
+            ex = lx - 2.5 if anc == "start" else (lx + 2.5 if anc == "end" else lx)
+            ey = ly - 2.5 if anc != "middle" else ly + 3.0
+            lines_layer.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#94A3B8" stroke-width="0.75"/>')
         is_ss = k.startswith("steadyslot")
         r = 4.9 if is_ss else 3.7
-        g.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{col}" stroke="#FFFFFF" stroke-width="1.0"/>')
-        g.append(txt(lx, ly, lbl, 7.6 if is_ss else 7.2, anc, col if is_ss else C_INK, "bold" if is_ss else "normal", font=SANS, halo=True))
+        dots_layer.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{col}" stroke="#FFFFFF" stroke-width="1.0"/>')
+        if "<tspan" in lbl or "&#x" in lbl:
+            labels_layer.append(raw_txt(lx, ly, lbl, 7.4, anc, C_INK, "normal", font=SANS, halo=True))
+        else:
+            labels_layer.append(txt(lx, ly, lbl, 7.8 if is_ss else 7.4, anc, col if is_ss else C_INK, "bold" if is_ss else "normal", font=SANS, halo=True))
+
+    g.extend(lines_layer)
+    g.extend(dots_layer)
+    g.extend(labels_layer)
 
     save_svg("fig_s_valloss_vs_joint.svg", W, H, g)
 
 
 # ---------------------------------------------------------------------------
-# MAIN-BODY FIGURE 2: 1.36B Blind G1' Class-Level Crossover & S-Rung Factorial Disentanglement
+# MAIN-BODY FIGURE 2: 1.36B Blind G1' Crossover & 132M Factorial Isolation
+# Canvas 780x358 embedded at 0.99\textwidth (481pt) -> 0.617 pt/px (ALL text >= 6.0pt printed)
 # ---------------------------------------------------------------------------
 def build_fig_crossover_and_pareto() -> None:
     p_path = FAIR / "eval" / "stage1_g1_g2_pareto.json"
     st_v2_p = FAIR / "eval" / "stats_v2_comprehensive.json"
-    pa_p = FAIR / "diag" / "v4_param_audit.json"
     if not (p_path.exists() and st_v2_p.exists()):
         return
     st = load_json(p_path)
     st_v2 = load_json(st_v2_p)
-    pa = load_json(pa_p) if pa_p.exists() else {}
 
-    W, H = 940, 372
+    W, H = 780, 326
     g: list[str] = []
-    # Distinct hatched indigo pattern for RULER VT bars (eliminates cross-panel green clash with Sigmoid-100B)
-    C_VT = "#4338CA"
-    C_UNREG = "#60A5FA"
     defs = (
         f'<pattern id="vtHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-        f'<rect width="5" height="5" fill="{C_VT}"/>'
-        f'<line x1="0" y1="0" x2="0" y2="5" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.34"/>'
+        f'<rect width="5" height="5" fill="{COL_VT_BAR}"/>'
+        f'<line x1="0" y1="0" x2="0" y2="5" stroke="#FFFFFF" stroke-width="1.35" stroke-opacity="0.38"/>'
         f'</pattern>'
     )
 
@@ -925,38 +1056,38 @@ def build_fig_crossover_and_pareto() -> None:
     g1o3 = st.get("g1_ood_r7_3s", {}).get("B13-lr6e-4", {}).get("arms", {})
     sw_ctrl = st.get("sw4096_controls", {})
 
-    px1, py1, pw1, ph1 = 56, 44, 404, 214
-    g.append(txt(px1 + pw1 / 2, 22, "(a) 1.36B 3-Seed Blind G1' (8k→32k) & G1-OOD (32k)", 10.6, "middle", C_INK, "bold"))
+    px1, py1, pw1, ph1 = 44, 34, 360, 188
+    g.append(txt(px1 + pw1 / 2, 19, "(a) 1.36B 3-Seed Blind G1' (8k→32k) & G1-OOD (32k)", 11.4, "middle", C_INK, "bold"))
     gk_list = ["8k", "16k", "32k"]
-    # Reserve clean curve-free callout lanes after G2=32k AND right of OOD diamonds
-    xs1 = [px1 + 18, px1 + 96, px1 + 174, px1 + 322]
-    ymax1 = 108.0
+    xs1 = [px1 + 16, px1 + 74, px1 + 132, px1 + 252]
+    ymax1 = 109.0
     my1 = lambda v: py1 + ph1 - min(max(v, 0.0), ymax1) / ymax1 * ph1
 
     for yv in [0, 20, 40, 60, 80, 100]:
         yy = my1(yv)
         g.append(f'<line x1="{px1}" y1="{yy:.1f}" x2="{px1+pw1}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="1"/>')
-        g.append(txt(px1 - 6, yy + 3.2, f"{yv}%", 8.6, "end", C_MUTED, font=SANS))
+        g.append(txt(px1 - 5, yy + 3.4, f"{yv}%", 9.8, "end", C_MUTED, font=SANS))
 
-    # Divider before G1-OOD 32k column (header sits comfortably above y=100 line, >=12pt clear of Sigmoid 89.1!)
-    x_sep = px1 + 286.0
-    g.append(f'<rect x="{x_sep:.1f}" y="{py1}" width="{px1+pw1-x_sep:.1f}" height="{ph1}" fill="#F8FAFC" opacity="0.88"/>')
+    # Shaded G1-OOD 32k column on the right with ALL 7 diamonds cleanly annotated
+    x_sep = px1 + 236.0
+    g.append(f'<rect x="{x_sep:.1f}" y="{py1}" width="{px1+pw1-x_sep:.1f}" height="{ph1}" fill="#F8FAFC" opacity="0.90"/>')
     g.append(f'<line x1="{x_sep:.1f}" y1="{py1}" x2="{x_sep:.1f}" y2="{py1+ph1}" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="3,2"/>')
-    g.append(txt((x_sep + px1 + pw1) / 2.0, py1 + 10.5, "G1-OOD (32k)", 7.5, "middle", "#075985", "bold", font=SANS))
+    g.append(txt((x_sep + px1 + pw1) / 2.0, py1 + 12.0, "G1-OOD (32k)", 9.6, "middle", "#075985", "bold", font=SANS))
 
-    for i, gl in enumerate(["G2=8k", "G2=16k", "G2=32k", "OOD 32k"]):
-        xx = xs1[i]
+    for i, gl in enumerate(["8k", "16k", "32k", "OOD 32k"]):
+        xx = xs1[i] if i < 3 else (x_sep + px1 + pw1) / 2.0
         g.append(f'<line x1="{xx:.1f}" y1="{py1+ph1}" x2="{xx:.1f}" y2="{py1+ph1+4}" stroke="{C_INK}" stroke-width="1"/>')
-        g.append(txt(xx, py1 + ph1 + 15, gl, 8.4, "middle", "#075985" if i == 3 else C_INK, "bold", font=SANS))
+        g.append(txt(xx, py1 + ph1 + 15, gl, 9.8, "middle", "#075985" if i == 3 else C_INK, "bold", font=SANS))
 
     a_3s_specs = [
-        ("kda-sigmoid-100B", C_GREEN, 2.0, "2,2", -20),
-        ("steadyslot-kda", C_BLUE, 2.6, "", -14),
-        ("steadyslot-v3-align-lc", "#0891B2", 2.4, "6,2.5", -8),
-        ("steadyslot-v4-kda", C_VERMILION, 2.0, "5,2", -2),
-        ("kda-hybrid-2B", C_AMBER, 1.9, "6,2,2,2", 4),
-        ("kda-hybrid-100B", C_PURPLE, 2.0, "6,3", 10),
+        ("kda-sigmoid-100B", COL_SIGMOID, 2.0, "2,2", -10),
+        ("steadyslot-kda", COL_SS_NAIVE, 2.4, "6,2.5", -6),
+        ("steadyslot-v3-align-lc", COL_SS_PRIMARY, 2.7, "", -2),
+        ("steadyslot-v4-kda", COL_SS_OVR, 2.1, "5,2", 2),
+        ("kda-hybrid-2B", COL_HYB_2B, 2.0, "6,2,2,2", 6),
+        ("kda-hybrid-100B", COL_HYB_100B, 2.1, "6,3", 10),
     ]
+    ood_x_map: dict[str, float] = {}
     for arm, col, sw, dash, ood_dx in a_3s_specs:
         if arm not in g1b3:
             continue
@@ -964,70 +1095,91 @@ def build_fig_crossover_and_pareto() -> None:
         sds = [g1b3[arm][gk]["joint"]["sd"] for gk in gk_list]
         pts = [(xs1[i], my1(means[i])) for i in range(3)]
         g.append(polyline(pts, col, sw, dash))
-        r = 3.6 if sw >= 2.5 else 2.8
+        r = 3.6 if sw >= 2.4 else 2.9
         for i in range(3):
             lo, hi = max(0.0, means[i] - sds[i]), min(100.0, means[i] + sds[i])
-            g.append(f'<line x1="{xs1[i]:.1f}" y1="{my1(lo):.1f}" x2="{xs1[i]:.1f}" y2="{my1(hi):.1f}" stroke="{col}" stroke-width="1.1" stroke-opacity="0.65"/>')
+            g.append(f'<line x1="{xs1[i]:.1f}" y1="{my1(lo):.1f}" x2="{xs1[i]:.1f}" y2="{my1(hi):.1f}" stroke="{col}" stroke-width="1.15" stroke-opacity="0.65"/>')
             g.append(f'<circle cx="{xs1[i]:.1f}" cy="{my1(means[i]):.1f}" r="{r:.1f}" fill="{col}" stroke="#FFFFFF" stroke-width="0.8"/>')
-        # OOD 32k point + SD bar in right column
         if arm in g1o3:
             om = g1o3[arm]["32k"]["joint"]["mean"]
             osd = g1o3[arm]["32k"]["joint"]["sd"]
             ox = xs1[3] + ood_dx
+            ood_x_map[arm] = ox
             lo, hi = max(0.0, om - osd), min(100.0, om + osd)
             g.append(f'<line x1="{ox:.1f}" y1="{my1(lo):.1f}" x2="{ox:.1f}" y2="{my1(hi):.1f}" stroke="{col}" stroke-width="1.3"/>')
-            g.append(f'<polygon points="{ox:.1f},{my1(om)-4.0:.1f} {ox+4.0:.1f},{my1(om):.1f} {ox:.1f},{my1(om)+4.0:.1f} {ox-4.0:.1f},{my1(om):.1f}" fill="{col}" stroke="#FFFFFF" stroke-width="0.8"/>')
+            g.append(f'<polygon points="{ox:.1f},{my1(om)-4.2:.1f} {ox+4.2:.1f},{my1(om):.1f} {ox:.1f},{my1(om)+4.2:.1f} {ox-4.2:.1f},{my1(om):.1f}" fill="{col}" stroke="#FFFFFF" stroke-width="0.8"/>')
 
     # Window-adapted StreamingLLM-FT (1s) on G1' and G1-OOD 32k
     sw_b = sw_ctrl.get("G1blind_lr6e-4_hyb100B_sw4096_ft", {}).get("by_gap", {})
     sw_o = sw_ctrl.get("G1ood_lr6e-4_hyb100B_sw4096_ft", {}).get("by_gap", {})
     if sw_b:
         vals_sw = [sw_b[gk]["joint_AB"] for gk in gk_list]
-        g.append(polyline([(xs1[i], my1(vals_sw[i])) for i in range(3)], C_CRIMSON, 1.9, "2,2"))
+        g.append(polyline([(xs1[i], my1(vals_sw[i])) for i in range(3)], COL_STREAM, 2.0, "2,2"))
         for i in range(3):
-            g.append(f'<rect x="{xs1[i]-2.7:.1f}" y="{my1(vals_sw[i])-2.7:.1f}" width="5.4" height="5.4" fill="{C_CRIMSON}" stroke="#FFFFFF" stroke-width="0.7"/>')
+            g.append(f'<rect x="{xs1[i]-2.8:.1f}" y="{my1(vals_sw[i])-2.8:.1f}" width="5.6" height="5.6" fill="{COL_STREAM}" stroke="#FFFFFF" stroke-width="0.7"/>')
     if sw_o:
         om = sw_o["32k"]["joint_AB"]
-        ox = xs1[3] + 16
-        g.append(f'<polygon points="{ox:.1f},{my1(om)-4.0:.1f} {ox+4.0:.1f},{my1(om):.1f} {ox:.1f},{my1(om)+4.0:.1f} {ox-4.0:.1f},{my1(om):.1f}" fill="{C_CRIMSON}" stroke="#FFFFFF" stroke-width="0.8"/>')
+        ox = xs1[3] + 14
+        ood_x_map["stream-ft"] = ox
+        g.append(f'<polygon points="{ox:.1f},{my1(om)-4.2:.1f} {ox+4.2:.1f},{my1(om):.1f} {ox:.1f},{my1(om)+4.2:.1f} {ox-4.2:.1f},{my1(om):.1f}" fill="{COL_STREAM}" stroke="#FFFFFF" stroke-width="0.8"/>')
 
-    # Curve-free direct-right callout lane (unified canonical model names, zero collisions!)
-    v3_32 = g1b3["steadyslot-kda"]["32k"]["joint"]["mean"]
-    v4_32 = g1b3["steadyslot-v4-kda"]["32k"]["joint"]["mean"]
-    h100_32 = g1b3["kda-hybrid-100B"]["32k"]["joint"]["mean"]
-    s100_32 = g1b3["kda-sigmoid-100B"]["32k"]["joint"]["mean"]
-    h2b_32 = g1b3["kda-hybrid-2B"]["32k"]["joint"]["mean"]
-    lx_r = xs1[2] + 7
-    g.append(txt(lx_r, my1(s100_32) - 4, f"Sigmoid-100B: {s100_32:.1f}%", 6.5, "start", C_GREEN, "bold", font=SANS, halo=True))
-    g.append(txt(lx_r, my1(v3_32) + 2, f"SteadySlot: {v3_32:.1f}%", 6.6, "start", C_BLUE, "bold", font=SANS, halo=True))
-    if "steadyslot-v3-align-lc" in g1b3:
-        alc_32 = g1b3["steadyslot-v3-align-lc"]["32k"]["joint"]["mean"]
-        g.append(txt(lx_r, my1(alc_32) + 7, f"Align-LC: {alc_32:.1f}%", 6.5, "start", "#0891B2", "bold", font=SANS, halo=True))
-    g.append(txt(lx_r, my1(v4_32) + 2, f"SteadySlot-Ovr: {v4_32:.1f}%", 6.5, "start", C_VERMILION, "bold", font=SANS, halo=True))
-    g.append(txt(lx_r, my1(h2b_32) - 3, f"Hybrid-2B: {h2b_32:.1f}%", 6.5, "start", "#B45309", "bold", font=SANS, halo=True))
-    g.append(txt(lx_r, my1(28.9) + 1, "StreamingLLM-FT: 28.9%", 6.3, "start", C_CRIMSON, "bold", font=SANS, halo=True))
-    g.append(txt(lx_r, my1(h100_32) + 8, f"Hybrid-100B: {h100_32:.1f}%", 6.4, "start", C_PURPLE, "bold", font=SANS, halo=True))
-    g.append(txt(px1 + 144, my1(3.8) - 2, "StreamingLLM (post-hoc): 0.0% (6 dist., 72% nvUN)", 6.1, "middle", C_CRIMSON, "italic", font=SANS, halo=True))
+    # Direct-right G2=32k callout lane (ALL >= 9.6px = >= 5.95pt printed; clean vertical separation)
+    g32_items = [
+        ("kda-sigmoid-100B", "Sigmoid", COL_SIGMOID, -4.5),
+        ("steadyslot-kda", "Naive 2B", COL_SS_NAIVE, -0.5),
+        ("steadyslot-v3-align-lc", "Align-LC", COL_SS_PRIMARY, 5.5),
+        ("steadyslot-v4-kda", "SS-Ovr", COL_SS_OVR, 3.0),
+        ("kda-hybrid-2B", "Hyb-2B", COL_HYB_2B, 2.0),
+    ]
+    lx_r = xs1[2] + 9
+    for ak, short, col, dy in g32_items:
+        if ak not in g1b3:
+            continue
+        v = g1b3[ak]["32k"]["joint"]["mean"]
+        yd = my1(v)
+        yl = yd + dy
+        g.append(f'<line x1="{xs1[2]+3.5:.1f}" y1="{yd:.1f}" x2="{lx_r-1.5:.1f}" y2="{yl-2.8:.1f}" stroke="{col}" stroke-width="0.75" stroke-opacity="0.7"/>')
+        g.append(txt(lx_r, yl, f"{short} {v:.1f}", 9.6, "start", col, "bold", font=SANS, halo=True))
+    # Bottom two closely spaced curves (Stream-FT 28.9 vs Hyb-100B 25.0) cleanly split
+    if sw_b:
+        vs = sw_b["32k"]["joint_AB"]
+        yd, yl = my1(vs), my1(vs) - 3.0
+        g.append(f'<line x1="{xs1[2]+3.5:.1f}" y1="{yd:.1f}" x2="{lx_r-1.5:.1f}" y2="{yl-2.8:.1f}" stroke="{COL_STREAM}" stroke-width="0.75" stroke-opacity="0.7"/>')
+        g.append(txt(lx_r, yl, f"Stream-FT {vs:.1f}", 9.6, "start", COL_STREAM, "bold", font=SANS, halo=True))
+    if "kda-hybrid-100B" in g1b3:
+        vh = g1b3["kda-hybrid-100B"]["32k"]["joint"]["mean"]
+        yd, yl = my1(vh), my1(vh) + 7.5
+        g.append(f'<line x1="{xs1[2]+3.5:.1f}" y1="{yd:.1f}" x2="{lx_r-1.5:.1f}" y2="{yl-2.8:.1f}" stroke="{COL_HYB_100B}" stroke-width="0.75" stroke-opacity="0.7"/>')
+        g.append(txt(lx_r, yl, f"Hyb-100B {vh:.1f}", 9.6, "start", COL_HYB_100B, "bold", font=SANS, halo=True))
+    g.append(txt(px1 + 118, my1(3.0), "Post-hoc StreamingLLM: 0.0%", 9.2, "middle", COL_STREAM, style="italic", font=SANS, halo=True))
 
-    # OOD 32k crisp numeric annotations in right margin (well below G1-OOD header, unified names!)
-    if "steadyslot-kda" in g1o3:
-        ox_lbl = px1 + pw1 - 3
-        g.append(txt(ox_lbl, my1(g1o3["kda-sigmoid-100B"]["32k"]["joint"]["mean"]) - 2, f"Sigmoid: {g1o3['kda-sigmoid-100B']['32k']['joint']['mean']:.1f}", 6.3, "end", C_GREEN, "bold", font=SANS, halo=True))
-        g.append(txt(ox_lbl, my1(g1o3["steadyslot-kda"]["32k"]["joint"]["mean"]) + 2, f"SteadySlot: {g1o3['steadyslot-kda']['32k']['joint']['mean']:.1f}", 6.3, "end", C_BLUE, "bold", font=SANS, halo=True))
-        if "steadyslot-v3-align-lc" in g1o3:
-            g.append(txt(ox_lbl, my1(g1o3["steadyslot-v3-align-lc"]["32k"]["joint"]["mean"]) + 7, f"Align-LC: {g1o3['steadyslot-v3-align-lc']['32k']['joint']['mean']:.1f}", 6.3, "end", "#0891B2", "bold", font=SANS, halo=True))
-        g.append(txt(ox_lbl, my1(g1o3["steadyslot-v4-kda"]["32k"]["joint"]["mean"]) + 6, f"SS-Ovr: {g1o3['steadyslot-v4-kda']['32k']['joint']['mean']:.1f}", 6.3, "end", C_VERMILION, "bold", font=SANS, halo=True))
-        if sw_o:
-            g.append(txt(ox_lbl, my1(sw_o["32k"]["joint_AB"]) - 4, f"Stream-FT: {sw_o['32k']['joint_AB']:.1f}", 6.2, "end", C_CRIMSON, "bold", font=SANS, halo=True))
+    # ALL 7 G1-OOD (32k) diamonds annotated cleanly in right margin (ZERO missing baselines!)
+    ox_lbl = px1 + pw1 - 2.5
+    ood_annots = [
+        ("kda-sigmoid-100B", "Sigmoid", COL_SIGMOID, -4.0),
+        ("steadyslot-kda", "Naive", COL_SS_NAIVE, 0.5),
+        ("steadyslot-v3-align-lc", "Align-LC", COL_SS_PRIMARY, 5.5),
+        ("kda-hybrid-2B", "Hyb-2B", COL_HYB_2B, 3.0),
+        ("steadyslot-v4-kda", "SS-Ovr", COL_SS_OVR, 3.0),
+        ("kda-hybrid-100B", "Hyb-100B", COL_HYB_100B, 3.0),
+    ]
+    for ak, short, col, dy in ood_annots:
+        if ak not in g1o3:
+            continue
+        om = g1o3[ak]["32k"]["joint"]["mean"]
+        g.append(txt(ox_lbl, my1(om) + dy, f"{short}: {om:.1f}", 9.6, "end", col, "bold", font=SANS, halo=True))
+    if sw_o:
+        om = sw_o["32k"]["joint_AB"]
+        g.append(txt(ox_lbl, my1(om) + 3.0, f"Stream-FT: {om:.1f}", 9.6, "end", COL_STREAM, "bold", font=SANS, halo=True))
 
     g.append(f'<line x1="{px1}" y1="{py1}" x2="{px1}" y2="{py1+ph1}" stroke="{C_INK}" stroke-width="1.2"/>')
     g.append(f'<line x1="{px1}" y1="{py1+ph1}" x2="{px1+pw1}" y2="{py1+ph1}" stroke="{C_INK}" stroke-width="1.2"/>')
-    g.append(raw_txt(px1 + pw1 / 2, py1 + ph1 + 31, f'3-seed mean &#x00B1; SD (lr = 6&#x00D7;10{_sup("−4")}, {_it("n")}{_sub("B")} = 64); diamonds = G1-OOD 32k', 7.9, "middle", C_INK, font=FONT))
-    g.append(txt(16, py1 + ph1 / 2, "Post-revision Joint AB (%)", 9.6, "middle", C_INK, rotate=-90))
+    g.append(raw_txt(px1 + pw1 / 2, py1 + ph1 + 29, f'Post-rev. filler G{_sub("2")} (3-seed mean &#x00B1; SD, lr=6&#x00D7;10{_sup("−4")}, {_it("n")}{_sub("B")}=64)', 9.8, "middle", C_INK, font=FONT))
+    g.append(txt(14, py1 + ph1 / 2, "Post-revision Joint AB (%)", 10.6, "middle", C_INK, rotate=-90))
 
-    # ---- Panel B: S-Rung 2x3 Factorial Component Disentanglement (Parseval vs Quad/Ovr) ----
-    px2, py2, pw2, ph2 = 516, 44, 404, 214
-    g.append(txt(px2 + pw2 / 2, 22, "(b) S-Rung Factorial Isolation: Parseval vs. Quad/Ovr Gate", 10.6, "middle", C_INK, "bold"))
+    # ---- Panel B: 132M 2x3 Factorial Isolation (Parseval vs Overwrite Gate) ----
+    px2, py2, pw2, ph2 = 446, 34, 326, 188
+    g.append(txt(px2 + pw2 / 2, 19, "(b) 132M Factorial Isolation: Parseval vs. Overwrite Gate", 11.2, "middle", C_INK, "bold"))
     ru_a = st_v2.get("ruler_audit", {}).get("arms", {})
 
     groups = [
@@ -1039,21 +1191,21 @@ def build_fig_crossover_and_pareto() -> None:
         ("SteadySlot\nKDA", "S-steadyslot-v3-orth-kda", "ours"),
         ("SS-Ovr\nKDA", "S-steadyslot-v4-kda", "ovr"),
     ]
-    ymax2 = 24.5
+    ymax2 = 25.0
     my2 = lambda v: py2 + ph2 - min(max(v, 0.0), ymax2) / ymax2 * ph2
     for yv in [0, 5, 10, 15, 20]:
         yy = my2(yv)
         g.append(f'<line x1="{px2}" y1="{yy:.1f}" x2="{px2+pw2}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="1"/>')
-        g.append(txt(px2 - 6, yy + 3.2, f"{yv}%", 8.6, "end", C_MUTED, font=SANS))
+        g.append(txt(px2 - 5, yy + 3.4, f"{yv}%", 9.8, "end", C_MUTED, font=SANS))
 
     gw2 = pw2 / len(groups)
-    bw2 = 15.5
+    bw2 = 14.5
     sep_x = px2 + 4.0 * gw2
     g.append(f'<line x1="{sep_x:.1f}" y1="{py2}" x2="{sep_x:.1f}" y2="{py2+ph2}" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="3,2"/>')
-    g.append(txt(px2 + 2.0 * gw2, py2 + 10.5, "RWKV-7 (Parseval: Gram 0.57→0.028)", 7.3, "middle", "#075985", "bold", font=SANS))
-    g.append(txt(px2 + 5.5 * gw2, py2 + 10.5, "KDA (Parseval: Gram 0.92→0.045 · Del 4.4×)", 7.1, "middle", "#065F46", "bold", font=SANS))
+    g.append(txt(px2 + 2.0 * gw2, py2 + 12.0, "RWKV-7 (Gram 0.57→0.028)", 9.4, "middle", "#075985", "bold", font=SANS))
+    g.append(txt(px2 + 5.5 * gw2, py2 + 12.0, "KDA (0.92→0.045 · Del 4.4×)", 9.4, "middle", "#065F46", "bold", font=SANS))
 
-    col_map = {"unreg": C_UNREG, "ours": C_BLUE, "ovr": C_VERMILION, "gsa": C_GRAY}
+    col_map = {"unreg": COL_SS_UNREG, "ours": COL_SS_PRIMARY, "ovr": COL_SS_OVR, "gsa": COL_NEUTRAL}
     for i, (lbl, ruk, kind) in enumerate(groups):
         if ruk not in ru_a:
             continue
@@ -1062,69 +1214,79 @@ def build_fig_crossover_and_pareto() -> None:
         rm_ci = ru_a[ruk]["mean"]["ci95"]
         vt = ru_a[ruk]["vt"]["score"]
         c_m = col_map[kind]
-        g.append(f'<rect x="{cx - bw2 - 1.2:.1f}" y="{my2(rm):.1f}" width="{bw2:.1f}" height="{max(1.5, py2+ph2-my2(rm)):.1f}" fill="{c_m}" rx="1.6"/>')
-        g.append(f'<line x1="{cx - bw2/2 - 1.2:.1f}" y1="{my2(rm_ci[0]):.1f}" x2="{cx - bw2/2 - 1.2:.1f}" y2="{my2(rm_ci[1]):.1f}" stroke="{C_INK}" stroke-width="1.1"/>')
-        # Distinct hatched indigo RULER VT bar (no color clash with Panel a Sigmoid-100B)
-        g.append(f'<rect x="{cx + 1.2:.1f}" y="{my2(vt):.1f}" width="{bw2:.1f}" height="{max(1.5, py2+ph2-my2(vt)):.1f}" fill="url(#vtHatch)" stroke="{C_VT}" stroke-width="0.6" rx="1.6"/>')
-        g.append(txt(cx - bw2 / 2 - 2.0, my2(rm_ci[1]) - 5.2, f"{rm:.1f}", 6.8, "middle", "#1D4ED8" if kind == "unreg" else c_m, "bold", font=SANS, halo=True))
-        g.append(txt(cx + bw2 / 2 + 2.2, my2(vt) - 5.2, f"{vt:.1f}", 6.8, "middle", C_VT, "bold" if vt > 5 else "normal", font=SANS, halo=True))
+        h_m = max(1.5, py2 + ph2 - my2(rm))
+        y_m = py2 + ph2 - h_m
+        g.append(f'<rect x="{cx - bw2 - 1.0:.1f}" y="{y_m:.1f}" width="{bw2:.1f}" height="{h_m:.1f}" fill="{c_m}" rx="1.5"/>')
+        g.append(f'<line x1="{cx - bw2/2 - 1.0:.1f}" y1="{my2(rm_ci[0]):.1f}" x2="{cx - bw2/2 - 1.0:.1f}" y2="{my2(rm_ci[1]):.1f}" stroke="{C_INK}" stroke-width="1.2"/>')
+        # Zero-height VT bars sit cleanly ON the axis (never protrude below py2+ph2!)
+        h_v = max(1.5, py2 + ph2 - my2(vt))
+        y_v = py2 + ph2 - h_v
+        g.append(f'<rect x="{cx + 1.0:.1f}" y="{y_v:.1f}" width="{bw2:.1f}" height="{h_v:.1f}" fill="url(#vtHatch)" stroke="{COL_VT_BAR}" stroke-width="0.6" rx="1.5"/>')
+        # Crisp bar numbers with generous horizontal & vertical clearance so 15.6 and 17.8 NEVER touch!
+        y_lbl_m = my2(rm_ci[1]) - 4.5
+        y_lbl_v = y_v - 4.5
+        dx_m = -4.2 if abs(y_lbl_m - y_lbl_v) < 12.0 else -2.2
+        dx_v = 4.6 if abs(y_lbl_m - y_lbl_v) < 12.0 else 2.6
+        if abs(y_lbl_m - y_lbl_v) < 12.0 and vt > rm:
+            y_lbl_v -= 2.5
+        g.append(txt(cx - bw2 / 2 + dx_m, y_lbl_m, f"{rm:.1f}", 9.2, "middle", "#1D4ED8" if kind == "unreg" else c_m, "bold", font=SANS, halo=True))
+        g.append(txt(cx + bw2 / 2 + dx_v, y_lbl_v, f"{vt:.1f}", 9.2, "middle", COL_VT_BAR, "bold" if vt > 5 else "normal", font=SANS, halo=True))
         l1, l2 = lbl.split("\n")
-        g.append(txt(cx, py2 + ph2 + 13, l1, 7.3, "middle", C_INK, "bold" if kind in ("ours", "ovr") else "normal", font=SANS))
-        g.append(txt(cx, py2 + ph2 + 23, l2, 6.8, "middle", C_MUTED, font=SANS))
+        g.append(txt(cx, py2 + ph2 + 13.5, l1, 9.2, "middle", C_INK, "bold" if kind in ("ours", "ovr") else "normal", font=SANS))
+        g.append(txt(cx, py2 + ph2 + 23.5, l2, 8.8, "middle", C_MUTED, font=SANS))
 
     g.append(f'<line x1="{px2}" y1="{py2}" x2="{px2}" y2="{py2+ph2}" stroke="{C_INK}" stroke-width="1.2"/>')
     g.append(f'<line x1="{px2}" y1="{py2+ph2}" x2="{px2+pw2}" y2="{py2+ph2}" stroke="{C_INK}" stroke-width="1.2"/>')
-    g.append(txt(px2 + pw2 / 2, py2 + ph2 + 34, "Parseval fixes Gram/Del at zero cost; +Quad/Ovr lifts KDA & RWKV-7 VT", 7.4, "middle", C_INK))
-    g.append(txt(476, py2 + ph2 / 2, "RULER 4k accuracy (%)", 9.6, "middle", C_INK, rotate=-90))
+    g.append(txt(px2 + pw2 / 2, py2 + ph2 + 34, "Parseval fixes Gram/Del at 0 cost; +Ovr lifts VT", 9.8, "middle", C_INK))
+    g.append(txt(417, py2 + ph2 / 2, "RULER 4k accuracy (%)", 10.6, "middle", C_INK, rotate=-90))
 
-    # Clean, symmetric per-panel centered 2-row legends (equal vertical baselines y=332 & y=352)
-    g.append(f'<line x1="{px1}" y1="316" x2="{px1+pw1}" y2="316" stroke="#E5E7EB" stroke-width="0.9"/>')
-    g.append(f'<line x1="{px2}" y1="316" x2="{px2+pw2}" y2="316" stroke="#E5E7EB" stroke-width="0.9"/>')
-    ly1, ly2 = 333, 353
-    # Panel (a) Row 1 (4 items, centered under px1..px1+pw1)
+    # Symmetric, centered 2-row legends under Panel (a) and Panel (b) (equal baselines y=294, 314)
+    g.append(f'<line x1="{px1}" y1="276" x2="{px1+pw1}" y2="276" stroke="#E5E7EB" stroke-width="0.9"/>')
+    g.append(f'<line x1="{px2}" y1="276" x2="{px2+pw2}" y2="276" stroke="#E5E7EB" stroke-width="0.9"/>')
+    ly1, ly2 = 294, 314
+    # Panel (a) Row 1 (4 items)
     for lx, col, dash, lb, bold in [
-        (56, C_BLUE, "", "SteadySlot (2B)", True),
-        (164, "#0891B2", "6,2.5", "Align-LC", True),
-        (238, C_VERMILION, "5,2", "SteadySlot-Ovr", False),
-        (344, C_GREEN, "2,2", "Sigmoid-100B", False),
+        (44, COL_SS_PRIMARY, "", "Align-LC", True),
+        (114, COL_SS_NAIVE, "6,2.5", "Naive 2B", False),
+        (190, COL_SS_OVR, "5,2", "SteadySlot-Ovr", False),
+        (294, COL_SIGMOID, "2,2", "Sigmoid-100B", False),
     ]:
         da = f' stroke-dasharray="{dash}"' if dash else ""
-        g.append(f'<line x1="{lx}" y1="{ly1-3}" x2="{lx+14}" y2="{ly1-3}" stroke="{col}" stroke-width="2.2"{da}/>')
-        g.append(txt(lx + 18, ly1, lb, 7.3, "start", C_INK, "bold" if bold else "normal", font=SANS))
+        g.append(f'<line x1="{lx}" y1="{ly1-3}" x2="{lx+14}" y2="{ly1-3}" stroke="{col}" stroke-width="2.3"{da}/>')
+        g.append(txt(lx + 17, ly1, lb, 9.6, "start", C_INK, "bold" if bold else "normal", font=SANS))
     # Panel (a) Row 2 (3 items, centered under px1..px1+pw1)
     for lx, col, dash, lb in [
-        (98, C_AMBER, "6,2,2,2", "Hybrid-2B"),
-        (188, C_PURPLE, "6,3", "Hybrid-100B"),
-        (288, C_CRIMSON, "2,2", "StreamingLLM-FT (1s)"),
+        (68, COL_HYB_2B, "6,2,2,2", "Hybrid-2B"),
+        (152, COL_HYB_100B, "6,3", "Hybrid-100B"),
+        (248, COL_STREAM, "2,2", "StreamingLLM-FT (1s)"),
     ]:
         da = f' stroke-dasharray="{dash}"' if dash else ""
-        g.append(f'<line x1="{lx}" y1="{ly2-3}" x2="{lx+14}" y2="{ly2-3}" stroke="{col}" stroke-width="2.2"{da}/>')
-        g.append(txt(lx + 18, ly2, lb, 7.3, "start", C_INK, font=SANS))
+        g.append(f'<line x1="{lx}" y1="{ly2-3}" x2="{lx+14}" y2="{ly2-3}" stroke="{col}" stroke-width="2.3"{da}/>')
+        g.append(txt(lx + 17, ly2, lb, 9.6, "start", C_INK, font=SANS))
 
-    # Panel (b) Row 1 (3 bar variants, centered under px2..px2+pw2)
+    # Panel (b) Row 1 (solid bars = RULER 4k Macro)
     for lx, col, lb, bold in [
-        (536, C_UNREG, "SteadySlot (w/o Parseval)", False),
-        (676, C_BLUE, "SteadySlot (Parseval)", True),
-        (802, C_VERMILION, "SteadySlot-Ovr", False),
+        (448, COL_SS_UNREG, "w/o Par. (Macro)", False),
+        (558, COL_SS_PRIMARY, "SteadySlot (Macro)", True),
+        (682, COL_SS_OVR, "SS-Ovr (Macro)", False),
     ]:
-        g.append(f'<rect x="{lx}" y="{ly1-8.5}" width="9.5" height="8.5" fill="{col}" rx="1.5"/>')
-        g.append(txt(lx + 13, ly1 - 0.5, lb, 7.3, "start", C_INK, "bold" if bold else "normal", font=SANS))
-    # Panel (b) Row 2 (GSA + hatched RULER VT + CI note, centered under px2..px2+pw2)
-    g.append(f'<rect x="536" y="{ly2-8.5}" width="9.5" height="8.5" fill="{C_GRAY}" rx="1.5"/>')
-    g.append(txt(549, ly2 - 0.5, "GSA (3:1)", 7.3, "start", C_INK, font=SANS))
-    g.append(f'<rect x="616" y="{ly2-8.5}" width="9.5" height="8.5" fill="url(#vtHatch)" stroke="{C_VT}" stroke-width="0.6" rx="1.5"/>')
-    g.append(txt(629, ly2 - 0.5, "RULER VT (single-task)", 7.3, "start", C_VT, "bold", font=SANS))
-    g.append(txt(758, ly2 - 0.5, "· whiskers = 95% CI on mean", 7.1, "start", C_MUTED, "italic", font=SANS))
+        g.append(f'<rect x="{lx}" y="{ly1-8.5}" width="10" height="9" fill="{col}" rx="1.5"/>')
+        g.append(txt(lx + 13, ly1 - 0.5, lb, 9.4, "start", C_INK, "bold" if bold else "normal", font=SANS))
+    # Panel (b) Row 2 (GSA + hatched RULER VT + CI note)
+    g.append(f'<rect x="448" y="{ly2-8.5}" width="10" height="9" fill="{COL_NEUTRAL}" rx="1.5"/>')
+    g.append(txt(461, ly2 - 0.5, "GSA (3:1)", 9.4, "start", C_INK, font=SANS))
+    g.append(f'<rect x="526" y="{ly2-8.5}" width="10" height="9" fill="url(#vtHatch)" stroke="{COL_VT_BAR}" stroke-width="0.6" rx="1.5"/>')
+    g.append(txt(539, ly2 - 0.5, "RULER VT (single-task)", 9.4, "start", COL_VT_BAR, "bold", font=SANS))
+    g.append(txt(672, ly2 - 0.5, "· 95% CI on Macro", 9.2, "start", C_MUTED, style="italic", font=SANS))
 
     save_svg("fig_crossover_and_pareto.svg", W, H, g, defs=defs)
 
 
+# ---------------------------------------------------------------------------
+# MAIN-BODY FIGURE 3: 1.36B Serving Scaling, 64k PG-19 PPL, BABILong & VT Inset
+# Canvas 780x316 embedded at 0.99\textwidth (481pt) -> 0.617 pt/px (ALL text >= 6.0pt printed)
+# ---------------------------------------------------------------------------
 def build_fig_spotlight_systems_longctx() -> None:
-    """3-panel Spotlight figure:
-    (a) 64k & 128k BF16 Serving Throughput (tok/s) & OOM Wall (B=1..32),
-    (b) 64k PG-19 Real-Book Perplexity with broken y-axis (linear 15-24.5 below, log 26-3800 above),
-    (c) External BABILong (0k -> 16k) with curve-free right margin & RULER VT mini bar inset.
-    """
     srv64_p = FAIR / "eval" / "efficiency" / "B13-serving-64k" / "efficiency.json"
     srv128_p = FAIR / "eval" / "efficiency" / "B13-serving-128k" / "efficiency.json"
     lp_dir = FAIR / "eval" / "long_ppl"
@@ -1137,31 +1299,31 @@ def build_fig_spotlight_systems_longctx() -> None:
     sd64 = load_json(srv64_p).get("bf16", {})
     sd128 = load_json(srv128_p).get("bf16", {}) if srv128_p.exists() else {}
 
-    W, H = 940, 304
+    W, H = 780, 290
     g: list[str] = []
 
     # ---- Panel (a): 64k & 128k BF16 Serving Throughput vs Batch Size ----
-    px1, py1, pw1, ph1 = 50, 40, 248, 178
-    g.append(txt(px1 + pw1 / 2, 19, "(a) 1.36B BF16 Serving Throughput (H100)", 9.7, "middle", C_INK, "bold"))
+    px1, py1, pw1, ph1 = 44, 32, 208, 162
+    g.append(txt(px1 + pw1 / 2, 18, "(a) 1.36B BF16 Serving (H100)", 11.2, "middle", C_INK, "bold"))
     batches = [1, 4, 8, 16, 24, 32]
-    xs1 = [px1 + 14 + i * (pw1 - 28) / (len(batches) - 1) for i in range(len(batches))]
-    ymax1 = 830.0
+    xs1 = [px1 + 12 + i * (pw1 - 24) / (len(batches) - 1) for i in range(len(batches))]
+    ymax1 = 840.0
     my1 = lambda v: py1 + ph1 - min(max(v, 0.0), ymax1) / ymax1 * ph1
 
     for yv in [0, 200, 400, 600, 800]:
         yy = my1(yv)
         g.append(f'<line x1="{px1}" y1="{yy:.1f}" x2="{px1+pw1}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="0.9"/>')
-        g.append(txt(px1 - 5, yy + 3.0, f"{yv}", 7.9, "end", C_MUTED, font=SANS))
+        g.append(txt(px1 - 5, yy + 3.2, f"{yv}", 9.8, "end", C_MUTED, font=SANS))
     for i, bs in enumerate(batches):
         g.append(f'<line x1="{xs1[i]:.1f}" y1="{py1+ph1}" x2="{xs1[i]:.1f}" y2="{py1+ph1+3.5}" stroke="{C_INK}" stroke-width="1"/>')
-        g.append(txt(xs1[i], py1 + ph1 + 14, f"B={bs}", 7.6, "middle", C_INK, font=SANS))
+        g.append(txt(xs1[i], py1 + ph1 + 14.5, f"{bs}", 9.6, "middle", C_INK, font=SANS))
 
-    # Red OOM shaded zone for Hybrid 64k (B>=16)
+    # Red OOM shaded zone for Hybrid 64k (B>=16); OOM caption placed cleanly in empty lower-right zone!
     x_oom = (xs1[2] + xs1[3]) / 2.0
-    g.append(f'<rect x="{x_oom:.1f}" y="{py1}" width="{px1+pw1-x_oom:.1f}" height="{ph1}" fill="#FEE2E2" opacity="0.38"/>')
-    g.append(f'<line x1="{x_oom:.1f}" y1="{py1}" x2="{x_oom:.1f}" y2="{py1+ph1}" stroke="{C_CRIMSON}" stroke-width="1.1" stroke-dasharray="3,2"/>')
-    g.append(txt(x_oom + 4, py1 + 26, "Hybrid 64k OOM", 6.6, "start", C_CRIMSON, "bold", font=SANS, halo=True))
-    g.append(txt(x_oom + 4, py1 + 36, "(>80 GB at B≥16)", 6.1, "start", C_CRIMSON, font=SANS, halo=True))
+    g.append(f'<rect x="{x_oom:.1f}" y="{py1}" width="{px1+pw1-x_oom:.1f}" height="{ph1}" fill="#FEE2E2" opacity="0.40"/>')
+    g.append(f'<line x1="{x_oom:.1f}" y1="{py1}" x2="{x_oom:.1f}" y2="{py1+ph1}" stroke="{COL_STREAM}" stroke-width="1.1" stroke-dasharray="3,2"/>')
+    g.append(txt(x_oom + 5, my1(74.0), "Hybrid 64k OOM", 9.0, "start", COL_STREAM, "bold", font=SANS, halo=True))
+    g.append(txt(x_oom + 5, my1(26.0), "(>80 GB, B≥16)", 8.8, "start", COL_STREAM, font=SANS, halo=True))
 
     def _plot_srv(d_src, arm, L, col, sw, dash, b_idx_max=6, marker="circle"):
         pts = []
@@ -1171,83 +1333,85 @@ def build_fig_spotlight_systems_longctx() -> None:
                 pts.append((xs1[i], my1(cell["decode_tok_s"])))
         if pts:
             g.append(polyline(pts, col, sw, dash))
-            r = 3.2 if sw >= 2.3 else 2.5
+            r = 3.4 if sw >= 2.3 else 2.7
             for xx, yy in pts:
                 if marker == "hollow_diamond":
-                    g.append(f'<polygon points="{xx:.1f},{yy-4.2:.1f} {xx+4.2:.1f},{yy:.1f} {xx:.1f},{yy+4.2:.1f} {xx-4.2:.1f},{yy:.1f}" fill="#FFFFFF" stroke="{col}" stroke-width="1.5"/>')
+                    g.append(f'<polygon points="{xx:.1f},{yy-4.4:.1f} {xx+4.4:.1f},{yy:.1f} {xx:.1f},{yy+4.4:.1f} {xx-4.4:.1f},{yy:.1f}" fill="#FFFFFF" stroke="{col}" stroke-width="1.6"/>')
                 else:
                     g.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="{r:.1f}" fill="{col}" stroke="#FFFFFF" stroke-width="0.7"/>')
         return pts
 
-    p_ss64 = _plot_srv(sd64, "steadyslot-v3-kda", 65536, C_BLUE, 2.6, "")
-    _plot_srv(sd64, "kda-sigmoid-2B", 65536, C_GREEN, 1.9, "3,2")
-    p_hy64 = _plot_srv(sd64, "kda-hybrid-2B", 65536, C_PURPLE, 2.0, "6,2")
+    p_ss64 = _plot_srv(sd64, "steadyslot-v3-kda", 65536, COL_SS_PRIMARY, 2.6, "")
+    _plot_srv(sd64, "kda-sigmoid-2B", 65536, COL_SIGMOID, 2.0, "3,2")
+    p_hy64 = _plot_srv(sd64, "kda-hybrid-2B", 65536, COL_HYB_2B, 2.1, "6,2")
     if sd128:
-        # Vivid vermilion dashed line + hollow white diamonds so 128k stands out cleanly against 64k blue
-        p_ss128 = _plot_srv(sd128, "steadyslot-v3-kda", 131072, C_VERMILION, 2.1, "4,2.5", 4, marker="hollow_diamond")
+        p_ss128 = _plot_srv(sd128, "steadyslot-v3-kda", 131072, COL_SS_128K, 2.1, "4,2.5", 4, marker="hollow_diamond")
         if p_ss128:
             dx_end, dy_end = p_ss128[-1]
-            lx_128, ly_128 = xs1[4] + 6, my1(270.0)
-            g.append(f'<line x1="{dx_end+4:.1f}" y1="{dy_end+3:.1f}" x2="{lx_128-34:.1f}" y2="{ly_128-8:.1f}" stroke="{C_VERMILION}" stroke-width="0.9" stroke-dasharray="2,1.5"/>')
-            g.append(txt(lx_128, ly_128, "128k B=16: 388 tok/s", 6.4, "middle", C_VERMILION, "bold", font=SANS, halo=True))
-            g.append(txt(lx_128, ly_128 + 10, "(14GB, 5.57× cap.)", 6.0, "middle", C_VERMILION, font=SANS, halo=True))
+            lx_128, ly_128 = px1 + pw1 - 7, my1(250.0)
+            g.append(f'<line x1="{dx_end+4:.1f}" y1="{dy_end+4:.1f}" x2="{lx_128-64:.1f}" y2="{ly_128-10:.1f}" stroke="{COL_SS_128K}" stroke-width="0.9" stroke-dasharray="2,1.5"/>')
+            g.append(txt(lx_128, ly_128, "128k B=16: 388", 9.2, "end", COL_SS_128K, "bold", font=SANS, halo=True))
+            g.append(txt(lx_128, ly_128 + 11.5, "(14 GB · 5.57×)", 8.8, "end", COL_SS_128K, font=SANS, halo=True))
     if p_ss64:
-        g.append(txt(p_ss64[-1][0] - 2, p_ss64[-1][1] - 8, "739 tok/s (26GB)", 6.6, "end", C_BLUE, "bold", font=SANS, halo=True))
-        g.append(txt(x_oom + 4, py1 + 50, "SteadySlot: 5.32× cap.", 6.3, "start", C_BLUE, "bold", font=SANS, halo=True))
-        g.append(txt(x_oom + 4, py1 + 60, "(+27.6% at B=8)", 6.0, "start", C_BLUE, font=SANS, halo=True))
+        g.append(txt(p_ss64[-1][0] - 2, p_ss64[-1][1] - 8.5, "739 tok/s (26 GB)", 9.4, "end", COL_SS_PRIMARY, "bold", font=SANS, halo=True))
+        # Left upper whitespace completely clear of B=24 curve!
+        g.append(txt(px1 + 5, py1 + 20, "5.32× cap.", 9.4, "start", COL_SS_PRIMARY, "bold", font=SANS, halo=True))
+        g.append(txt(px1 + 5, py1 + 32, "+27.6% @B=8", 9.0, "start", COL_SS_PRIMARY, font=SANS, halo=True))
+        g.append(txt(px1 + 5, py1 + 44, "64k≈128k (O(1))", 9.0, "start", COL_SS_128K, "bold", font=SANS, halo=True))
     if p_hy64:
         ox, oy = xs1[3], my1(139.0)
-        g.append(txt(p_hy64[-1][0] - 2, p_hy64[-1][1] + 13, "139", 6.6, "end", C_PURPLE, "bold", font=SANS, halo=True))
-        g.append(txt(ox, oy + 4, "×", 11.0, "middle", C_CRIMSON, "bold", font=SANS))
-        g.append(txt(ox + 7, oy + 3, "OOM", 6.2, "start", C_CRIMSON, "bold", font=SANS, halo=True))
+        g.append(txt(p_hy64[-1][0] - 2, p_hy64[-1][1] + 14, "139", 9.4, "end", COL_HYB_2B, "bold", font=SANS, halo=True))
+        g.append(txt(ox, oy + 4, "×", 12.0, "middle", COL_STREAM, "bold", font=SANS))
+        g.append(txt(ox + 7, oy + 3, "OOM", 9.4, "start", COL_STREAM, "bold", font=SANS, halo=True))
 
-    g.append(f'<line x1="{px1}" y1="{py1}" x2="{px1}" y2="{py1+ph1}" stroke="{C_INK}" stroke-width="1.1"/>')
-    g.append(f'<line x1="{px1}" y1="{py1+ph1}" x2="{px1+pw1}" y2="{py1+ph1}" stroke="{C_INK}" stroke-width="1.1"/>')
-    g.append(txt(px1 + pw1 / 2, py1 + ph1 + 27, "Batch size B (83.6× / 166.7× cache comp.)", 7.4, "middle", C_INK))
-    g.append(txt(14, py1 + ph1 / 2, "Decode throughput (tok/s)", 8.7, "middle", C_INK, rotate=-90))
+    g.append(f'<line x1="{px1}" y1="{py1}" x2="{px1}" y2="{py1+ph1}" stroke="{C_INK}" stroke-width="1.15"/>')
+    g.append(f'<line x1="{px1}" y1="{py1+ph1}" x2="{px1+pw1}" y2="{py1+ph1}" stroke="{C_INK}" stroke-width="1.15"/>')
+    g.append(txt(px1 + pw1 / 2, py1 + ph1 + 29, "Batch B (83.6× / 166.7× cache comp.)", 9.6, "middle", C_INK))
+    g.append(txt(12, py1 + ph1 / 2, "Decode throughput (tok/s)", 10.4, "middle", C_INK, rotate=-90))
 
     # ---- Panel (b): 64k PG-19 Book Perplexity with Broken Y-Axis ----
-    px2, py2, pw2, ph2 = 356, 40, 248, 178
-    g.append(txt(px2 + pw2 / 2, 19, "(b) 64k PG-19 Perplexity (Broken Y-Axis)", 9.6, "middle", C_INK, "bold"))
+    px2, py2, pw2, ph2 = 302, 32, 204, 162
+    g.append(txt(px2 + pw2 / 2, 18, "(b) 64k PG-19 PPL (Broken Y-Axis)", 11.0, "middle", C_INK, "bold"))
     bk_keys = ["0-4k", "4k-8k", "8k-16k", "16k-32k", "32k-64k"]
-    xs2 = [px2 + 16 + i * (pw2 - 32) / (len(bk_keys) - 1) for i in range(len(bk_keys))]
+    xs2 = [px2 + 14 + i * (pw2 - 28) / (len(bk_keys) - 1) for i in range(len(bk_keys))]
 
-    # Lower linear zone [15.0, 24.5] -> y in [104, 218] (h=114); Upper log10 zone [26.0, 3800] -> y in [40, 96] (h=56)
-    py2_hi_top, py2_hi_bot = py2, py2 + 56.0
-    py2_lo_top, py2_lo_bot = py2 + 64.0, py2 + ph2
-    lo_min, lo_max = 15.0, 24.5
-    hi_min_l, hi_max_l = math.log10(26.0), math.log10(3800.0)
+    # Lower linear zone [15.0, 24.0] -> y in [py2+60, py2+ph2] (h=102);
+    # Upper log10 zone mapped from [18.0, 4200] so Align-4k 4-8k (~29.5) sits cleanly ABOVE break line!
+    py2_hi_top, py2_hi_bot = py2, py2 + 52.0
+    py2_lo_top, py2_lo_bot = py2 + 60.0, py2 + ph2
+    lo_min, lo_max = 15.0, 24.0
+    hi_min_l, hi_max_l = math.log10(18.0), math.log10(4200.0)
 
     def my2(v: float) -> float:
         if v <= lo_max:
             vv = max(v, lo_min)
             return py2_lo_bot - (vv - lo_min) / (lo_max - lo_min) * (py2_lo_bot - py2_lo_top)
-        lv = min(max(math.log10(max(v, 26.0)), hi_min_l), hi_max_l)
+        lv = min(max(math.log10(max(v, 18.0)), hi_min_l), hi_max_l)
         return py2_hi_bot - (lv - hi_min_l) / (hi_max_l - hi_min_l) * (py2_hi_bot - py2_hi_top)
 
-    # Subtle shaded upper log-compressed band so the scale change is immediately legible
-    g.append(f'<rect x="{px2}" y="{py2_hi_top:.1f}" width="{pw2}" height="{py2_hi_bot - py2_hi_top:.1f}" fill="#FFFBEB" opacity="0.52"/>')
+    g.append(f'<rect x="{px2}" y="{py2_hi_top:.1f}" width="{pw2}" height="{py2_hi_bot - py2_hi_top:.1f}" fill="#FFFBEB" opacity="0.55"/>')
     for yv in [15, 18, 21, 24]:
         yy = my2(yv)
         g.append(f'<line x1="{px2}" y1="{yy:.1f}" x2="{px2+pw2}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="0.9"/>')
-        g.append(txt(px2 - 5, yy + 3.0, f"{yv}", 7.8, "end", C_MUTED, font=SANS))
+        g.append(txt(px2 - 5, yy + 3.2, f"{yv}", 9.8, "end", C_MUTED, font=SANS))
     for yv, ylbl in [(40, "40"), (300, "300"), (2500, "2.5k")]:
         yy = my2(yv)
         g.append(f'<line x1="{px2}" y1="{yy:.1f}" x2="{px2+pw2}" y2="{yy:.1f}" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,2"/>')
-        g.append(txt(px2 - 5, yy + 3.0, ylbl, 7.6, "end", "#92400E", font=SANS))
-    g.append(txt(px2 + 5, py2_hi_top + 9.5, "log scale", 6.2, "start", "#92400E", "italic", font=SANS))
+        g.append(txt(px2 - 5, yy + 3.2, ylbl, 9.4, "end", "#92400E", font=SANS))
+    g.append(txt(px2 + 5, py2_hi_top + 11.5, "log scale", 9.0, "start", "#92400E", style="italic", font=SANS))
 
-    for i, kl in enumerate(["0-4k", "4-8k", "8-16k", "16-32k", "32-64k"]):
+    # Proper en-dash context bucket ticks
+    for i, kl in enumerate(["0–4k", "4–8k", "8–16k", "16–32k", "32–64k"]):
         g.append(f'<line x1="{xs2[i]:.1f}" y1="{py2+ph2}" x2="{xs2[i]:.1f}" y2="{py2+ph2+3.5}" stroke="{C_INK}" stroke-width="1"/>')
-        g.append(txt(xs2[i], py2 + ph2 + 14, kl, 7.3, "middle", C_INK, font=SANS))
+        g.append(txt(xs2[i], py2 + ph2 + 14.5, kl, 9.0, "middle", C_INK, font=SANS))
 
     ppl_specs = [
-        ("steadyslot-v3-align", C_AMBER, 2.0, "4,2"),
-        ("kda-hybrid-100B-sw4096-sink4", C_CRIMSON, 1.9, "2,2"),
-        ("kda-hybrid-100B", C_PURPLE, 2.0, "6,2"),
-        ("steadyslot-v3-old", "#64748B", 1.7, "4,2"),
-        ("steadyslot-v3-align-lc", C_BLUE, 2.6, ""),
-        ("kda-sigmoid-100B", C_GREEN, 1.9, "3,2"),
+        ("steadyslot-v3-align", COL_ALIGN_4K, 2.1, "4,2"),
+        ("kda-hybrid-100B-sw4096-sink4", COL_STREAM, 2.0, "2,2"),
+        ("kda-hybrid-100B", COL_HYB_100B, 2.1, "6,2"),
+        ("steadyslot-v3-old", COL_SS_NAIVE, 1.9, "4,2"),
+        ("steadyslot-v3-align-lc", COL_SS_PRIMARY, 2.7, ""),
+        ("kda-sigmoid-100B", COL_SIGMOID, 2.0, "3,2"),
     ]
     for ak, col, sw, dash in ppl_specs:
         fp = lp_dir / f"{ak}.json"
@@ -1257,60 +1421,62 @@ def build_fig_spotlight_systems_longctx() -> None:
         vals = [bk[k]["ppl"] for k in bk_keys]
         pts = [(xs2[i], my2(vals[i])) for i in range(len(bk_keys))]
         g.append(polyline(pts, col, sw, dash))
-        r = 3.2 if sw >= 2.4 else 2.4
+        r = 3.4 if sw >= 2.5 else 2.6
         for xx, yy in pts:
             g.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="{r:.1f}" fill="{col}" stroke="#FFFFFF" stroke-width="0.7"/>')
 
-    # Crisp axis-break band + diagonal break slashes on y-axis spine
-    g.append(f'<rect x="{px2-1}" y="{py2_hi_bot:.1f}" width="{pw2+2}" height="{py2_lo_top - py2_hi_bot:.1f}" fill="#FFFFFF" opacity="0.92"/>')
-    g.append(f'<line x1="{px2}" y1="{py2_hi_bot:.1f}" x2="{px2+pw2}" y2="{py2_hi_bot:.1f}" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/>')
-    g.append(f'<line x1="{px2}" y1="{py2_lo_top:.1f}" x2="{px2+pw2}" y2="{py2_lo_top:.1f}" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/>')
+    # Crisp axis-break band + diagonal slashes on y-axis spine
+    g.append(f'<rect x="{px2-1}" y="{py2_hi_bot:.1f}" width="{pw2+2}" height="{py2_lo_top - py2_hi_bot:.1f}" fill="#FFFFFF" opacity="0.93"/>')
+    g.append(f'<line x1="{px2}" y1="{py2_hi_bot:.1f}" x2="{px2+pw2}" y2="{py2_hi_bot:.1f}" stroke="#CBD5E1" stroke-width="0.85" stroke-dasharray="3,3"/>')
+    g.append(f'<line x1="{px2}" y1="{py2_lo_top:.1f}" x2="{px2+pw2}" y2="{py2_lo_top:.1f}" stroke="#CBD5E1" stroke-width="0.85" stroke-dasharray="3,3"/>')
 
-    # Clean non-overlapping curve labels in BOTH upper and lower zones!
-    g.append(txt(xs2[2] + 34, my2(2342.0) + 12, "Align-4k: 2,342 (cliff)", 6.5, "middle", "#B45309", "bold", font=SANS, halo=True))
-    g.append(txt(xs2[-1] - 2, my2(45.7) - 6.5, "StreamingLLM: 45.7", 6.5, "end", C_CRIMSON, "bold", font=SANS, halo=True))
-    g.append(txt(xs2[-1] - 2, my2(22.9) - 6.5, "Hybrid-100B: 22.9", 6.6, "end", C_PURPLE, "bold", font=SANS, halo=True))
-    g.append(txt(xs2[-1] - 2, my2(18.85) - 6.5, "Align-LC: 18.8", 6.7, "end", C_BLUE, "bold", font=SANS, halo=True))
-    g.append(txt(xs2[3] - 4, my2(17.78) - 6.0, "Naive: 18.6", 6.2, "end", "#475569", "bold", font=SANS, halo=True))
-    g.append(txt(xs2[-1] - 2, my2(16.83) + 11.5, "Sigmoid-100B: 16.8", 6.5, "end", C_GREEN, "bold", font=SANS, halo=True))
+    g.append(txt(xs2[2] + 30, my2(2342.0) + 14.0, "Align-4k: 2,342", 9.4, "middle", "#B45309", "bold", font=SANS, halo=True))
+    g.append(txt(xs2[-1] - 2, my2(45.7) - 7.5, "Stream.: 45.7", 9.4, "end", COL_STREAM, "bold", font=SANS, halo=True))
+    # Pixel-verified non-overlapping lower-zone labels inside Panel (b) (x=302..506, y=92..194)
+    g.append(txt(px2 + pw2 - 2, my2(22.9) - 3.6, "Hyb-100B: 22.9", 9.4, "end", COL_HYB_100B, "bold", font=SANS, halo=True))
+    g.append(f'<line x1="{xs2[-1]:.1f}" y1="{my2(18.85) - 3.8:.1f}" x2="{xs2[-1]:.1f}" y2="{my2(20.3) + 2.5:.1f}" stroke="{COL_SS_PRIMARY}" stroke-width="0.85" stroke-opacity="0.75"/>')
+    g.append(txt(px2 + pw2 - 2, my2(20.3), "Align-LC: 18.8", 9.6, "end", COL_SS_PRIMARY, "bold", font=SANS, halo=True))
+    g.append(txt(xs2[2] + 10, my2(18.62), "Naive: 18.6", 9.2, "start", COL_SS_NAIVE, "bold", font=SANS, halo=True))
+    g.append(txt(px2 + pw2 - 2, my2(16.83) + 12.5, "Sigmoid: 16.8", 9.4, "end", COL_SIGMOID, "bold", font=SANS, halo=True))
 
-    # Split y-axis spine with jagged // break slashes
-    g.append(f'<line x1="{px2}" y1="{py2_hi_top:.1f}" x2="{px2}" y2="{py2_hi_bot:.1f}" stroke="{C_INK}" stroke-width="1.1"/>')
-    g.append(f'<line x1="{px2}" y1="{py2_lo_top:.1f}" x2="{px2}" y2="{py2_lo_bot:.1f}" stroke="{C_INK}" stroke-width="1.1"/>')
+    g.append(f'<line x1="{px2}" y1="{py2_hi_top:.1f}" x2="{px2}" y2="{py2_hi_bot:.1f}" stroke="{C_INK}" stroke-width="1.15"/>')
+    g.append(f'<line x1="{px2}" y1="{py2_lo_top:.1f}" x2="{px2}" y2="{py2_lo_bot:.1f}" stroke="{C_INK}" stroke-width="1.15"/>')
     for by_s in (py2_hi_bot, py2_lo_top):
         g.append(f'<line x1="{px2-4}" y1="{by_s+2.5:.1f}" x2="{px2+4}" y2="{by_s-2.5:.1f}" stroke="{C_INK}" stroke-width="1.2"/>')
-    g.append(f'<line x1="{px2}" y1="{py2+ph2}" x2="{px2+pw2}" y2="{py2+ph2}" stroke="{C_INK}" stroke-width="1.1"/>')
-    g.append(txt(px2 + pw2 / 2, py2 + ph2 + 27, "Context position bucket (64k continuous books)", 7.4, "middle", C_INK))
-    g.append(txt(320, py2 + ph2 / 2, "Perplexity (PPL)", 8.7, "middle", C_INK, rotate=-90))
+    g.append(f'<line x1="{px2}" y1="{py2+ph2}" x2="{px2+pw2}" y2="{py2+ph2}" stroke="{C_INK}" stroke-width="1.15"/>')
+    g.append(txt(px2 + pw2 / 2, py2 + ph2 + 29, "Context bucket (64k continuous books)", 9.6, "middle", C_INK))
+    g.append(txt(268, py2 + ph2 / 2, "Perplexity (PPL)", 10.4, "middle", C_INK, rotate=-90))
 
-    # ---- Panel (c): External BABILong (0k -> 16k) & RULER 4k/8k VT Grouped Bar Inset ----
-    px3, py3, pw3, ph3 = 666, 40, 258, 178
-    g.append(txt(px3 + pw3 / 2, 19, "(c) BABILong (0k→16k) & RULER VT Inset", 9.6, "middle", C_INK, "bold"))
+    # ---- Panel (c): External BABILong (0k -> 16k) & RULER 4k/8k VT Inset ----
+    px3, py3, pw3, ph3 = 556, 32, 216, 162
+    g.append(txt(px3 + pw3 / 2, 18, "(c) BABILong (0k→16k) & VT Inset", 11.0, "middle", C_INK, "bold"))
     bl_keys = ["0k", "1k", "2k", "4k", "8k", "16k"]
-    # Reserve clean curve-free right margin (px3+182 .. px3+258) for 16k endpoint labels!
-    xs3 = [px3 + 12 + i * 164.0 / (len(bl_keys) - 1) for i in range(len(bl_keys))]
-    ymax3 = 96.0
+    xs3 = [px3 + 10 + i * 124.0 / (len(bl_keys) - 1) for i in range(len(bl_keys))]
+    # Raise ymax3 to 110% so the top RULER VT inset sits STRICTLY above all 2k-16k curves!
+    ymax3 = 110.0
     my3 = lambda v: py3 + ph3 - min(max(v, 0.0), ymax3) / ymax3 * ph3
 
-    for yv in [0, 20, 40, 60, 80]:
+    for yv in [0, 20, 40, 60, 80, 100]:
         yy = my3(yv)
         g.append(f'<line x1="{px3}" y1="{yy:.1f}" x2="{px3+pw3}" y2="{yy:.1f}" stroke="{C_GRID}" stroke-width="0.9"/>')
-        g.append(txt(px3 - 5, yy + 3.0, f"{yv}%", 7.9, "end", C_MUTED, font=SANS))
+        g.append(txt(px3 - 5, yy + 3.2, f"{yv}%", 9.6, "end", C_MUTED, font=SANS))
     for i, kl in enumerate(bl_keys):
         g.append(f'<line x1="{xs3[i]:.1f}" y1="{py3+ph3}" x2="{xs3[i]:.1f}" y2="{py3+ph3+3.5}" stroke="{C_INK}" stroke-width="1"/>')
-        g.append(txt(xs3[i], py3 + ph3 + 14, kl, 7.3, "middle", C_INK, "bold" if kl in ("8k", "16k") else "normal", font=SANS))
+        g.append(txt(xs3[i], py3 + ph3 + 14.5, kl, 9.2, "middle", C_INK, "bold" if kl in ("8k", "16k") else "normal", font=SANS))
 
-    # Shaded extrapolation region (8k-16k)
+    # Inset box dimensions decided BEFORE shading so extrapolation line terminates cleanly at inset bottom!
+    bx, by, bw, bh = px3 + 52, py3 + 2, 162, 68
     x_ex = (xs3[3] + xs3[4]) / 2.0
-    g.append(f'<rect x="{x_ex:.1f}" y="{py3}" width="{xs3[-1] + 6 - x_ex:.1f}" height="{ph3}" fill="#EFF6FF" opacity="0.55"/>')
-    g.append(f'<line x1="{x_ex:.1f}" y1="{py3}" x2="{x_ex:.1f}" y2="{py3+ph3}" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/>')
+    g.append(f'<rect x="{x_ex:.1f}" y="{by + bh:.1f}" width="{xs3[-1] + 5 - x_ex:.1f}" height="{py3 + ph3 - (by + bh):.1f}" fill="#EFF6FF" opacity="0.60"/>')
+    g.append(f'<line x1="{x_ex:.1f}" y1="{by + bh:.1f}" x2="{x_ex:.1f}" y2="{py3+ph3}" stroke="#94A3B8" stroke-width="0.95" stroke-dasharray="3,2"/>')
+    g.append(txt(x_ex + 3.5, by + bh + 11.5, ">4k extrap.", 8.8, "start", "#1E40AF", style="italic", font=SANS))
 
     bb_specs = [
-        ("B13-steadyslot-v3-align-lc", "B13-steadyslot-v3-align-lc", C_BLUE, 2.6, ""),
-        ("B13-steadyslot-kda", "B13-steadyslot-kda", "#64748B", 1.7, "4,2"),
-        ("B13-steadyslot-v3-align", "B13-steadyslot-v3-align", C_AMBER, 1.8, "4,2"),
-        ("B13-kda-hybrid", "B13-kda-hybrid-100B", C_PURPLE, 2.0, "6,2"),
-        ("B13-kda", "B13-kda-sigmoid-100B", C_GREEN, 1.9, "3,2"),
+        ("B13-steadyslot-v3-align-lc", "B13-steadyslot-v3-align-lc", COL_SS_PRIMARY, 2.7, ""),
+        ("B13-steadyslot-kda", "B13-steadyslot-kda", COL_SS_NAIVE, 1.9, "4,2"),
+        ("B13-steadyslot-v3-align", "B13-steadyslot-v3-align", COL_ALIGN_4K, 1.9, "4,2"),
+        ("B13-kda-hybrid", "B13-kda-hybrid-100B", COL_HYB_100B, 2.1, "6,2"),
+        ("B13-kda", "B13-kda-sigmoid-100B", COL_SIGMOID, 2.0, "3,2"),
     ]
     end16: dict[str, float] = {}
     for k04, k816, col, sw, dash in bb_specs:
@@ -1324,11 +1490,11 @@ def build_fig_spotlight_systems_longctx() -> None:
         end16[k04] = vals[-1]
         pts = [(xs3[i], my3(vals[i])) for i in range(6)]
         g.append(polyline(pts, col, sw, dash))
-        r = 3.2 if sw >= 2.4 else 2.4
+        r = 3.4 if sw >= 2.5 else 2.6
         for xx, yy in pts:
             g.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="{r:.1f}" fill="{col}" stroke="#FFFFFF" stroke-width="0.7"/>')
 
-    # Curve-free 16k right-margin endpoint labels (ZERO overlap with curves!)
+    # Curve-free 16k right-margin endpoint labels with generous vertical spacing (>=13px)
     lx3 = xs3[-1] + 8
     y_e_alc = my3(end16.get("B13-steadyslot-v3-align-lc", 35.6))
     y_e_sig = my3(end16.get("B13-kda", 33.6))
@@ -1336,69 +1502,70 @@ def build_fig_spotlight_systems_longctx() -> None:
     y_e_nai = my3(end16.get("B13-steadyslot-kda", 26.4))
     y_e_a4k = my3(end16.get("B13-steadyslot-v3-align", 24.4))
     for y_dot, y_lbl, col, text_lbl, bold in [
-        (y_e_alc, y_e_alc - 9, C_BLUE, f"Align-LC {end16.get('B13-steadyslot-v3-align-lc', 35.6):.1f}%", True),
-        (y_e_sig, y_e_sig + 1, C_GREEN, f"Sigmoid {end16.get('B13-kda', 33.6):.1f}%", True),
-        (y_e_hyb, y_e_hyb + 11, C_PURPLE, f"Hybrid {end16.get('B13-kda-hybrid', 33.2):.1f}%", True),
-        (y_e_nai, y_e_nai + 7, "#475569", f"Naive {end16.get('B13-steadyslot-kda', 26.4):.1f}%", False),
-        (y_e_a4k, y_e_a4k + 17, "#B45309", f"Align-4k {end16.get('B13-steadyslot-v3-align', 24.4):.1f}%", False),
+        (y_e_alc, my3(46.0), COL_SS_PRIMARY, f"Align-LC {end16.get('B13-steadyslot-v3-align-lc', 35.6):.1f}", True),
+        (y_e_sig, my3(37.5), COL_SIGMOID, f"Sigmoid {end16.get('B13-kda', 33.6):.1f}", True),
+        (y_e_hyb, my3(29.0), COL_HYB_100B, f"Hybrid {end16.get('B13-kda-hybrid', 33.2):.1f}", True),
+        (y_e_nai, my3(19.5), COL_SS_NAIVE, f"Naive {end16.get('B13-steadyslot-kda', 26.4):.1f}", False),
+        (y_e_a4k, my3(10.5), "#B45309", f"Align-4k {end16.get('B13-steadyslot-v3-align', 24.4):.1f}", False),
     ]:
-        g.append(f'<line x1="{xs3[-1]+3:.1f}" y1="{y_dot:.1f}" x2="{lx3-1.5:.1f}" y2="{y_lbl-2:.1f}" stroke="{col}" stroke-width="0.7" stroke-opacity="0.7"/>')
-        g.append(txt(lx3, y_lbl, text_lbl, 6.2, "start", col, "bold" if bold else "normal", font=SANS, halo=True))
+        g.append(f'<line x1="{xs3[-1]+3:.1f}" y1="{y_dot:.1f}" x2="{lx3-1.5:.1f}" y2="{y_lbl-2.8:.1f}" stroke="{col}" stroke-width="0.75" stroke-opacity="0.72"/>')
+        g.append(txt(lx3, y_lbl, text_lbl, 9.4, "start", col, "bold" if bold else "normal", font=SANS, halo=True))
 
-    # Mini horizontal grouped bar inset for RULER VT (4k solid / 8k light) in upper-right whitespace
+    # Mini horizontal grouped bar inset for RULER VT (Hybrid-LC uses unique deep violet COL_HYB_LC!)
     vt_data = []
     for ak, lbl, col_hi, col_lo in [
-        ("steadyslot-v3-align-lc", "Align-LC", C_BLUE, "#93C5FD"),
-        ("kda-hybrid-100B", "Hyb-100B", C_PURPLE, "#E9B8D4"),
-        ("kda-hybrid-100B-lc", "Hybrid-LC", "#64748B", "#CBD5E1"),
+        ("steadyslot-v3-align-lc", "Align-LC", COL_SS_PRIMARY, "#93C5FD"),
+        ("kda-hybrid-100B", "Hyb-100B", COL_HYB_100B, "#F0C8DE"),
+        ("kda-hybrid-100B-lc", "Hybrid-LC", COL_HYB_LC, "#C4B5FD"),
     ]:
         v4 = load_json(ru_dir / "L4096" / ak / "summary.json")["tasks"]["vt"]["score"] if (ru_dir / "L4096" / ak / "summary.json").exists() else 0.0
         v8 = load_json(ru_dir / "L8192" / ak / "summary.json")["tasks"]["vt"]["score"] if (ru_dir / "L8192" / ak / "summary.json").exists() else 0.0
         vt_data.append((lbl, v4, v8, col_hi, col_lo))
 
-    bx, by, bw, bh = px3 + 82, py3 + 4, 173, 66
-    g.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="3.5" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>')
-    g.append(txt(bx + bw / 2, by + 11, "RULER VT (4k dark / 8k light)", 6.4, "middle", C_INK, "bold", font=SANS))
-    bar_x0 = bx + 48
-    bar_max_w = 72.0
+    g.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="3.5" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="0.95"/>')
+    g.append(txt(bx + bw / 2, by + 11.5, "RULER VT (4k dark / 8k light)", 9.2, "middle", C_INK, "bold", font=SANS))
+    bar_x0 = bx + 54
+    bar_max_w = 50.0
     vt_scale = 20.0
     for idx, (lbl, v4, v8, c_hi, c_lo) in enumerate(vt_data):
-        ry = by + 17 + idx * 15.5
-        g.append(txt(bar_x0 - 4, ry + 8.5, lbl, 6.1, "end", C_BLUE if idx == 0 else C_INK, "bold" if idx == 0 else "normal", font=SANS))
+        ry = by + 17.5 + idx * 15.8
+        g.append(txt(bar_x0 - 4, ry + 9.0, lbl, 9.0, "end", c_hi if idx != 1 else C_INK, "bold" if idx == 0 else "normal", font=SANS))
         w4 = max(1.8, min(v4, vt_scale) / vt_scale * bar_max_w)
         w8 = max(1.4, min(v8, vt_scale) / vt_scale * bar_max_w)
-        g.append(f'<rect x="{bar_x0:.1f}" y="{ry:.1f}" width="{w4:.1f}" height="5.2" fill="{c_hi}" rx="1.0"/>')
-        g.append(f'<rect x="{bar_x0:.1f}" y="{ry+5.8:.1f}" width="{w8:.1f}" height="4.8" fill="{c_lo}" rx="1.0"/>')
-        g.append(txt(bx + bw - 4, ry + 8.3, f"{v4:.1f}/{v8:.1f}%", 6.0, "end", C_BLUE if idx == 0 else C_MUTED, "bold" if idx == 0 else "normal", font=SANS))
+        g.append(f'<rect x="{bar_x0:.1f}" y="{ry:.1f}" width="{w4:.1f}" height="5.4" fill="{c_hi}" rx="1.0"/>')
+        g.append(f'<rect x="{bar_x0:.1f}" y="{ry+6.1:.1f}" width="{w8:.1f}" height="4.8" fill="{c_lo}" rx="1.0"/>')
+        g.append(txt(bx + bw - 4, ry + 9.0, f"{v4:.1f}/{v8:.1f}%", 8.8, "end", c_hi if idx == 0 else C_MUTED, "bold" if idx == 0 else "normal", font=SANS))
 
-    g.append(f'<line x1="{px3}" y1="{py3}" x2="{px3}" y2="{py3+ph3}" stroke="{C_INK}" stroke-width="1.1"/>')
-    g.append(f'<line x1="{px3}" y1="{py3+ph3}" x2="{px3+pw3}" y2="{py3+ph3}" stroke="{C_INK}" stroke-width="1.1"/>')
-    g.append(txt(px3 + pw3 / 2, py3 + ph3 + 27, "BABILong haystack length (qa1–qa5 mean)", 7.4, "middle", C_INK))
-    g.append(txt(628, py3 + ph3 / 2, "Accuracy (%)", 8.7, "middle", C_INK, rotate=-90))
+    g.append(f'<line x1="{px3}" y1="{py3}" x2="{px3}" y2="{py3+ph3}" stroke="{C_INK}" stroke-width="1.15"/>')
+    g.append(f'<line x1="{px3}" y1="{py3+ph3}" x2="{px3+pw3}" y2="{py3+ph3}" stroke="{C_INK}" stroke-width="1.15"/>')
+    g.append(txt(px3 + pw3 / 2, py3 + ph3 + 29, "BABILong haystack (qa1–qa5)", 9.6, "middle", C_INK))
+    g.append(txt(522, py3 + ph3 / 2, "Accuracy (%)", 10.4, "middle", C_INK, rotate=-90))
 
-    # Clean, unified 2-row bottom legend covering ALL curves and inset baselines (including Hybrid-LC!)
-    g.append(f'<line x1="50" y1="258" x2="924" y2="258" stroke="#E5E7EB" stroke-width="0.9"/>')
-    ly1, ly2 = 275, 294
+    # Clean, unified 2-row bottom legend — ZERO color/role conflation between O(1) and O(T)!
+    g.append(f'<line x1="44" y1="238" x2="772" y2="238" stroke="#E5E7EB" stroke-width="0.9"/>')
+    ly1, ly2 = 258, 278
     for lx, col, dash, lb, is_diamond in [
-        (42, C_BLUE, "", "SteadySlot / Align-LC (O(1))", False),
-        (222, C_VERMILION, "4,2.5", "SteadySlot 128k (panel a)", True),
-        (396, "#64748B", "4,2", "Naive (2B) / Hybrid-LC (inset)", False),
-        (594, C_AMBER, "4,2", "Align-4k (4k-only abl.)", False),
+        (44, COL_SS_PRIMARY, "", "SteadySlot / Align-LC (O(1))", False),
+        (242, COL_SS_128K, "4,2.5", "SteadySlot 128k (a)", True),
+        (408, COL_SS_NAIVE, "4,2", "Naive 2B (O(1))", False),
+        (542, COL_ALIGN_4K, "4,2", "Align-4k (4k-only abl.)", False),
     ]:
         da = f' stroke-dasharray="{dash}"' if dash else ""
-        g.append(f'<line x1="{lx}" y1="{ly1-3}" x2="{lx+16}" y2="{ly1-3}" stroke="{col}" stroke-width="2.2"{da}/>')
+        g.append(f'<line x1="{lx}" y1="{ly1-3}" x2="{lx+16}" y2="{ly1-3}" stroke="{col}" stroke-width="2.3"{da}/>')
         if is_diamond:
             mx_d = lx + 8
-            g.append(f'<polygon points="{mx_d},{ly1-6.5} {mx_d+3.5},{ly1-3} {mx_d},{ly1+0.5} {mx_d-3.5},{ly1-3}" fill="#FFFFFF" stroke="{col}" stroke-width="1.3"/>')
-        g.append(txt(lx + 21, ly1, lb, 7.4, "start", C_INK, "bold" if "Align-LC" in lb else "normal", font=SANS))
+            g.append(f'<polygon points="{mx_d},{ly1-6.8} {mx_d+3.8},{ly1-3} {mx_d},{ly1+0.8} {mx_d-3.8},{ly1-3}" fill="#FFFFFF" stroke="{col}" stroke-width="1.4"/>')
+        g.append(txt(lx + 20, ly1, lb, 9.6, "start", C_INK, "bold" if "Align-LC" in lb else "normal", font=SANS))
     for lx, col, dash, lb in [
-        (134, C_GREEN, "3,2", "KDA-Sigmoid-100B / 2B (O(1))"),
-        (356, C_PURPLE, "6,2", "KDA-Hybrid-100B / 2B (O(T))"),
-        (572, C_CRIMSON, "2,2", "StreamingLLM (post-hoc sw4096+sink4)"),
+        (44, COL_SIGMOID, "3,2", "Sigmoid (O(1))"),
+        (166, COL_HYB_100B, "6,2", "Hybrid-100B (O(T))"),
+        (316, COL_HYB_2B, "6,2", "Hybrid-2B (a, O(T))"),
+        (468, COL_HYB_LC, "", "Hybrid-LC (c, O(T))"),
+        (618, COL_STREAM, "2,2", "StreamingLLM (sw4096)"),
     ]:
         da = f' stroke-dasharray="{dash}"' if dash else ""
-        g.append(f'<line x1="{lx}" y1="{ly2-3}" x2="{lx+16}" y2="{ly2-3}" stroke="{col}" stroke-width="2.2"{da}/>')
-        g.append(txt(lx + 21, ly2, lb, 7.4, "start", C_INK, font=SANS))
+        g.append(f'<line x1="{lx}" y1="{ly2-3}" x2="{lx+16}" y2="{ly2-3}" stroke="{col}" stroke-width="2.3"{da}/>')
+        g.append(txt(lx + 20, ly2, lb, 9.6, "start", C_INK, font=SANS))
 
     save_svg("fig_spotlight_systems_longctx.svg", W, H, g)
 
@@ -1418,13 +1585,19 @@ def main() -> None:
     build_fig1_architecture()
     build_fig_spotlight_systems_longctx()
     build_fig_crossover_and_pareto()
+    build_fig_causal_knockout()
+    build_fig_resident_cache()
     build_fig_delayed_and_s_calib()
-    build_fig_resident_and_causal()
     build_fig2_stability()
     build_fig4_m_val_curves()
     build_fig_ext_audit()
     build_fig_s_valloss_vs_joint()
-    print(f"Done: exported 9 validated SVG figures from {FAIR} to {OUT_DIR}")
+    # Remove legacy combined figure if present from prior runs
+    for old_name in ("fig_resident_and_causal.svg", "fig_resident_and_causal.pdf"):
+        old_p = OUT_DIR / old_name
+        if old_p.exists():
+            old_p.unlink()
+    print(f"Done: exported 10 validated SVG figures from {FAIR} to {OUT_DIR}")
 
 
 if __name__ == "__main__":
